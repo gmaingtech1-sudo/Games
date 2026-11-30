@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#3a1a5c"/>
+      <stop offset="0.55" stop-color="#160c24"/>
+      <stop offset="1" stop-color="#07050c"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#f1dcff"/>
+      <stop offset="0.7" stop-color="#a35cf0"/>
+      <stop offset="1" stop-color="#a35cf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b26bff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#b26bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="210" rx="230" ry="150" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="256" cy="210" rx="196" ry="78" stroke="#c99bff" stroke-opacity="0.45" stroke-width="7" stroke-dasharray="300 60"/>
+    <ellipse cx="256" cy="210" rx="160" ry="62" stroke="#d9b8ff" stroke-opacity="0.7" stroke-width="9" stroke-dasharray="220 50" transform="rotate(-6 256 210)"/>
+    <ellipse cx="256" cy="210" rx="118" ry="44" stroke="#efe0ff" stroke-width="10" stroke-dasharray="170 36" transform="rotate(5 256 210)"/>
+  </g>
+  <ellipse cx="256" cy="210" rx="96" ry="26" fill="url(#eye)"/>
+  <path d="M0 360 L60 342 L110 352 L150 318 L196 344 L256 330 L300 350 L352 312 L400 340 L452 326 L512 346 L512 512 L0 512 Z" fill="#0f0b17"/>
+  <g fill="#7db3f0">
+    <rect x="88" y="372" width="18" height="38" rx="4"/><circle cx="97" cy="364" r="11"/>
+    <rect x="124" y="380" width="18" height="34" rx="4"/><circle cx="133" cy="372" r="10"/>
+    <rect x="158" y="386" width="16" height="30" rx="4"/><circle cx="166" cy="379" r="9"/>
+  </g>
+  <g fill="#a6e35e">
+    <ellipse cx="420" cy="392" rx="26" ry="16"/><ellipse cx="372" cy="404" rx="20" ry="12"/><ellipse cx="332" cy="410" rx="16" ry="10"/>
+  </g>
+  <g fill="#e36bff"><circle cx="436" cy="388" r="4"/><circle cx="386" cy="401" r="3"/><circle cx="343" cy="407" r="3"/></g>
+  <text x="256" y="476" text-anchor="middle" font-family="Georgia, serif" font-weight="800" font-size="62" fill="#f4effa" letter-spacing="2">RIFTBORN</text>
+</svg>

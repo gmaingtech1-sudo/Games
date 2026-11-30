@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Riftborn: The Last War</title>
+<meta name="description" content="A tabletop war game for your phone. Lead the Varkonian Dominion or the Riftspawn across five battlefields of the Last War, with alternating activations and D6 dice.">
+<meta name="theme-color" content="#0c0a12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Last War">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Spectral:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== Title ===================== -->
+  <section id="title" class="screen title" aria-label="Title">
+    <canvas id="maw" aria-hidden="true"></canvas>
+    <div class="title-inner">
+      <h1 class="logo"><span class="logo-main">RIFTBORN</span><span class="logo-sub">THE LAST WAR</span></h1>
+      <p class="lede">Every army marches toward the Maw. Command the Varkonian Dominion or the Riftspawn swarm in a tabletop war of alternating activations, two actions a unit and nothing but six-sided dice.</p>
+      <div class="menu">
+        <button id="btn-continue" class="btn primary" type="button" hidden>Continue battle<small id="continue-info"></small></button>
+        <button id="btn-new" class="btn primary" type="button">New battle</button>
+        <div class="menu-row">
+          <button id="btn-codex" class="btn" type="button">Codex</button>
+          <button id="btn-settings" class="btn" type="button">Settings</button>
+        </div>
+      </div>
+      <p class="quote">“There will be no peace after this war. There will only be whoever is left standing at the Maw.”<span>Ironclad saying</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== Setup ===================== -->
+  <section id="setup" class="screen page" aria-label="New battle" hidden>
+    <header class="bar">
+      <button class="icon-btn" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>New battle</h2>
+    </header>
+    <div class="page-body">
+      <h3>Mission</h3>
+      <div id="mission-list" class="missions"></div>
+      <h3>Your army</h3>
+      <div class="sides" id="side-pick">
+        <button class="side-card dominion" type="button" data-side="dominion">
+          <canvas class="side-art" width="120" height="120" data-art="dominion"></canvas>
+          <span class="side-text"><b>Varkonian Dominion</b><span>Armour, firepower and discipline. Hold the line and shoot the swarm down before it arrives.</span></span>
+        </button>
+        <button class="side-card swarm" type="button" data-side="swarm">
+          <canvas class="side-art" width="120" height="120" data-art="swarm"></canvas>
+          <span class="side-text"><b>Riftspawn</b><span>Speed, numbers and claws. Close the distance and overwhelm them before their guns take over.</span></span>
+        </button>
+      </div>
+      <h3>Opponent</h3>
+      <div class="seg" id="opp-pick">
+        <button type="button" data-opp="ai" class="on">Computer</button>
+        <button type="button" data-opp="human">Friend on this phone</button>
+      </div>
+      <button id="btn-start" class="btn primary wide" type="button">To the battlefield</button>
+    </div>
+  </section>
+
+  <!-- ===================== Battle ===================== -->
+  <section id="battle" class="screen battle" aria-label="Battle" hidden>
+    <header class="hud">
+      <button id="btn-menu" class="icon-btn" type="button" aria-label="Battle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="hud-round"><span id="hud-mission"></span><b>Round <span id="hud-round">1</span> of 5</b></div>
+      <div class="hud-score">
+        <div class="hs dominion" title="Varkonian Dominion"><span class="vp" id="vp-dominion">0</span><span class="re" id="re-dominion"></span></div>
+        <div class="hs swarm" title="Riftspawn"><span class="vp" id="vp-swarm">0</span><span class="re" id="re-swarm"></span></div>
+      </div>
+    </header>
+    <div class="field">
+      <div class="board-wrap">
+        <canvas id="board" aria-label="The battlefield"></canvas>
+        <div class="zoom">
+          <button id="z-in" type="button" aria-label="Zoom in">+</button>
+          <button id="z-out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <div id="banner" class="banner" hidden><b></b><span></span></div>
+      </div>
+      <aside class="panel" id="panel">
+        <div id="prompt" class="prompt"></div>
+        <div id="roster" class="roster"></div>
+        <div id="card" class="card"></div>
+        <div id="actions" class="actions"></div>
+        <div id="tray" class="tray" hidden>
+          <div class="tray-head"><b id="tray-title"></b><span id="tray-result"></span></div>
+          <div id="tray-sub" class="tray-sub"></div>
+          <div id="tray-dice" class="dice"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== Codex ===================== -->
+  <section id="codex" class="screen page" aria-label="Codex" hidden>
+    <header class="bar">
+      <button class="icon-btn" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>Codex</h2>
+      <nav class="tabs" id="codex-tabs">
+        <button type="button" data-tab="world" class="on">World</button>
+        <button type="button" data-tab="factions">Factions</button>
+        <button type="button" data-tab="units">Units</button>
+        <button type="button" data-tab="rules">Rules</button>
+      </nav>
+    </header>
+    <div class="page-body codex-body">
+
+      <article data-tab="world">
+        <blockquote>Every world we ever knew was a page in the same book. Then someone tore the binding.<cite>Fragment recovered from Veilspire</cite></blockquote>
+        <h3>The Strata</h3>
+        <p>Reality is not one world but countless worlds, each layered over the next like pages in a book. Scholars call these layers the <b>Strata</b>. Each Stratum is a complete reality with its own skies, laws of nature, peoples and history. In one, iron cities spread across a frozen continent. In another, living oceans think slow thoughts. In others there is nothing but ash and silence.</p>
+        <h3>The Veil and the Vaultwrights</h3>
+        <p>What kept the Strata apart was the <b>Veil</b>, a barrier woven between every layer of reality. It was closer to a law of nature than a wall: a rule that said each reality must stay where it belonged. The Veil was not natural. It was built by the <b>Vaultwrights</b>, an ancient race who left no paintings, histories or graves, only their machines: vast structures of black metal and pale crystal buried beneath dozens of worlds, still humming after uncounted ages. Then, long before recorded history, they vanished.</p>
+        <h3>The Great Shattering</h3>
+        <p>Beneath their fortress-world of Karrath Prime, the <b>Varkonian Dominion</b> uncovered the largest Vaultwright structure ever found, a machine the size of a mountain range named the <b>Heart Engine</b>. Four hundred years ago they woke it. Witnesses describe a sound like the whole sky being struck, then a second sound, like every window in existence breaking at once: the <b>Night of Breaking Glass</b>. The Veil cracked across every Stratum at the same instant.</p>
+        <blockquote>We were told we would light the empire for ten thousand years. Instead we set the universe on fire.<cite>Varkonian engineer, final log entry</cite></blockquote>
+        <p>Worlds collided. Through the cracks poured the <b>Riftspawn</b>, hunger and instinct from realities never meant to touch any other. And on shattered worlds the dead rose again as the <b>Hollowed</b>, with no memory of who they had been.</p>
+        <h3>Rifts and Rift Energy</h3>
+        <p>The cracks are called <b>Rifts</b>: open wounds between realities that appear without warning, drift, and close as suddenly as they opened. Through every Rift leaks <b>Rift Energy</b>, raw reality shimmering violet with a metallic taste in the air. It powers weapons, fuels war machines, awakens psychic gifts and opens small, controlled Rifts. It also has a terrible cost. Bodies twist, minds fill with voices, and those who push too far are torn apart or lost entirely. <em>Play it safe, or risk everything for power.</em></p>
+        <h3>Timeline</h3>
+        <ol class="timeline">
+          <li><b>The Age of the Veil</b><span>Unknown – 0 BS</span>The Vaultwrights build the Veil and vanish. Each Stratum grows alone. The Varkonians conquer their reality and find the Heart Engine.</li>
+          <li><b>The Night of Breaking Glass</b><span>0 AS</span>The Heart Engine wakes. The Veil cracks. Riftspawn emerge and the first Hollowed rise.</li>
+          <li><b>The Drowning Years</b><span>0 – 100 AS</span>Strata collapse into one another. Billions die. Survivors learn about Rift Energy, often at great cost.</li>
+          <li><b>The Fractured Accords</b><span>100 – 380 AS</span>Fragile alliances between the surviving factions. Treaties are signed and broken. Borders shift with every new Rift.</li>
+          <li><b>The Last War</b><span>380 AS – present</span>The Rifts begin drifting together into one colossal super-Rift, <b>the Maw</b>. Whoever controls it could rewrite reality. The Accords collapse, and every army marches.</li>
+        </ol>
+        <h3>Key locations</h3>
+        <dl class="places">
+          <dt>Karrath Prime</dt><dd>Fortress-world of the Dominion, all iron citadels and foundries, with the dormant Heart Engine sealed at its heart. <i>Battlefield: Hold the Line, First Blood.</i></dd>
+          <dt>The Maw</dt><dd>The growing super-Rift, hanging in the sky like a vast eye ringed with violet lightning. Time slips, gravity shifts, and the dead do not always stay down. <i>Battlefield: Rift Surge.</i></dd>
+          <dt>Ashen Hollow</dt><dd>A world destroyed in the Drowning Years, grey ruins under a sky that never brightens. The Hollowed gather here.</dd>
+          <dt>The Gearfall Wastes</dt><dd>A machine graveyard of a hundred realities, ruled by the Nexari Collective. Every ruin is worth fighting over. <i>Battlefield: Scrap War.</i></dd>
+          <dt>Veilspire</dt><dd>The floating citadel of the Veilkeepers, drifting between realities. Only those invited can find it.</dd>
+        </dl>
+        <h3>Mysteries</h3>
+        <ul class="mysteries">
+          <li><b>Who, or what, was really behind the Shattering?</b> A Varkonian mistake, or something beyond the Veil using the Heart Engine to break free?</li>
+          <li><b>Why did the Vaultwrights disappear?</b> Some of their machines are still running. Someone may still be operating them.</li>
+          <li><b>The Riftspawn are evolving, but into what?</b> They set ambushes now, and seem to follow a single will.</li>
+          <li><b>The Veilkeepers know more than they say.</b> Are they trying to repair the Veil, or control it?</li>
+          <li><b>What lies at the heart of the Maw?</b> No one who has entered it has ever returned.</li>
+        </ul>
+      </article>
+
+      <article data-tab="factions" hidden>
+        <p class="note">Six factions march toward the Maw. The Varkonian Dominion and the Riftspawn are the launch factions you can play. The other four are waiting for their own Army steps.</p>
+        <div class="faction dominion">
+          <h3>The Varkonian Dominion</h3>
+          <blockquote>Order is the only wall that never falls.<cite>First Article of the Iron Oath</cite></blockquote>
+          <p>The oldest surviving empire in the Strata, ruled from Karrath Prime by the Iron Regent, <b>Severa Varkos</b>. General Aurek Varkos united his warring world through discipline rather than numbers, and his heirs conquered their entire reality. The Dominion woke the Heart Engine and carries the blame. Officially it was a “calculation error”. Inside the Dominion it is called <b>the Debt</b>: they broke the world, and only they have the discipline to fix it.</p>
+          <p>Every citizen swears the <b>Iron Oath</b>. The <b>Ledger of the Debt</b> records every life lost since the Shattering. Rank comes before name, and war machines are given names, histories and crews who serve them for life. Rift Energy is caged in armoured <b>Rift-cores</b>: safer than most factions' methods, but slower and less flexible. A Varkonian commander rarely gambles on power. They prefer to calculate.</p>
+          <p class="plays"><b>How they play.</b> High armour, strong ranged firepower, and commanders whose orders boost nearby units. Slower, fewer models and expensive units, and being caught in melee by a larger force is dangerous. Hold a strong position, build a firing line, and destroy the enemy before they arrive.</p>
+        </div>
+        <div class="faction swarm">
+          <h3>The Riftspawn</h3>
+          <blockquote>You cannot negotiate with a storm. You cannot reason with the swarm.<cite>Veilkeeper teaching</cite></blockquote>
+          <p>Creatures from realities so hostile nothing like human life could survive there. When the Veil cracked they found the doors open, and they came through hungry. Every Riftspawn belongs to a <b>Brood</b>, linked by instinct and scent, behaving almost like a single animal. They <b>feed on Rift Energy</b>, and each time they feed they change.</p>
+          <p>Swarmers hunt in huge numbers, Stalkers strike from hiding, Spitters launch corrosive bile, Brutes smash battle lines and <b>Brood-Mothers</b> spawn new creatures at the heart of each Brood. Lately they set ambushes and retreat into traps, as if following a single will. Varkonian scholars call it <b>the Choir</b>, after the low, layered humming survivors hear before a major attack.</p>
+          <p class="plays"><b>How they play.</b> Speed, numbers, cheap units and devastating close combat, and they evolve during battle by feeding on Rift Energy. Low armour, weak shooting, and most creatures die easily. Close the distance fast, tie up enemy units with Swarmers and Stalkers while Brutes break their lines.</p>
+        </div>
+        <h3>The eternal enemies</h3>
+        <p>The first Riftspawn came through on Karrath Prime itself, pouring out of the cracks around the Heart Engine. To the Varkonians the swarm is living proof of the Debt. To the Riftspawn, Karrath Prime holds the greatest source of Rift Energy outside the Maw.</p>
+        <ul class="mysteries">
+          <li><b>The Siege of the Engine Gate (0 AS).</b> The Bastion Guard held the tunnels for nine days. Fewer than one in ten survived. They still carry nine marks on their shields.</li>
+          <li><b>The Burning of Kesh (112 AS).</b> A Brood-Mother nested in the city of Kesh, and the Dominion burned it, with everyone still inside.</li>
+          <li><b>The Silent Retreat (391 AS).</b> A Riftspawn army withdrew from a battle it was winning and drew a Legion into a canyon where three more Broods waited. The first time the Dominion admitted the swarm could think.</li>
+        </ul>
+        <h3>Not yet playable</h3>
+        <dl class="places">
+          <dt>The Hollowed</dt><dd>The dead of shattered worlds, raised by Rift Energy. Slow but almost unbreakable; fallen models may rise again.</dd>
+          <dt>The Nexari Collective</dt><dd>A machine civilisation of precise robots, drones and linked gun platforms. Weaker when their network is broken.</dd>
+          <dt>The Ironclad Clans</dt><dd>Warrior clans whose world drowned. The best close-combat infantry in the game: few models, each one very tough.</dd>
+          <dt>The Veilkeepers</dt><dd>A secretive order of psychics who travel through small, controlled Rifts. Elite and mobile, with very few models.</dd>
+        </dl>
+      </article>
+
+      <article data-tab="units" hidden>
+        <p class="note">Legionaries, Swarmers, the volt rifle and rending claws use the example profiles from Core Rules Part 1. Every other profile here is provisional until the Army steps deliver the final unit cards.</p>
+        <div id="unit-cards"></div>
+      </article>
+
+      <article data-tab="rules" hidden>
+        <p class="note">Core Rules Part 1 as written: turns, movement, shooting and melee. Morale, commanders, full terrain and Rift Energy arrive with Part 2. Until then this game uses the short provisional rules at the end.</p>
+        <h3>The battle round</h3>
+        <p>A game lasts <b>five battle rounds</b>. In each round both players roll off and the winner chooses who activates first. Then players take turns activating one unit at a time. A unit takes <b>two actions</b>, then gets an activation token. If one side runs out of units, the other activates its remaining units one after another. The End Phase scores objectives.</p>
+        <h3>Actions</h3>
+        <dl class="rules">
+          <dt>Move</dt><dd>Move up to the Move stat. The only action you can take twice; a unit that moves twice can't Shoot or Charge.</dd>
+          <dt>Shoot</dt><dd>Attack an enemy unit in range and line of sight with ranged weapons.</dd>
+          <dt>Charge</dt><dd>Pick an enemy within 12", roll a D6 + your highest Move. Reach base contact and the Clash begins: you strike first with +1 to hit, then they strike back. Ends the activation; failing ends it too.</dd>
+          <dt>Fight</dt><dd>Attack an enemy you're already engaged with. Only you attack.</dd>
+          <dt>Aim</dt><dd>+1 to hit with this unit's next Shoot this activation.</dd>
+          <dt>Hold</dt><dd>Take no further action.</dd>
+          <dt>Withdraw</dt><dd>Uses both actions. Enemies in base contact make a Parting Strike, then move up to your Move, ending more than 1" from every enemy.</dd>
+        </dl>
+        <h3>Engaged units</h3>
+        <p>A unit with a model within 1" of an enemy model is <b>engaged</b>. It can only Fight or Withdraw (or fire Pistols at the unit it's engaged with). You can't shoot at an enemy that's engaged with one of your other units.</p>
+        <h3>Movement and terrain</h3>
+        <p>Models can't move through other models (except their own unit) and can't move within 1" of an enemy except by charging. Units end every move in <b>coherency</b>: each model within 2" of another from its unit. <b>Difficult ground</b> (ruins, rubble, craters, crystals, scrap, barricades) costs 2" for every inch. <b>Impassable</b> terrain (walls, bunkers, monoliths, chasms) can't be crossed.</p>
+        <h3>Attacks</h3>
+        <ol class="steps">
+          <li><b>Roll to hit</b> against Aim (ranged) or Fight (melee). Aim action +1; target over half range −1; Heavy weapon after moving −1.</li>
+          <li><b>The target saves</b> against its Armour, made worse by the weapon's Power: Armour 3+ against Power 1 saves on 4+. Cover gives +1 against shooting only. A save that needs 7+ can't be made.</li>
+          <li><b>Each failed save deals Damage.</b> The defender keeps assigning it to one model until it's removed; excess damage is lost.</li>
+        </ol>
+        <p>An unmodified 1 always fails and a 6 always succeeds. Modifiers on a roll never total more than +1 or −1. A unit is <b>in cover</b> when more than half its models are inside or behind terrain.</p>
+        <h3>Weapon traits</h3>
+        <dl class="rules" id="trait-list"></dl>
+        <h3>Key numbers</h3>
+        <div class="scroll"><table class="keys">
+          <tr><td>Unit coherency</td><td>2"</td></tr>
+          <tr><td>Engaged range</td><td>1"</td></tr>
+          <tr><td>Charge range</td><td>12"</td></tr>
+          <tr><td>Charge distance</td><td>D6 + Move</td></tr>
+          <tr><td>Charge bonus (Clash)</td><td>+1 to hit</td></tr>
+          <tr><td>Maximum modifier on any roll</td><td>+1 / −1</td></tr>
+          <tr><td>Game length</td><td>5 battle rounds</td></tr>
+        </table></div>
+        <h3>Provisional rules until Part 2</h3>
+        <dl class="rules">
+          <dt>Objectives</dt><dd>A side controls an objective if it has more models within 3" of it. Objectives score VP in the End Phase of every round. Each mission says how much they're worth.</dd>
+          <dt>Rift Energy</dt><dd>Each side starts with 1 and gains 1 every End Phase, plus 1 for each objective it controls (2 for the Rift in Rift Surge), up to 6.</dd>
+          <dt>Overcharge</dt><dd>Spend 1 Rift Energy before shooting a Rift-charged weapon: +1 Power and +1 Damage. Afterwards roll a D6: on a 1 the unit takes D3 damage. Varkonian Rift-cores hold most of it back, so they take only 1.</dd>
+          <dt>Evolve</dt><dd>Riftspawn only. Spend 2 Rift Energy during an activation to evolve the unit for the rest of the game: Hardened Carapace (Armour +1), Razor Claws (melee Power +1) or Fleet Limbs (+2" Move). Roll a D6: on a 1 the mutation goes wrong and the unit takes D3 damage.</dd>
+          <dt>Order</dt><dd>Field Captain, once per activation and free: a friendly unit within 6" that hasn't activated gets +1 to hit on its next Shoot this round.</dd>
+          <dt>Spawn</dt><dd>Brood-Mother action: D3 slain Swarmers return to a Swarmer unit within 6".</dd>
+          <dt>Camouflage</dt><dd>Stalkers: −1 to hit against them from more than 12" away.</dd>
+        </dl>
+        <h3>How the app plays the table</h3>
+        <p>Distances are measured edge to edge between bases. You move a unit by tapping where its centre should go; the app finds a legal spot for every model (paths around terrain and bases, difficult ground counted double, coherency kept). Line of sight is checked from either side and the centre of each base. Damage goes first to a wounded model, then to the model furthest from the attacker. Precise attacks hit the closest one.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== Settings ===================== -->
+  <section id="settings" class="screen page" aria-label="Settings" hidden>
+    <header class="bar">
+      <button class="icon-btn" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>Settings</h2>
+    </header>
+    <div class="page-body">
+      <label class="toggle"><input type="checkbox" id="set-sound" checked><span>Sound effects</span></label>
+      <label class="toggle"><input type="checkbox" id="set-tips" checked><span>Tips during battles</span></label>
+      <label class="toggle"><input type="checkbox" id="set-fast"><span>Fast animations</span></label>
+      <h3>Record</h3>
+      <div id="record" class="record"></div>
+      <button id="btn-reset-record" class="btn small" type="button">Clear record</button>
+    </div>
+  </section>
+
+  <div id="modal" class="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/pathing.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/play.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
