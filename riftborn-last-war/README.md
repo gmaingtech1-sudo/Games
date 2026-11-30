@@ -53,7 +53,7 @@ The battle saves itself after every activation. **Continue battle** on the title
 | First Blood | Outskirts of Karrath Prime | Training. Hold three beacons, 1 VP each per round. |
 | Hold the Line | The Engine Gate, Karrath Prime | The Dominion defends three gates against a bigger swarm. Each round the Dominion scores 1 VP and the Riftspawn 2 VP per gate held. A draw goes to the Dominion. |
 | The Nest | The ruins of Kesh | Kill the Brood-Mother before round five ends. She spawns D3+1 new Swarmers every round. |
-| Rift Surge | Beneath the Maw | The central Rift is worth the round number in VP and extra Rift Energy, and lashes out at anyone near it. |
+| Rift Surge | Beneath the Maw | The central Rift is worth the round number in VP and extra Rift Energy, and lashes out at anyone near it. The swarm brings an extra pack of Swarmers. |
 | Scrap War | The Gearfall Wastes | Five salvage objectives; the fallen starship in the middle is worth 2. |
 
 ## The rules

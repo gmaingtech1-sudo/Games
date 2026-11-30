@@ -177,12 +177,13 @@
       name: 'Rift Surge',
       place: 'Beneath the Maw',
       tag: 'Race for the Rift',
-      brief: 'Under the Maw the land is a patchwork of a hundred realities. A new Rift is tearing open in the middle of the field, and whoever holds it drinks its power.',
+      brief: 'Under the Maw the land is a patchwork of a hundred realities. A new Rift is tearing open in the middle of the field, and whoever holds it drinks its power. The Maw draws the Broods like a beacon: the swarm brings an extra pack of Swarmers.',
       goal: 'The Rift in the centre is worth as many VP as the round number (1 in round 1, up to 5 in round 5) and gives +1 Rift Energy. The two flank objectives are worth 1 VP each. At the end of each round, every unit within 3" of the Rift rolls a D6: on a 1 it takes 1 damage.',
       sky: 'maw',
       special: 'surge',
       zones: { dominion: [2, 38, 46, 47.5], swarm: [2, 0.5, 46, 10] },
-      armies: FULL,
+      // The Maw draws every Brood like a beacon: the swarm brings an extra pack.
+      armies: { dominion: FULL.dominion, swarm: FULL.swarm.concat([['swarmers', 24, 2]]) },
       objectives: [
         { x: 24, y: 24, name: 'The Rift', vp: 'round', rift: true },
         { x: 7, y: 24, name: 'West shard', vp: 1 },
