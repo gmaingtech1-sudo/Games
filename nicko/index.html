@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>NICKO</title>
+<meta name="description" content="NICKO, your pocket AI assistant: talk or type, and it handles to-dos, reminders, timers, notes, messages, calls, alarms and questions.">
+<meta name="theme-color" content="#2a3cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NICKO">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nicko.css">
+</head>
+<body>
+<div class="app" data-tab="chat">
+  <header class="top">
+    <div class="bar">
+      <h1 class="word">NICKO</h1>
+      <button type="button" class="pill" id="brainpill" aria-label="Brain speed">Fast</button>
+      <button type="button" class="icon" id="voice" aria-pressed="false" aria-label="Read replies aloud" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    </div>
+    <div class="hero">
+      <svg class="face" id="face" viewBox="0 0 140 140" data-s="idle" role="button" aria-label="Talk to NICKO" tabindex="0">
+        <circle class="ring r1" cx="70" cy="76" r="54"/>
+        <circle class="ring r2" cx="70" cy="76" r="54"/>
+        <ellipse class="floor" cx="70" cy="133" rx="36" ry="4.5"/>
+        <line class="ant" x1="70" y1="30" x2="70" y2="15"/>
+        <circle class="bulb" cx="70" cy="11" r="7"/>
+        <circle class="head" cx="70" cy="76" r="48"/>
+        <path class="shade" d="M22 76a48 48 0 0 0 96 0a48 39 0 0 1-96 0z"/>
+        <g class="eyes"><ellipse class="eye" cx="54" cy="70" rx="7" ry="9.5"/><ellipse class="eye" cx="86" cy="70" rx="7" ry="9.5"/><circle class="spark" cx="56.5" cy="66" r="2.4"/><circle class="spark" cx="88.5" cy="66" r="2.4"/></g>
+        <circle class="cheek" cx="40" cy="88" r="6.5"/><circle class="cheek" cx="100" cy="88" r="6.5"/>
+        <path class="mouth" d="M59 91q11 10 22 0"/>
+        <ellipse class="talk" cx="70" cy="95" rx="8" ry="6.5"/>
+      </svg>
+      <div>
+        <p class="hello" id="hello">Hello</p>
+        <p class="clock" id="clock"></p>
+        <p class="status" id="status">Ready when you are.</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-t="chat" aria-selected="true">Chat</button>
+      <button type="button" data-t="today" aria-selected="false">Today<span class="badge" id="tb" hidden></span></button>
+      <button type="button" data-t="notes" aria-selected="false">Notes</button>
+      <button type="button" data-t="mem" aria-selected="false">Me</button>
+    </nav>
+  </header>
+
+  <section class="pane" id="p-chat" aria-label="Chat">
+    <div id="log" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button type="button" data-q="What can you do?">What can you do?</button>
+      <button type="button" data-q="What's the weather like today?">Weather today</button>
+      <button type="button" data-q="Help me plan my day">Plan my day</button>
+      <button type="button" data-q="Text Mum that I'm running 10 minutes late" data-only="android">Text Mum I'm late</button>
+      <button type="button" data-q="Wake me up at 7am tomorrow" data-only="android">Wake me at 7am</button>
+      <button type="button" data-q="Set a 10 minute pasta timer">10 minute pasta timer</button>
+      <button type="button" data-q="Remind me to call the dentist tomorrow at 9am">Remind me to call the dentist</button>
+      <button type="button" data-q="Add eggs, bread and milk to my list">Add eggs, bread and milk</button>
+      <button type="button" data-q="Turn on the torch" data-only="android">Torch on</button>
+      <button type="button" data-q="Directions to the nearest petrol station">Nearest petrol station</button>
+      <button type="button" data-q="Write a text to say I'm running 10 minutes late" data-only="web">Text that I'm running late</button>
+    </div>
+  </section>
+
+  <section class="pane side" id="p-today" aria-label="Today">
+    <div class="sec">
+      <div class="sh"><h2>Timers</h2><div class="quick" id="quick"><button type="button" data-min="1">1 min</button><button type="button" data-min="5">5 min</button><button type="button" data-min="10">10 min</button><button type="button" data-min="25">25 min</button></div></div>
+      <div id="tms"></div>
+    </div>
+    <div class="sec">
+      <div class="sh"><h2>Reminders</h2></div>
+      <div id="rems"></div>
+      <form class="addrow" id="remf"><input id="remt" placeholder="Remind me to…" autocomplete="off" aria-label="Reminder"><input id="remw" type="datetime-local" aria-label="When"><button>Add</button></form>
+    </div>
+    <div class="sec">
+      <div class="sh"><h2>To-do</h2></div>
+      <form class="addrow" id="todof"><input id="todot" placeholder="Add a to-do" autocomplete="off" aria-label="New to-do"><button>Add</button></form>
+      <div id="todos"></div>
+    </div>
+    <p class="small" id="ringnote">Timers and reminders ring while NICKO is open on your screen.</p>
+  </section>
+
+  <section class="pane side" id="p-notes" aria-label="Notes">
+    <div class="sec">
+      <div class="sh"><h2>Notes</h2><button type="button" class="mini" id="newnote">New note</button></div>
+      <form id="notef" hidden><input class="field" id="nt" placeholder="Title" autocomplete="off" aria-label="Note title"><textarea class="field" id="nb" rows="5" placeholder="Write anything…" aria-label="Note"></textarea><div class="cb"><button type="submit">Save note</button><button type="button" class="ghost" id="ncancel">Cancel</button></div></form>
+      <input class="field" id="nsearch" type="search" placeholder="Search notes" aria-label="Search notes">
+      <div id="notes"></div>
+    </div>
+  </section>
+
+  <section class="pane side" id="p-mem" aria-label="Me">
+    <div class="sec">
+      <div class="sh"><h2>What I know about you</h2></div>
+      <form class="addrow" id="memf"><input id="memt" placeholder="e.g. My favourite food is pizza" autocomplete="off" aria-label="Something to remember"><button>Save</button></form>
+      <div id="mems"></div>
+    </div>
+    <div class="sec">
+      <h2>Settings</h2>
+      <div class="set"><span>Brain<small>Fast answers quickly. Smart thinks harder.</small></span><div class="seg" id="tier"><button type="button" data-v="fast">Fast</button><button type="button" data-v="smart">Smart</button></div></div>
+      <div class="set" id="voicerow" hidden><span>Read every reply aloud</span><button type="button" class="sw" id="voice2" role="switch" aria-checked="false" aria-label="Read every reply aloud"></button></div>
+      <div class="set" id="notifyrow" hidden><span>Phone notifications<small id="notifytxt"></small></span><button type="button" class="mini" id="notifybtn">Turn on</button></div>
+      <div class="set"><span>Claude API key<small id="keytxt"></small></span><div class="pair"><button type="button" class="mini" id="keychange">Change</button><button type="button" class="mini" id="keyremove">Remove</button></div></div>
+      <div class="set"><span>Chat history</span><button type="button" class="mini" id="clear">Clear chat</button></div>
+      <p class="small">Your key, chats, lists, notes and memories are saved only on this device. Messages go straight from here to Anthropic's Claude API, and usage is billed to your Claude Console account. If Claude declines a request, a backup Claude model may answer instead.</p>
+    </div>
+  </section>
+
+  <form class="comp" id="comp">
+    <button type="button" class="round mic" id="mic" aria-label="Talk to NICKO" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="q" rows="1" placeholder="Ask NICKO anything…" aria-label="Message NICKO"></textarea>
+    <button type="submit" class="round send" id="send" aria-label="Send"></button>
+  </form>
+</div>
+
+<div class="setup" id="setup" hidden>
+  <div class="setup-in">
+    <svg class="face" viewBox="0 0 140 140" data-s="idle" aria-hidden="true">
+      <ellipse class="floor" cx="70" cy="133" rx="36" ry="4.5"/>
+      <line class="ant" x1="70" y1="30" x2="70" y2="15"/>
+      <circle class="bulb" cx="70" cy="11" r="7"/>
+      <circle class="head" cx="70" cy="76" r="48"/>
+      <path class="shade" d="M22 76a48 48 0 0 0 96 0a48 39 0 0 1-96 0z"/>
+      <g class="eyes"><ellipse class="eye" cx="54" cy="70" rx="7" ry="9.5"/><ellipse class="eye" cx="86" cy="70" rx="7" ry="9.5"/><circle class="spark" cx="56.5" cy="66" r="2.4"/><circle class="spark" cx="88.5" cy="66" r="2.4"/></g>
+      <circle class="cheek" cx="40" cy="88" r="6.5"/><circle class="cheek" cx="100" cy="88" r="6.5"/>
+      <path class="mouth" d="M59 91q11 10 22 0"/>
+    </svg>
+    <h1 class="word">Hi, I'm NICKO</h1>
+    <p class="lead">Your pocket assistant. My brain is Claude, by Anthropic, and I need your own Claude API key to think.</p>
+    <ol class="steps">
+      <li>Sign in or sign up at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. That's the Claude Console, which is separate from the Claude app.</li>
+      <li>Tap <b>Create key</b>, name it NICKO, and copy it.</li>
+      <li>Paste it here.</li>
+    </ol>
+    <form id="keyf"><input id="keyin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" aria-label="Claude API key"><button id="keygo">Connect</button></form>
+    <p class="keyerr" id="keyerr" role="alert" hidden></p>
+    <p class="small">Your key is saved only on this device and only ever sent to Anthropic. Usage is billed to your Console account, separately from any Claude subscription.</p>
+    <button type="button" class="ghostw" id="keycancel" hidden>Cancel</button>
+  </div>
+</div>
+
+<div id="alert" hidden role="alertdialog" aria-live="assertive"><h3></h3><p></p><div class="cb"><button type="button" id="ok">Done</button><button type="button" id="snooze">Snooze 10 min</button></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script src="js/vendor/anthropic-sdk.js"></script>
+<script src="js/host.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

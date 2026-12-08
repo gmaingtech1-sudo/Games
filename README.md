@@ -12,6 +12,13 @@ Small games for phones. Each one lives in its own folder.
 | [Cosmos 360](cosmos-360/) | A to-scale universe to explore in 360°. Look around by dragging or moving your phone, fly to real planets and moons where they are today, scan them for your logbook, and jump to Alpha Centauri, TRAPPIST-1 and the black hole at the centre of the Milky Way. |
 | [Starforge](starforge/) | A space shooter where you build your own starfighter. Pick its hull, wings, engine, weapon and special, paint it, then blast through waves of enemy ships and bosses to earn credits for better parts. |
 
+## Apps
+
+| App | Description |
+| --- | --- |
+| [NICKO](nicko/) | A pocket AI assistant powered by Claude. Talk or type, and it answers questions (with web search), keeps your to-do list, sets timers and reminders, saves notes, remembers things about you and writes your texts and emails. Uses your own Claude API key. |
+| [NICKO for Android](nicko-android/) | The same assistant as an installable Android app, which can also call and text your contacts, set clock alarms, add calendar events, navigate, open apps, play music and work the torch. [Download the APK](nicko-android/dist/nicko.apk). |
+
 ## Books
 
 | Book | Description |
