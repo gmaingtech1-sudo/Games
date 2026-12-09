@@ -135,13 +135,34 @@ window.Host = (() => {
   } : null;
 
   /* ---------- notifications for timers and reminders ---------- */
+  // In the Android app they are real alarms that ring even with NICKO closed.
+  // In a browser (a PC, mostly) NICKO has to stay open, but a notification
+  // pops up when its window is minimised or behind other windows.
+  const webNotify = !native && 'Notification' in window;
   const alerts = {
-    // Real phone notifications only in the app; the page rings while open.
-    supported: native,
-    // [{id, at (ms), title, text}] - replaces everything scheduled before.
+    supported: native || webNotify,
+    whenClosed: native,
+    // [{id, at (ms), title, text}] - replaces everything scheduled before (Android only).
     sync(list) { if (native) try { A.syncAlerts(JSON.stringify(list)); } catch {} },
-    permission() { return native ? !!A.notifyPermission() : false; },
-    request() { return native ? ask('requestNotifyPermission') : Promise.resolve(false); }
+    permission() { return native ? !!A.notifyPermission() : webNotify && Notification.permission === 'granted'; },
+    blocked() { return webNotify && Notification.permission === 'denied'; },
+    request() {
+      if (native) return ask('requestNotifyPermission');
+      if (!webNotify) return Promise.resolve(false);
+      try { return Promise.resolve(Notification.requestPermission()).then(p => p === 'granted', () => false); } catch { return Promise.resolve(false); }
+    },
+    // Shows one now; the Android app posts its own from the alarm instead.
+    show(title, text) {
+      if (native || !alerts.permission()) return;
+      const opts = { body: text, icon: 'icons/icon-192.png', tag: 'nicko-' + Date.now(), requireInteraction: true };
+      try {
+        const n = new Notification(title, opts);
+        n.onclick = () => { try { window.focus(); } catch {} n.close(); };
+      } catch {
+        // Some browsers (Chrome on Android) only allow them through a service worker.
+        if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, opts)).catch(() => {});
+      }
+    }
   };
 
   function vibrate(pattern) {
@@ -152,6 +173,8 @@ window.Host = (() => {
   return {
     native, on, speech, tts, phone, alerts, vibrate,
     onBack(fn) { backHandler = fn; },
-    platform: native ? 'android' : /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : 'web'
+    // android (the app), ios, mobile (a phone browser) or desktop (a PC or Mac)
+    platform: native ? 'android' : /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'ios'
+      : /Android|Mobile/.test(navigator.userAgent) ? 'mobile' : 'desktop'
   };
 })();

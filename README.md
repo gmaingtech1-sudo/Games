@@ -18,6 +18,7 @@ Small games for phones. Each one lives in its own folder.
 | --- | --- |
 | [NICKO](nicko/) | A pocket AI assistant powered by Claude. Talk or type, and it answers questions (with web search), keeps your to-do list, sets timers and reminders, saves notes, remembers things about you and writes your texts and emails. Uses your own Claude API key. |
 | [NICKO for Android](nicko-android/) | The same assistant as an installable Android app, which can also call and text your contacts, set clock alarms, add calendar events, navigate, open apps, play music and work the torch. [Download the APK](nicko-android/dist/nicko.apk). |
+| [NICKO for PC](nicko-pc/) | The same assistant for Windows, Mac and Linux. It opens in its own window, and on Windows it installs to the Start menu and desktop. [Download the zip](nicko-pc/dist/NICKO-for-PC.zip). |
 
 ## Books
 

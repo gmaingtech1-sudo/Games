@@ -1,7 +1,7 @@
 /* NICKO: offline support. Serves the cached app instantly and refreshes the
    cache in the background, so updates land on the next launch. Only NICKO's
    own files and its fonts are cached: never anything from the Claude API. */
-const CACHE = 'nicko-v1';
+const CACHE = 'nicko-v2';
 const SHELL = [
   './',
   'index.html',

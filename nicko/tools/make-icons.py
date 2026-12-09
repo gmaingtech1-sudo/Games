@@ -3,7 +3,9 @@
 
 Writes the web icons to nicko/icons/ and, when ../nicko-android exists, the
 Android launcher icons (legacy, adaptive foreground and monochrome) to its
-res/mipmap-*/ folders, and the notification icon to res/drawable-*/. Run from anywhere: python3 nicko/tools/make-icons.py
+res/mipmap-*/ folders, and the notification icon to res/drawable-*/. When
+../nicko-pc exists, also writes the Windows icon, nicko.ico, to its launchers/
+folder. Run from anywhere: python3 nicko/tools/make-icons.py
 """
 import os
 from PIL import Image, ImageDraw
@@ -11,6 +13,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.normpath(os.path.join(HERE, '..', 'icons'))
 ANDROID = os.path.normpath(os.path.join(HERE, '..', '..', 'nicko-android', 'res'))
+PC = os.path.normpath(os.path.join(HERE, '..', '..', 'nicko-pc', 'launchers'))
 
 COBALT = (42, 60, 255, 255)
 WHITE = (255, 255, 255, 255)
@@ -119,6 +122,13 @@ def main():
             os.makedirs(stat, exist_ok=True)
             face(round(24 * m), 0.46, mono=True).save(os.path.join(stat, 'ic_stat_nicko.png'))
         print('android icons ->', ANDROID)
+
+    if os.path.isdir(PC):
+        # Each size drawn on its own, so the small ones stay crisp in the taskbar.
+        sizes = (256, 128, 64, 48, 32, 24, 16)
+        imgs = [tile(s, 0.36, 0.22) for s in sizes]
+        imgs[0].save(os.path.join(PC, 'nicko.ico'), sizes=[(s, s) for s in sizes], append_images=imgs[1:])
+        print('windows icon ->', PC)
 
 
 SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">

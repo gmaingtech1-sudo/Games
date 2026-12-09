@@ -1,0 +1,49 @@
+NICKO for PC
+============
+
+NICKO is your AI assistant. On a PC it opens in a window of its own, like any
+other app. It needs Microsoft Edge or Google Chrome (Edge comes with Windows).
+
+You also need an Anthropic API key. NICKO asks for it the first time it opens
+and shows you where to get one.
+
+
+WINDOWS
+-------
+1. Unzip first: right-click the NICKO zip file and choose "Extract All".
+2. Open the folder that makes, and double-click "Install NICKO (Windows)".
+3. If Windows says "Windows protected your PC", click "More info", then
+   "Run anyway". This shows for any app that isn't from a big publisher.
+
+NICKO opens, and you'll find it in the Start menu and on your desktop.
+To keep it on the taskbar, right-click NICKO in the Start menu and choose
+"Pin to taskbar". After installing you can delete the zip and this folder.
+
+To try NICKO without installing it, use "Start NICKO (Windows)" instead.
+
+To remove NICKO: Settings > Apps > Installed apps > NICKO > Uninstall.
+This also deletes your saved key, chats and lists from this PC.
+
+
+MAC
+---
+1. Double-click the zip to unzip it.
+2. In the NICKO folder, right-click "Start NICKO (Mac)" and choose "Open",
+   then "Open" again. (A plain double-click is refused the first time,
+   because the file is not from the App Store.)
+   NICKO opens in Chrome or Edge. A Terminal window opens too; you can close it.
+
+
+LINUX
+-----
+Run "Start NICKO (Linux).sh" (in many file managers: right-click, Run as a
+program; or from a terminal). It uses Chrome, Edge, Chromium or Brave.
+
+
+GOOD TO KNOW
+------------
+- Timers and reminders ring while NICKO's window is open, even minimised.
+  If you close the window, they ring the next time you open it.
+- To talk to NICKO, click the mic. The first time, allow the microphone.
+- Your key, chats and lists stay on this PC, in NICKO's own browser profile,
+  apart from your normal browsing. Messages go straight to Anthropic.

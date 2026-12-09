@@ -11,6 +11,9 @@ const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const STOP = '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>';
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
 const PHONE = Host.native;
+const DESKTOP = Host.platform === 'desktop';
+// The PC launchers open NICKO from files on disk, where the browser may not offer pop-ups.
+const LOCALFILE = location.protocol === 'file:';
 const app = $('.app'), face = $('#face'), log = $('#log'), q = $('#q');
 
 let store = new Map(LS.get(K.items, []).filter(x => x && x.id && x.kind).map(x => [x.id, x]));
@@ -51,8 +54,15 @@ function ring(){
   try{ if(ac){ const t0 = ac.currentTime; for(let i = 0; i < 6; i++){ const o = ac.createOscillator(), g = ac.createGain(), s = t0 + i * .22; o.frequency.value = i % 2 ? 660 : 880; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.3, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .2); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + .21); } } }catch{}
   Host.vibrate([250, 120, 250]);
 }
-function alarm(title, text, rem, quiet){ alerts.push({title, text, rem}); if(alerts.length === 1) showAlert(); if(!quiet){ ring(); if(prefs.voice) say(title + '. ' + text); } }
-function showAlert(){ const a = alerts[0], el = $('#alert'); el.hidden = !a; if(a){ el.querySelector('h3').textContent = a.title; el.querySelector('p').textContent = a.text; $('#snooze').hidden = !a.rem; } setFace(); }
+const away = () => document.hidden || !document.hasFocus();
+function alarm(title, text, rem, quiet){
+  alerts.push({title, text, rem}); if(alerts.length === 1) showAlert();
+  if(quiet) return;
+  ring(); if(prefs.voice) say(title + '. ' + text);
+  if(away()) Host.alerts.show(title, text);
+}
+const TITLE = document.title;
+function showAlert(){ const a = alerts[0], el = $('#alert'); el.hidden = !a; if(a){ el.querySelector('h3').textContent = a.title; el.querySelector('p').textContent = a.text; $('#snooze').hidden = !a.rem; } document.title = a ? '(!) ' + a.title + ' - ' + TITLE : TITLE; setFace(); }
 $('#ok').onclick = () => { alerts.shift(); showAlert(); };
 $('#snooze').onclick = () => { const a = alerts.shift(); if(a && a.rem){ const r = store.get(a.rem.id) || a.rem; upd(r, {fired:false, due:stamp(new Date(Date.now() + 600000))}); toast('Snoozed for 10 minutes'); } showAlert(); };
 function tick(){
@@ -62,6 +72,16 @@ function tick(){
   for(const r of list('rem')){ const d = parseWhen(r.due); if(!r.fired && d && d.getTime() <= now){ upd(r, {fired:true}); const late = now - d.getTime() > 180000; alarm(late ? 'Missed reminder' : 'Reminder', r.text, r, late); } }
 }
 setInterval(tick, 1000);
+// A minimised window only runs the ticker about once a minute, so the next
+// timer or reminder also gets a timeout of its own, which fires on time.
+let nextT = 0;
+function scheduleNext(){
+  clearTimeout(nextT);
+  const now = Date.now();
+  const due = timers.map(t => t.end).concat(list('rem').filter(r => !r.fired).map(r => (parseWhen(r.due) || new Date(0)).getTime())).filter(t => t > now);
+  if(!due.length) return;
+  nextT = setTimeout(tick, Math.min(Math.min(...due) - now + 30, 3600000));
+}
 // Real phone notifications for when NICKO is closed (Android app).
 let syncQueued = false;
 function syncAlerts(){
@@ -77,7 +97,7 @@ function syncAlerts(){
   }, 0);
 }
 function askNotify(){
-  if(!Host.alerts.supported || prefs.askedNotify || Host.alerts.permission()) return;
+  if(!Host.alerts.supported || prefs.askedNotify || Host.alerts.permission() || Host.alerts.blocked()) return;
   prefs.askedNotify = true; LS.set(K.set, prefs);
   Host.alerts.request().then(paintNotify, paintNotify);
 }
@@ -123,7 +143,7 @@ function msgHTML(m){
 }
 const WELCOME = PHONE
   ? `<div class="msg ai"><div class="bub"><p>Hi, I'm NICKO, your pocket assistant. Tell me what you need and I'll handle it: calls and texts, alarms, calendar, directions, music, the torch, to-dos, reminders, timers, notes, and anything you want to know.</p><p>Tap the mic or my face to talk, or type below.</p></div></div>`
-  : `<div class="msg ai"><div class="bub"><p>Hi, I'm NICKO, your pocket assistant. Tell me what you need and I'll handle it: questions, the weather and news, to-dos, reminders, timers, notes, directions, and messages to write.</p><p>Talk to me with the mic, or type below.</p></div></div>`;
+  : `<div class="msg ai"><div class="bub"><p>Hi, I'm NICKO, your ${DESKTOP ? '' : 'pocket '}assistant. Tell me what you need and I'll handle it: questions, the weather and news, to-dos, reminders, timers, notes, directions, and messages to write.</p><p>${DESKTOP ? 'Type below and press Enter, or click the mic to talk.' : 'Talk to me with the mic, or type below.'}</p></div></div>`;
 function renderLog(){ log.innerHTML = (chat.length ? '' : WELCOME) + chat.map(msgHTML).join(''); $('#chips').hidden = chat.length > 2; log.scrollTop = log.scrollHeight; }
 let paintQ = new Set(), paintRaf = 0;
 function paint(m){ paintQ.add(m); if(!paintRaf) paintRaf = requestAnimationFrame(flushPaint); }
@@ -170,7 +190,7 @@ On this phone you can:
 - add_calendar_event opens the calendar with the event filled in; the user taps save.
 - navigate opens maps; open_app opens any installed app by name; play_music plays a song, artist or playlist; share_text opens the share sheet; flashlight, set_volume (media volume), open_settings (wifi, bluetooth and so on) and phone_status (battery).
 - You cannot read the user's messages, emails, photos or notifications, see the screen or camera, or change wifi or bluetooth yourself (open_settings shows the switch).` : `
-NICKO is running in a web browser here, so you cannot make calls, send texts or emails, set phone alarms, open other apps or change phone settings. Offer the closest thing: draft_message for a text or email (the user taps to send), navigate or make_link for maps and websites, add_calendar_event for a calendar link, and set_timer or add_reminder (these ring while NICKO is open on screen). Mention the browser limit once when it matters.`}`;
+${DESKTOP ? 'NICKO is running on the user\'s computer, in its own browser window' : 'NICKO is running in a web browser here'}, so you cannot make calls, send texts or emails, set alarms in other apps, open other programs or change device settings. Offer the closest thing: draft_message for a text or email (${DESKTOP ? 'an email opens in their email program; a text can be copied' : 'the user taps to send'}), navigate or make_link for maps and websites, add_calendar_event for a calendar link, and set_timer or add_reminder (these ring while NICKO is open${DESKTOP ? ', even minimised, and pop up a notification if allowed' : ' on screen'}). Mention the limit once when it matters.`}`;
 
 function contextNote(){
   const now = new Date();
@@ -342,6 +362,14 @@ async function send(text, viaVoice){
 $('#comp').addEventListener('submit', e => { e.preventDefault(); if(busy){ busy.abort(); return; } send(q.value); });
 q.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && !PHONE){ e.preventDefault(); $('#comp').requestSubmit(); } });
 q.addEventListener('input', grow);
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(!$('#alert').hidden){ $('#ok').click(); return; }
+  if(listening){ Host.speech.stop(); return; }
+  if(speaking) try{ Host.tts.stop(); }catch{}
+});
+// Coming back to NICKO catches up on anything that came due while it was hidden.
+document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if(b) send(b.dataset.q); });
 for(const b of document.querySelectorAll('[data-only]')) b.hidden = b.dataset.only !== (PHONE ? 'android' : 'web');
 
@@ -400,6 +428,7 @@ function renderSide(){
   $('#mems').innerHTML = mem.length ? mem.map(x => `<div class="memi"><span>${esc(x.text)}</span><button type="button" class="x" data-del="${esc(x.id)}" aria-label="Forget this">×</button></div>`).join('') : "<p class=\"empty\">I don't know anything about you yet. Tell me your name, the people in your life, what you like, and I'll remember.</p>";
   paintClock();
   syncAlerts();
+  scheduleNext();
 }
 function renderNotes(){
   const s = $('#nsearch').value.trim().toLowerCase();
@@ -441,11 +470,24 @@ function paintNotify(){
   if(!Host.alerts.supported) return;
   const on = Host.alerts.permission();
   $('#notifyrow').hidden = false;
-  $('#notifytxt').textContent = on ? 'On: timers and reminders still ring when NICKO is closed.' : 'Off: timers and reminders only ring while NICKO is open.';
-  $('#notifybtn').hidden = on;
-  $('#ringnote').textContent = on ? 'Timers and reminders ring here, and as phone notifications when NICKO is closed.' : 'Timers and reminders ring while NICKO is open. Turn on notifications in Me to get them when it is closed.';
+  if(Host.alerts.whenClosed){
+    $('#notifytxt').textContent = on ? 'On: timers and reminders still ring when NICKO is closed.' : 'Off: timers and reminders only ring while NICKO is open.';
+    $('#ringnote').textContent = on ? 'Timers and reminders ring here, and as phone notifications when NICKO is closed.' : 'Timers and reminders ring while NICKO is open. Turn on notifications in Me to get them when it is closed.';
+  } else {
+    $('#notifylabel').textContent = DESKTOP ? 'Desktop notifications' : 'Notifications';
+    $('#notifytxt').textContent = on ? 'On: a pop-up when a timer or reminder goes off while NICKO is in the background.' : !Host.alerts.blocked() ? 'Off: get a pop-up when NICKO is in the background.'
+      : LOCALFILE ? 'Not available in this window. Timers and reminders still ring in NICKO.' : 'Blocked: allow them in the browser\'s site settings (the icon left of the address).';
+    $('#ringnote').textContent = 'Timers and reminders ring while NICKO is open' + (DESKTOP ? ', even minimised. Keep its window open to hear them.' : ' on your screen.');
+  }
+  $('#notifybtn').hidden = on || Host.alerts.blocked();
 }
-$('#notifybtn').onclick = () => Host.alerts.request().then(ok => { paintNotify(); if(!ok) toast('Notifications are off for NICKO. You can allow them in Settings, Apps, NICKO.'); }, paintNotify);
+$('#notifybtn').onclick = () => Host.alerts.request().then(ok => { paintNotify(); if(!ok) toast(PHONE ? 'Notifications are off for NICKO. You can allow them in Settings, Apps, NICKO.' : LOCALFILE ? 'Pop-ups are not available in this window. Timers still ring in NICKO.' : 'Notifications are off. You can allow them in the browser\'s site settings.'); }, paintNotify);
+
+/* ---------- installing from a browser (Chrome, Edge) ---------- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installrow').hidden = false; });
+addEventListener('appinstalled', () => { installEvt = null; $('#installrow').hidden = true; toast('NICKO is installed. Find it with your other apps.'); });
+$('#installbtn').onclick = () => { if(!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; $('#installrow').hidden = true; }); };
 let clearArm = 0;
 $('#clear').onclick = () => { if(Date.now() - clearArm < 4000){ chat = []; saveChat(); Brain.reset(); renderLog(); $('#clear').textContent = 'Clear chat'; clearArm = 0; toast('Chat cleared'); return; } clearArm = Date.now(); $('#clear').textContent = 'Tap again to clear'; setTimeout(() => { $('#clear').textContent = 'Clear chat'; }, 4000); };
 
