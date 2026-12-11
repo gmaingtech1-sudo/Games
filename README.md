@@ -17,3 +17,4 @@ Small games for phones. Each one lives in its own folder.
 | Book | Description |
 | --- | --- |
 | [The Magic Sword](the-magic-sword/) | A fantasy adventure in twelve chapters. Leo Smith is scared of almost everything, but when his grandad vanishes through a little door at the back of the forge, Leo takes the family's magic sword and goes after him. |
+| [The Magic Series website](the-magic-series/) | An author website for The Magic Ruby, Book One of The Magic Series by Luke Nixon: the cover, a sample-pages reader, the ten-book series shelf, news, a basket and a contact form. |
