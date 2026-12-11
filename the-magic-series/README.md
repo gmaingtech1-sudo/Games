@@ -29,6 +29,6 @@ Almost everything lives in `js/content.js`:
 | `news` | News posts. The three there now are examples. |
 | `sample` | The sample pages. **The text there now is a placeholder**: replace it with your real opening. |
 
-The book cover image is `images/book-one-cover.webp`, cut out of the design mock-up. Swap in the final cover file when you have it, keeping the same name.
+The book cover is `images/book-one-cover.webp`. It was taken from a small screenshot, so it is a little soft: for a sharp picture, replace it with the full-size cover file under the same name. The hero builds the 3D book (spine, tilt and glow) around this flat cover in CSS, so any flat cover image works.
 
 Short notes in italics on the page (under the author bio, the news, the sample and the basket) tell you what to replace. Delete them once you have.

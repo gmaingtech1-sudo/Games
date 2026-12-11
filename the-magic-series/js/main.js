@@ -205,7 +205,7 @@
     const n = WORDS[i] || i + 1;
     const title = b.title || "Title to be revealed";
     const cover = b.cover
-      ? `<div class="cv"><img src="${esc(b.cover)}" width="484" height="732" loading="lazy" alt="Cover of ${esc(title)}"></div>`
+      ? `<div class="cv"><img src="${esc(b.cover)}" width="526" height="806" loading="lazy" alt="Cover of ${esc(title)}"></div>`
       : `<div class="cv soon" aria-hidden="true"><div><div class="n">Book ${n}</div><div class="q">?</div><svg><use href="#gem"/></svg></div></div>`;
     const acts = b.out ? `<div class="acts"><button class="btn ruby" type="button" data-buy>Buy</button><button class="btn line" type="button" data-sample>Sample</button></div>` : "";
     return `<li>${cover}<div class="meta"><span>Book ${n}</span><span class="pill${b.out ? " out" : ""}">${b.out ? "Out now" : "Coming soon"}</span></div><h3>${esc(title)}</h3>${acts}</li>`;
@@ -224,7 +224,7 @@
 
   /* ---------------- news ---------------- */
   const art = a => a === "cover"
-    ? `<div class="art"><img src="images/book-one-cover.webp" width="484" height="732" loading="lazy" alt=""></div>`
+    ? `<div class="art"><img src="images/book-one-cover.webp" width="526" height="806" loading="lazy" alt=""></div>`
     : a === "sample"
       ? `<div class="art sample"><svg aria-hidden="true"><use href="#i-book"/></svg></div>`
       : `<div class="art"><div class="gems">${gemRow}</div></div>`;
@@ -298,7 +298,7 @@
     cartBtn.setAttribute("aria-label", `Open basket, ${n} item${n === 1 ? "" : "s"}`);
     $("#lines").innerHTML = basket.length ? basket.map(l => {
       const f = fmt(l.id);
-      return `<li><img src="images/book-one-cover.webp" width="484" height="732" alt="">
+      return `<li><img src="images/book-one-cover.webp" width="526" height="806" alt="">
         <div class="t"><b>The Magic Ruby</b><small>${esc(f.name)} &middot; ${money(f.price)}</small></div>
         <div class="r"><div class="stepper"><button type="button" data-dec="${f.id}" aria-label="One fewer ${esc(f.name)}">&minus;</button><output>${l.qty}</output><button type="button" data-inc="${f.id}" aria-label="One more ${esc(f.name)}">+</button></div>
         <button class="rm" type="button" data-rm="${f.id}">Remove</button></div></li>`;

@@ -95,11 +95,22 @@
       </div>
 
       <div class="book" id="book">
+        <div class="book-glow" aria-hidden="true"></div>
         <div class="book-float">
           <div class="book-tilt" id="book-tilt">
-            <div class="book-glow" aria-hidden="true"></div>
-            <img src="images/book-one-cover.webp" width="484" height="732" alt="Cover of The Magic Ruby: Leo Smith holds a glowing ruby beside three friends and an owl, with a castle and waterfalls behind them.">
-            <span class="ruby-glow" aria-hidden="true"></span>
+            <div class="spine" aria-hidden="true">
+              <svg viewBox="0 0 60 600">
+                <g transform="translate(30 0) rotate(90)" font-family="Cinzel, Georgia, serif" font-weight="700" dominant-baseline="central">
+                  <text x="40" y="0" font-size="25" fill="#e6b85c" letter-spacing="1">THE MAGIC <tspan fill="#ff4a30">RUBY</tspan></text>
+                  <text x="376" y="0" font-size="19" fill="#f3ead8" letter-spacing="2">LUKE NIXON</text>
+                </g>
+                <use href="#gem" x="20" y="316" width="20" height="28"/>
+              </svg>
+            </div>
+            <div class="front">
+              <img src="images/book-one-cover.webp" width="526" height="806" alt="Cover of The Magic Ruby: Leo Smith holds a glowing red ruby beside three friends, with an owl on a rock and a castle on a cliff behind them.">
+              <span class="ruby-glow" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
         <div class="ledge" aria-hidden="true"></div>
@@ -249,7 +260,7 @@
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
   </div>
   <form id="buy-form" class="buy-body">
-    <img src="images/book-one-cover.webp" width="484" height="732" alt="">
+    <img src="images/book-one-cover.webp" width="526" height="806" alt="">
     <div>
       <fieldset>
         <legend>Choose a format</legend>
