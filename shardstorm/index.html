@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Shardstorm</title>
+<meta name="description" content="A neon action game for your phone. Steer with one thumb while your weapons fire on their own, level up into a storm of blades, lasers and lightning, and survive ten minutes against the swarm and its bosses.">
+<meta name="theme-color" content="#07061a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shardstorm">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Shardstorm arena"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="hurt" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- ===================== In-run HUD ===================== -->
+<div id="hud" class="hud" hidden>
+  <div class="xp" aria-label="Experience">
+    <div class="xp-fill" id="xp-fill"></div>
+    <div class="xp-lv" id="xp-lv">LV 1</div>
+  </div>
+  <div class="hud-row">
+    <div class="clock">
+      <div id="timer" class="timer">0:00</div>
+      <div id="next-boss" class="next-boss"></div>
+    </div>
+    <div class="hud-right">
+      <div class="pill" aria-label="Kills">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.1-8 7.3 0 2.4 1.2 4.4 3 5.7V19a1 1 0 0 0 1 1h1v-2h2v2h2v-2h2v2h1a1 1 0 0 0 1-1v-3c1.8-1.3 3-3.3 3-5.7C20 6.1 16.4 3 12 3zm-3.5 9.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+        <span id="kills">0</span>
+      </div>
+      <div class="pill gold" aria-label="Gold"><i class="coin" aria-hidden="true"></i><span id="gold">0</span></div>
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="bossbar" class="bossbar" hidden>
+    <div id="boss-name" class="boss-name"></div>
+    <div class="boss-track"><i id="boss-fill"></i></div>
+  </div>
+  <div id="build" class="build" aria-label="Your build"></div>
+  <div id="combo" class="combo" aria-hidden="true"><b id="combo-n">0</b><span>COMBO</span></div>
+  <div id="banner" class="banner" aria-live="polite"><b id="banner-t"></b><span id="banner-s"></span></div>
+  <div id="hint" class="hint" hidden>
+    <div class="hint-hand" aria-hidden="true"></div>
+    <p><b>Drag anywhere to move.</b><br>Your weapons fire on their own.<br>Grab the shards to level up.</p>
+  </div>
+</div>
+
+<!-- ===================== Title ===================== -->
+<section id="menu" class="screen menu" hidden>
+  <header class="topbar">
+    <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>
+    </button>
+    <div class="bank"><i class="coin" aria-hidden="true"></i><span id="menu-gold">0</span></div>
+  </header>
+
+  <div class="logo" aria-label="Shardstorm">
+    <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ff4ff"/><stop offset="1" stop-color="#ff3df0"/></linearGradient>
+      </defs>
+      <path d="M50 4 L64 40 L96 50 L64 60 L50 96 L36 60 L4 50 L36 40 Z" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M50 26 L57 44 L74 50 L57 56 L50 74 L43 56 L26 50 L43 44 Z" fill="url(#lg)"/>
+    </svg>
+    <h1><span class="l1">SHARD</span><span class="l2">STORM</span></h1>
+    <p class="tagline">Survive the swarm. Become the storm.</p>
+  </div>
+
+  <div class="menu-picks">
+    <button id="pick-hero" class="pick" type="button">
+      <img id="pick-hero-img" alt="">
+      <span class="pick-body">
+        <span class="pick-label">HERO</span>
+        <span class="pick-name" id="pick-hero-name">Kai</span>
+        <span class="pick-sub" id="pick-hero-sub"></span>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button id="pick-stage" class="pick" type="button">
+      <span class="pick-swatch stage-swatch" id="pick-stage-swatch" aria-hidden="true"></span>
+      <span class="pick-body">
+        <span class="pick-label" id="pick-stage-label">STAGE 1</span>
+        <span class="pick-name" id="pick-stage-name">Neon Grid</span>
+        <span class="pick-sub" id="pick-stage-sub"></span>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <button id="btn-play" class="btn play" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>PLAY
+  </button>
+  <button id="btn-forge" class="btn ghost" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 9l-5 4.4L17.5 21 12 17.3 6.5 21 8 13.4 3 9l6.6-.4z"/></svg>FORGE UPGRADES
+  </button>
+  <p class="menu-stats" id="menu-stats"></p>
+</section>
+
+<!-- ===================== Heroes ===================== -->
+<section id="heroes" class="screen sub" hidden>
+  <header class="sub-head">
+    <button class="icon-btn back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>HEROES</h2>
+    <div class="bank"><i class="coin" aria-hidden="true"></i><span class="bank-gold">0</span></div>
+  </header>
+  <div class="list" id="hero-list"></div>
+</section>
+
+<!-- ===================== Stages ===================== -->
+<section id="stages" class="screen sub" hidden>
+  <header class="sub-head">
+    <button class="icon-btn back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>STAGES</h2>
+    <div class="bank"><i class="coin" aria-hidden="true"></i><span class="bank-gold">0</span></div>
+  </header>
+  <div class="list" id="stage-list"></div>
+</section>
+
+<!-- ===================== Forge ===================== -->
+<section id="forge" class="screen sub" hidden>
+  <header class="sub-head">
+    <button class="icon-btn back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>FORGE</h2>
+    <div class="bank"><i class="coin" aria-hidden="true"></i><span class="bank-gold">0</span></div>
+  </header>
+  <p class="sub-note">Permanent upgrades for every run. Earn gold by playing.</p>
+  <div class="forge-grid" id="forge-list"></div>
+</section>
+
+<!-- ===================== Settings ===================== -->
+<section id="settings" class="screen sub" hidden>
+  <header class="sub-head">
+    <button class="icon-btn back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>SETTINGS</h2>
+    <span></span>
+  </header>
+  <div class="list settings-list">
+    <label class="toggle"><span>Music</span><input type="checkbox" id="set-music"><i></i></label>
+    <label class="toggle"><span>Sound effects</span><input type="checkbox" id="set-sfx"><i></i></label>
+    <label class="toggle"><span>Vibration</span><input type="checkbox" id="set-haptics"><i></i></label>
+    <label class="toggle"><span>Damage numbers</span><input type="checkbox" id="set-numbers"><i></i></label>
+    <div class="seg-row">
+      <span>Graphics</span>
+      <div class="seg" id="set-quality" role="radiogroup" aria-label="Graphics quality">
+        <button type="button" data-q="auto" role="radio">Auto</button>
+        <button type="button" data-q="high" role="radio">High</button>
+        <button type="button" data-q="low" role="radio">Fast</button>
+      </div>
+    </div>
+    <button id="btn-reset" class="btn danger" type="button">Reset all progress</button>
+    <p class="credits">Shardstorm v1.0 · No ads, no tracking, works offline.<br>Font: Orbitron by The League of Moveable Type (SIL Open Font License).</p>
+  </div>
+</section>
+
+<!-- ===================== Level up ===================== -->
+<div id="levelup" class="overlay levelup" hidden>
+  <div class="lu-head">
+    <h2 id="lu-title">LEVEL UP</h2>
+    <p id="lu-sub">Choose an upgrade</p>
+  </div>
+  <div class="cards" id="lu-cards"></div>
+  <button id="btn-reroll" class="btn ghost small" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span id="reroll-label">Reroll</span>
+  </button>
+</div>
+
+<!-- ===================== Pause ===================== -->
+<div id="pause" class="overlay pause" hidden>
+  <h2>PAUSED</h2>
+  <div class="pause-stats" id="pause-stats"></div>
+  <div class="pause-build" id="pause-build"></div>
+  <button id="btn-resume" class="btn play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>RESUME</button>
+  <div class="pause-row">
+    <button id="btn-pause-sound" class="btn ghost small" type="button">Sound: On</button>
+    <button id="btn-quit" class="btn ghost small" type="button">Quit run</button>
+  </div>
+</div>
+
+<!-- ===================== Results ===================== -->
+<div id="results" class="overlay results" hidden>
+  <h2 id="res-title">DEFEATED</h2>
+  <p id="res-sub" class="res-sub"></p>
+  <div class="res-grid" id="res-grid"></div>
+  <div class="res-gold" id="res-gold"></div>
+  <div class="res-news" id="res-news"></div>
+  <button id="btn-again" class="btn play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>PLAY AGAIN</button>
+  <button id="btn-menu" class="btn ghost" type="button">MENU</button>
+</div>
+
+<!-- ===================== Confirm ===================== -->
+<div id="confirm" class="overlay confirm" hidden>
+  <div class="confirm-box">
+    <p id="confirm-text"></p>
+    <div class="pause-row">
+      <button id="confirm-no" class="btn ghost small" type="button">Cancel</button>
+      <button id="confirm-yes" class="btn danger small" type="button">Yes</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/host.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
