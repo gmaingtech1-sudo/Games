@@ -1,0 +1,359 @@
+{
+  "title": "The Magic Ruby",
+  "cast": {
+    "N":          {"name": "Narrator",          "voice": "bf_emma",     "speed": 0.93, "pitch": 1.0,  "reverb": 0.08, "gain": 1.0},
+    "LEO":        {"name": "Leo",               "voice": "bf_isabella", "speed": 1.0,  "pitch": 1.07, "reverb": 0.10, "gain": 1.0},
+    "OLIVER":     {"name": "Oliver",            "voice": "af_bella",    "speed": 1.04, "pitch": 1.04, "reverb": 0.10, "gain": 1.0},
+    "EMMA":       {"name": "Emma",              "voice": "af_heart",    "speed": 1.0,  "pitch": 1.03, "reverb": 0.10, "gain": 1.0},
+    "PIP":        {"name": "Pip",               "voice": "af_sky",      "speed": 1.02, "pitch": 1.32, "reverb": 0.08, "gain": 0.95},
+    "ALARIC":     {"name": "Professor Alaric",  "voice": "bm_george",   "speed": 0.9,  "pitch": 0.97, "reverb": 0.14, "gain": 1.0},
+    "MALVEK":     {"name": "Lord Malvek",       "voice": "bm_fable",    "speed": 0.88, "pitch": 0.86, "reverb": 0.30, "gain": 1.0},
+    "WIZARD":     {"name": "The Old Guardian",  "voice": "am_michael",  "speed": 0.9,  "pitch": 0.9,  "reverb": 0.30, "gain": 1.0},
+    "WOMAN":      {"name": "The Young Woman",   "voice": "af_nicole",   "speed": 1.05, "pitch": 1.0,  "reverb": 0.28, "gain": 1.0},
+    "VOICE":      {"name": "A Distant Voice",   "voice": "af_heart",    "speed": 0.8,  "pitch": 0.96, "reverb": 0.85, "gain": 0.8, "whisper": true},
+    "WARN":       {"name": "The Ancient Voice", "voice": "am_onyx",     "speed": 0.82, "pitch": 0.82, "reverb": 0.75, "gain": 1.0},
+    "FOLLOWER":   {"name": "A Follower",        "voice": "am_fenrir",   "speed": 0.9,  "pitch": 0.84, "reverb": 0.30, "gain": 1.0},
+    "SHADOWKING": {"name": "The Shadow King",   "voice": "am_onyx",     "speed": 0.8,  "pitch": 0.72, "reverb": 0.65, "gain": 1.1},
+    "HOODED":     {"name": "The Hooded Figure", "voice": "af_kore",     "speed": 0.88, "pitch": 0.94, "reverb": 0.45, "gain": 0.9},
+    "ECHO":       {"name": "Echo",              "voice": "af_bella",    "speed": 1.0,  "pitch": 1.0,  "reverb": 0.9,  "gain": 0.8, "whisper": true},
+    "WATCH":      {"name": "The Watch",         "voice": "af_heart",    "speed": 0.7,  "pitch": 0.9,  "reverb": 0.9,  "gain": 0.75, "whisper": true}
+  },
+  "scenes": [
+    {
+      "id": "title", "label": "", "title": "", "lead": 0, "tail": 0, "min": 13,
+      "music": [{"at": 0, "mood": "ruby"}],
+      "sfx": [{"at": 1.0, "type": "sparkle"}, {"at": 4.2, "type": "flash"}],
+      "lines": []
+    },
+    {
+      "id": "prologue", "label": "Prologue", "title": "Before the Light Faded", "lead": 3.2, "tail": 2.5,
+      "music": [{"at": 0, "mood": "war"}, {"at": "flash", "mood": "mystery"}],
+      "sfx": [{"at": 1.5, "type": "boom"}, {"at": 5.5, "type": "thunder"}, {"at": "symbols", "type": "flash"}, {"at": "malvek", "type": "rumble"}, {"at": "fight", "type": "boom"}, {"at": "fight", "offset": 1.2, "type": "shield"}, {"at": "flash", "type": "flash"}, {"at": "flash", "offset": 0.3, "type": "boom"}, {"at": "spark", "type": "sparkle"}],
+      "lines": [
+        {"who": "N", "cue": "open", "text": "Long ago, the sky above Eldoria was burning."},
+        {"who": "N", "cue": "towers", "text": "Towers that had stood for thousands of years crumbled beneath dark magic, and the Forgotten Kingdom, once the brightest jewel of Eldoria, was falling."},
+        {"who": "N", "cue": "chamber", "text": "Yet deep beneath its palace, in a hidden chamber, a magnificent ruby still glowed, as if it carried its own sunrise."},
+        {"who": "WOMAN", "cue": "woman", "text": "The outer gates have fallen! We have minutes, not hours!"},
+        {"who": "WIZARD", "cue": "calm", "text": "Then we must not waste them."},
+        {"who": "N", "cue": "symbols", "text": "The old guardian raised his staff, and six ancient symbols blazed around the pedestal."},
+        {"who": "WIZARD", "cue": "keys", "text": "The keys to the future. Six ancient powers, separated and hidden, so that no single hand may gather them all."},
+        {"who": "MALVEK", "cue": "malvek", "pause": 0.6, "text": "How touching. Still playing guardian, are we?"},
+        {"who": "WIZARD", "cue": "name", "text": "Malvek."},
+        {"who": "N", "cue": "fight", "text": "The dark wizard struck, and the old guardian held him back with a shield of gold."},
+        {"who": "WIZARD", "cue": "take", "text": "Take the ruby! The ruby does not choose the strongest. It chooses the one who understands that power is meant to protect, not control."},
+        {"who": "MALVEK", "cue": "threat", "text": "The Shadow King will find it."},
+        {"who": "WIZARD", "cue": "nottoday", "text": "Perhaps. But not today."},
+        {"who": "N", "cue": "flash", "pause": 0.5, "text": "A blinding flash, and the young woman, and the ruby, were gone."},
+        {"who": "N", "cue": "spark", "pause": 0.6, "text": "A tiny spark of red light crossed the boundary between worlds, and disappeared into the ordinary world."},
+        {"who": "N", "cue": "ashbourne", "pause": 0.5, "text": "Centuries passed. And in a quiet town called Ashbourne, a boy with red hair and blue eyes was growing up, with no idea that an ancient secret was about to change his life forever."}
+      ]
+    },
+    {
+      "id": "ch1", "label": "Chapter One", "title": "The Boy Who Felt Different", "lead": 3.4, "tail": 2.2,
+      "music": [{"at": 0, "mood": "dream"}, {"at": "oliver", "mood": "town"}, {"at": "symbol", "mood": "mystery"}],
+      "sfx": [{"at": "voice", "type": "whoosh"}, {"at": "symbol", "type": "sparkle"}, {"at": "voice2", "type": "whoosh"}],
+      "lines": [
+        {"who": "N", "cue": "dream", "text": "Leo Smith had always felt as if he were standing on the edge of a world that no one else could see."},
+        {"who": "N", "cue": "castle", "text": "For weeks, he had dreamed of a castle made of moonlight and silver, of a red light shining in the dark, and of a voice."},
+        {"who": "VOICE", "cue": "voice", "text": "Leo..."},
+        {"who": "N", "cue": "oliver", "pause": 0.6, "text": "His best friend, Oliver Grant, had his own theory."},
+        {"who": "OLIVER", "cue": "explode", "text": "You spend too much time thinking, Leo. One day your brain is going to explode."},
+        {"who": "N", "cue": "walk", "text": "After school, Leo took the old road, past the empty railway station, towards a building he had never noticed before."},
+        {"who": "OLIVER", "cue": "manor", "text": "Blackwood Manor. That sounds cheerful."},
+        {"who": "N", "cue": "symbol", "text": "Beneath the ivy beside the gate was a carving: a circle of curved lines, with a narrow shape through its centre. Leo had seen it before. In his dreams."},
+        {"who": "N", "cue": "warm", "text": "When his fingers touched the stone, a strange warmth spread through them."},
+        {"who": "VOICE", "cue": "voice2", "text": "Leo..."},
+        {"who": "LEO", "cue": "heard", "text": "Did you hear that? Someone called my name."}
+      ]
+    },
+    {
+      "id": "ch2", "label": "Chapter Two", "title": "The Secret of Blackwood Manor", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "mystery"}],
+      "sfx": [{"at": "enter", "offset": 1.5, "type": "creak"}, {"at": "wall", "offset": 1.0, "type": "grind"}, {"at": "stairs", "type": "sparkle"}],
+      "lines": [
+        {"who": "N", "cue": "enter", "text": "The next afternoon, armed with a packet of biscuits, the two boys squeezed through the manor's broken door."},
+        {"who": "OLIVER", "cue": "biscuits", "text": "Every great expedition needs provisions."},
+        {"who": "N", "cue": "study", "text": "Among the dusty books and strange brass instruments, Leo found drawings of the very same symbol."},
+        {"who": "N", "cue": "six", "text": "Upstairs, above an old fireplace, six symbols had been drawn in a circle."},
+        {"who": "N", "cue": "wall", "text": "Leo raised his hand towards them, and the wall began to move."},
+        {"who": "OLIVER", "cue": "happening", "text": "Tell me that isn't happening."},
+        {"who": "N", "cue": "stairs", "text": "Behind it, a narrow stone staircase led down into the dark, where a faint red glow flickered like a tiny star."}
+      ]
+    },
+    {
+      "id": "ch3", "label": "Chapter Three", "title": "The Hidden Chamber", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "mystery"}, {"at": "touch", "mood": "vision"}, {"at": "wake", "mood": "ruby"}],
+      "sfx": [{"at": "glow", "type": "sparkle"}, {"at": "touch", "type": "flash"}, {"at": "dark", "type": "boom"}, {"at": "dark", "offset": 1.4, "type": "rumble"}, {"at": "wake", "type": "heartbeat"}],
+      "lines": [
+        {"who": "OLIVER", "cue": "descend", "text": "After you. You found the door, so you should have the honour of discovering whatever eats people down there."},
+        {"who": "N", "cue": "chamber", "text": "Beneath the manor lay a vast circular chamber. And at its centre, on a stone pedestal, rested a red gemstone the size of a plum."},
+        {"who": "N", "cue": "glow", "text": "The ruby began to glow."},
+        {"who": "OLIVER", "cue": "donttouch", "text": "Leo, don't touch it!"},
+        {"who": "N", "cue": "touch", "text": "But the moment Leo's fingers touched the ruby, the whole chamber burst into light."},
+        {"who": "N", "cue": "vision", "pause": 0.8, "text": "He saw a magnificent kingdom of pale towers and golden sunlight."},
+        {"who": "N", "cue": "dark", "text": "Then the sky turned black, and darkness swept across the land."},
+        {"who": "WARN", "cue": "warning", "pause": 0.6, "text": "The light must never fall into the hands of darkness."},
+        {"who": "N", "cue": "wake", "pause": 0.8, "text": "When Leo woke on the cold stone floor, the pedestal was empty. The ruby lay in his hand, pulsing gently, like a heartbeat."}
+      ]
+    },
+    {
+      "id": "ch4", "label": "Chapter Four", "title": "The First Sign of Magic", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "magic"}, {"at": "carriage", "mood": "dark"}],
+      "sfx": [{"at": "glow", "type": "sparkle"}, {"at": "flicker", "type": "zap"}, {"at": "storm", "type": "thunder"}, {"at": "stop", "type": "whoosh"}, {"at": "carriage", "type": "wind"}],
+      "lines": [
+        {"who": "N", "cue": "glow", "text": "That night, alone in his bedroom, Leo touched the ruby, and a soft red glow appeared beneath his finger."},
+        {"who": "N", "cue": "flicker", "text": "The lights flickered. A pencil rolled across his desk all by itself."},
+        {"who": "LEO", "cue": "move", "text": "Move."},
+        {"who": "N", "cue": "storm", "pause": 0.4, "text": "Thunder cracked. The lamp flashed, and the door rattled in its frame."},
+        {"who": "LEO", "cue": "stop", "text": "Stop!"},
+        {"who": "N", "cue": "carriage", "pause": 0.8, "text": "Meanwhile, a black carriage rolled silently into Ashbourne. A tall, pale stranger stepped down, and turned towards Blackwood Manor."},
+        {"who": "MALVEK", "cue": "awakened", "pause": 0.4, "text": "The ruby has awakened."}
+      ]
+    },
+    {
+      "id": "ch5", "label": "Chapter Five", "title": "The Stranger at the Library", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "mystery"}, {"at": "watcher", "mood": "dark"}],
+      "sfx": [{"at": "book", "offset": 2.5, "type": "sparkle"}, {"at": "watcher", "type": "whoosh"}],
+      "lines": [
+        {"who": "N", "cue": "library", "text": "The boys searched Ashbourne's old library for answers."},
+        {"who": "N", "cue": "book", "text": "In a forgotten cabinet, Leo found a leather book marked with the symbol."},
+        {"who": "ALARIC", "cue": "alaric", "text": "Perhaps I can help with that."},
+        {"who": "N", "cue": "intro", "text": "An elderly man with silver hair and sharp eyes introduced himself as Professor Alaric."},
+        {"who": "N", "cue": "tell", "text": "When Leo told him about the ruby, and the voice, the colour drained from the professor's face."},
+        {"who": "ALARIC", "cue": "serious", "text": "You touched the ruby? Then the matter is more serious than I feared."},
+        {"who": "N", "cue": "watcher", "text": "Outside the window, a figure in a dark coat was watching them."},
+        {"who": "ALARIC", "cue": "leave", "text": "You have awakened something that should have remained hidden. We must leave this place."}
+      ]
+    },
+    {
+      "id": "ch6", "label": "Chapter Six", "title": "The Gateway to Eldoria", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "mystery"}, {"at": "open", "mood": "wonder"}],
+      "sfx": [{"at": "carving", "type": "sparkle"}, {"at": "open", "type": "portal"}, {"at": "open", "offset": 0.2, "type": "flash"}, {"at": "step", "offset": 1.2, "type": "whoosh"}, {"at": "eldoria", "type": "sparkle"}],
+      "lines": [
+        {"who": "N", "cue": "oak", "text": "Alaric led them past the old station to an ancient oak, its roots twisting like the fingers of a sleeping giant."},
+        {"who": "ALARIC", "cue": "carving", "text": "Beyond the ordinary human world lies a realm called Eldoria. And the ruby is the key."},
+        {"who": "N", "cue": "open", "text": "Leo held out the ruby. A red beam leapt into the roots, and a swirling gateway of light burst open."},
+        {"who": "OLIVER", "cue": "blimey", "text": "Blimey!"},
+        {"who": "ALARIC", "cue": "brave", "text": "Being brave does not mean you never feel frightened. It means you do not allow fear to make every decision for you."},
+        {"who": "N", "cue": "step", "text": "Leo took a breath, and stepped through."},
+        {"who": "N", "cue": "eldoria", "pause": 1.2, "text": "On the other side stretched a world beyond imagining: silver trees with blue leaves, a river glittering with light, and mountains crowned with crystal."},
+        {"who": "ALARIC", "cue": "welcome", "text": "Welcome to Eldoria."}
+      ]
+    },
+    {
+      "id": "ch7", "label": "Chapter Seven", "title": "A World of Wonders", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "wonder"}, {"at": "pip", "mood": "playful"}, {"at": "news", "mood": "tension"}],
+      "sfx": [{"at": "pip", "offset": 0.5, "type": "pop"}, {"at": "cloud", "type": "rumble"}],
+      "lines": [
+        {"who": "N", "cue": "wonders", "text": "Golden butterflies trailed sparkling dust. Fish leapt from the river and flew to the other bank. Carriages floated along without any horses."},
+        {"who": "OLIVER", "cue": "sandwich", "text": "I think this is considerably better than a sandwich."},
+        {"who": "N", "cue": "pip", "text": "Then a small green creature, with long ears and tiny wings, tumbled out from under a carriage."},
+        {"who": "PIP", "cue": "pipname", "text": "I am standing right here! And I have a name. It is Pip, not that thing!"},
+        {"who": "N", "cue": "stare", "text": "Pip stared at the ruby, as if he had seen its light somewhere before. But he had worrying news."},
+        {"who": "PIP", "cue": "news", "text": "Creatures are disappearing near the eastern borders. Something is moving out there."},
+        {"who": "N", "cue": "cloud", "pause": 0.5, "text": "And far beyond the valley, where the mountains met the darkening sky, a black cloud began to gather."}
+      ]
+    },
+    {
+      "id": "ch8", "label": "Chapter Eight", "title": "The Wizard's Tower", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "warm"}, {"at": "alarm", "mood": "tension"}],
+      "sfx": [{"at": "door", "type": "sparkle"}, {"at": "chosen", "type": "flash"}, {"at": "alarm", "type": "bell"}],
+      "lines": [
+        {"who": "N", "cue": "door", "text": "Alaric's tower was far larger on the inside than on the outside."},
+        {"who": "N", "cue": "inside", "text": "Lamps floated near the ceiling, books flew between the shelves, and one very large book was snoring."},
+        {"who": "N", "cue": "painting", "text": "In a hall of paintings, Leo saw an ancient war, and a figure holding a ruby high above the battlefield."},
+        {"who": "ALARIC", "cue": "chosen", "text": "That is the Magic Ruby. It was created to defend, preserve and protect. And it has chosen you."},
+        {"who": "LEO", "cue": "how", "text": "How am I supposed to protect a whole world, when I can't even control a little light?"},
+        {"who": "ALARIC", "cue": "step", "text": "Every journey begins with a single step, Leo."},
+        {"who": "N", "cue": "alarm", "text": "Then a bell rang through the tower, and on Alaric's instruments, a dark stain spread across the east."}
+      ]
+    },
+    {
+      "id": "ch9", "label": "Chapter Nine", "title": "The Prophecy of the Ruby", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "solemn"}],
+      "sfx": [{"at": "parchment", "offset": 2.0, "type": "sparkle"}, {"at": "me", "type": "heartbeat"}],
+      "lines": [
+        {"who": "N", "cue": "parchment", "text": "At the very top of the tower, inside a glass case, lay an ancient parchment."},
+        {"who": "ALARIC", "cue": "p1", "text": "When the sleeping light shall wake once more, and ancient power rise from days of yore, the darkness shall return to claim the flame, and seek the ruby's heart without shame."},
+        {"who": "ALARIC", "cue": "p2", "pause": 0.6, "text": "A guardian young shall stand before the night, with trembling hands, yet courage burning bright. The fate of Eldoria shall rest upon the choice of one who must find strength within his voice."},
+        {"who": "LEO", "cue": "me", "pause": 0.6, "text": "You think the prophecy is talking about me?"},
+        {"who": "ALARIC", "cue": "choose", "text": "A prophecy may describe what could happen. But it does not remove the freedom to choose."}
+      ]
+    },
+    {
+      "id": "ch10", "label": "Chapter Ten", "title": "The First Lesson", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "playful"}, {"at": "beam", "mood": "ruby"}, {"at": "stranger", "mood": "dark"}],
+      "sfx": [{"at": "burst", "type": "fireworks"}, {"at": "unstable", "type": "boom"}, {"at": "beam", "type": "zap"}, {"at": "beam", "offset": 0.6, "type": "sparkle"}],
+      "lines": [
+        {"who": "N", "cue": "court", "text": "In the courtyard behind the tower, Leo's training began."},
+        {"who": "ALARIC", "cue": "gather", "text": "Do not command it to burst open. Allow it to gather, gently and steadily."},
+        {"who": "N", "cue": "burst", "text": "His first try sent sparks shooting up the walls like fireworks."},
+        {"who": "N", "cue": "unstable", "text": "His second nearly blew the courtyard apart."},
+        {"who": "ALARIC", "cue": "fear", "text": "The ruby is responding to your fear. Look at me, Leo. Breathe slowly."},
+        {"who": "N", "cue": "beam", "text": "Then, at last, a thin red beam crossed the courtyard and struck the dark stone."},
+        {"who": "LEO", "cue": "did", "text": "Did you see that? I actually did it!"},
+        {"who": "N", "cue": "stranger", "pause": 0.8, "text": "Far away, in a dark chamber, the pale stranger watched a red gemstone appear on his black instrument."},
+        {"who": "MALVEK", "cue": "search", "text": "The guardian must be captured, and the ruby brought to you. Let the search begin."}
+      ]
+    },
+    {
+      "id": "ch11", "label": "Chapter Eleven", "title": "The Forbidden Forest", "lead": 3.2, "tail": 2.2,
+      "music": [{"at": 0, "mood": "forest"}, {"at": "shift", "mood": "tension"}, {"at": "leaf", "mood": "ruby"}],
+      "sfx": [{"at": "shift", "type": "rumble"}, {"at": "shift", "offset": 2.5, "type": "whoosh"}, {"at": "trail", "type": "zap"}, {"at": "leaf", "type": "sparkle"}, {"at": "help", "offset": 1.4, "type": "growl"}],
+      "lines": [
+        {"who": "N", "cue": "forest", "text": "Alaric sent them into the Enchanted Forest to find an ancient object called the Silver Leaf, with a new companion: Emma Wilson, who could read the old guardian symbols."},
+        {"who": "EMMA", "cue": "stone", "text": "This marking means protection, and this one means passage."},
+        {"who": "N", "cue": "shift", "text": "But at the crossroads, the forest began to change its paths. Vines rose, the ground opened, and Leo slid away into the dark, alone."},
+        {"who": "N", "cue": "trail", "text": "He used the ruby's light to find symbols hidden in the bark, each one leading to the next."},
+        {"who": "N", "cue": "leaf", "text": "They led him to a still pool and a stone pillar. And inside it lay the Silver Leaf."},
+        {"who": "OLIVER", "cue": "help", "pause": 0.5, "text": "Leo! Help!"}
+      ]
+    },
+    {
+      "id": "ch12", "label": "Chapter Twelve", "title": "The Creature in the Shadows", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "danger"}, {"at": "eyes", "mood": "solemn"}],
+      "sfx": [{"at": "beast", "type": "growl"}, {"at": "shield", "type": "shield"}, {"at": "shield", "offset": 1.6, "type": "shield"}, {"at": "circle", "type": "sparkle"}, {"at": "flee", "type": "growl"}],
+      "lines": [
+        {"who": "N", "cue": "beast", "text": "In a clearing, something stepped out from behind a lightning-split tree: a huge silver beast with curved horns, and eyes as black as night."},
+        {"who": "LEO", "cue": "easy", "text": "Easy there. I'm not looking for trouble."},
+        {"who": "N", "cue": "shield", "text": "It sprang. But this time Leo didn't panic. He guided the light, and a shield of red flared between them."},
+        {"who": "PIP", "cue": "moondeer", "text": "That is a moon deer! One of the gentlest creatures in this forest. Something has twisted its magic!"},
+        {"who": "N", "cue": "circle", "text": "Emma woke the old symbols on the trees, and a circle of silver light spread across the clearing."},
+        {"who": "N", "cue": "eyes", "text": "For a moment the darkness faded, and frightened green eyes looked out at Leo."},
+        {"who": "LEO", "cue": "inthere", "text": "It's still in there!"},
+        {"who": "N", "cue": "flee", "text": "Then the creature fled into the shadows. Darkness had found its way into the heart of the forest."}
+      ]
+    },
+    {
+      "id": "ch13", "label": "Chapter Thirteen", "title": "The Secret of the Ancient War", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "solemn"}, {"at": "name", "mood": "dark"}],
+      "sfx": [{"at": "archive", "type": "grind"}, {"at": "six", "type": "flash"}, {"at": "shadowking", "offset": 2.5, "type": "rumble"}],
+      "lines": [
+        {"who": "N", "cue": "archive", "text": "When Emma lifted the Silver Leaf, the pillar split in two, revealing a stair down to the hidden archive of the first guardians."},
+        {"who": "N", "cue": "six", "text": "Above a circular table, six symbols rose into the air: a ruby, a ring, a watch, a sword, a crown, and one that no one could name."},
+        {"who": "EMMA", "cue": "apart", "text": "The ruby was not created alone. Each artefact carried part of the guardians' power. They were hidden apart, so that no enemy could ever gather them all."},
+        {"who": "N", "cue": "name", "text": "Above a crumbling doorway, one name had survived."},
+        {"who": "EMMA", "cue": "shadowking", "text": "The Shadow King... was not destroyed... his power... beyond the veil."}
+      ]
+    },
+    {
+      "id": "ch14", "label": "Chapter Fourteen", "title": "Lord Malvek's Plan", "lead": 3.2, "tail": 2.4,
+      "music": [{"at": 0, "mood": "dark"}, {"at": "tower", "mood": "tension"}],
+      "sfx": [{"at": "fortress", "type": "wind"}, {"at": "orders", "offset": 3.0, "type": "zap"}, {"at": "token", "type": "zap"}],
+      "lines": [
+        {"who": "N", "cue": "fortress", "text": "Far beyond the forest, in a black fortress among jagged mountains, Lord Malvek watched a red signal pulse on his instrument."},
+        {"who": "MALVEK", "cue": "atlast", "text": "At last. After all these years, you have finally revealed yourself."},
+        {"who": "MALVEK", "cue": "orders", "text": "Find the boy. Capture him, and bring both him and the ruby to me. And do not damage the ruby."},
+        {"who": "N", "cue": "tower", "text": "Back at the tower, Alaric had discovered something troubling."},
+        {"who": "ALARIC", "cue": "spy", "text": "Someone has been sending information about our movements to an unknown person."},
+        {"who": "N", "cue": "token", "text": "And in the dark woods outside, a black token began to glow in a cloaked hand."},
+        {"who": "FOLLOWER", "cue": "found", "text": "We have found them."}
+      ]
+    },
+    {
+      "id": "ch15", "label": "Chapter Fifteen", "title": "The Capture", "lead": 3.0, "tail": 2.6,
+      "music": [{"at": 0, "mood": "battle"}, {"at": "message", "mood": "dark"}],
+      "sfx": [{"at": 0.5, "type": "boom"}, {"at": "attack", "offset": 1.5, "type": "shield"}, {"at": "woods", "offset": 2.5, "type": "boom"}, {"at": "chain", "type": "chain"}, {"at": "gone", "type": "whoosh"}, {"at": "message", "type": "flash"}],
+      "lines": [
+        {"who": "N", "cue": "attack", "text": "That night, the tower shook. Golden cracks spread across its magic barrier."},
+        {"who": "ALARIC", "cue": "company", "text": "Everyone away from the windows! We have company."},
+        {"who": "N", "cue": "woods", "text": "They fled through a secret exit, but cloaked followers with silver serpent clasps were waiting in the woods."},
+        {"who": "N", "cue": "chain", "text": "Dark chains lashed out of the trees. One wrapped around Oliver."},
+        {"who": "OLIVER", "cue": "dontlet", "text": "Leo! Don't let them take the Ruby!"},
+        {"who": "N", "cue": "gone", "text": "And then he was gone."},
+        {"who": "N", "cue": "message", "pause": 1.0, "text": "In their hiding place, a message unfolded in the air, written in glowing red letters."},
+        {"who": "MALVEK", "cue": "ultimatum", "text": "Your friend Oliver is in our possession. Surrender the Magic Ruby, and come alone. You have until the next sunset."}
+      ]
+    },
+    {
+      "id": "ch16", "label": "Chapter Sixteen", "title": "The Journey to the Forgotten Kingdom", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "journey"}, {"at": "hollow", "mood": "tension"}, {"at": "ruins", "mood": "solemn"}],
+      "sfx": [{"at": "passage", "offset": 2.0, "type": "clicks"}, {"at": "echo", "type": "whoosh"}, {"at": "ruins", "type": "wind"}],
+      "lines": [
+        {"who": "ALARIC", "cue": "plan", "text": "Courage is not the same as rushing towards danger, Leo. We will bring him home. But we must be wise."},
+        {"who": "N", "cue": "passage", "text": "So they set out through the night, by the old western passage, where rock crawlers clicked along the walls."},
+        {"who": "N", "cue": "hollow", "text": "In the Hollow of Echoes, a voice called out from the trees."},
+        {"who": "ECHO", "cue": "echo", "text": "Leo! Leo, help me!"},
+        {"who": "ALARIC", "cue": "notanswer", "text": "Do not answer it. Oliver is not here."},
+        {"who": "N", "cue": "ruins", "pause": 0.8, "text": "And from the ridge, at last, they saw it: the ruins of the Forgotten Kingdom, with a dark mist circling its tallest tower."}
+      ]
+    },
+    {
+      "id": "ch17", "label": "Chapter Seventeen", "title": "The Chamber of Secrets", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "solemn"}, {"at": "steps", "mood": "dark"}],
+      "sfx": [{"at": "door", "offset": 1.5, "type": "grind"}, {"at": "inscription", "type": "sparkle"}, {"at": "steps", "type": "steps"}, {"at": "malvek", "type": "rumble"}],
+      "lines": [
+        {"who": "N", "cue": "door", "text": "The great palace door bore six carved symbols. When the ruby's light touched them, the stone doors parted."},
+        {"who": "N", "cue": "chamber", "text": "Below lay the chamber where the guardians had kept their secrets."},
+        {"who": "EMMA", "cue": "inscription", "text": "The Ruby shall answer the hand that bears it. But its heart shall answer the purpose of that hand."},
+        {"who": "EMMA", "cue": "restore", "text": "The light was given not only to shield what remained, but to restore what darkness had broken."},
+        {"who": "LEO", "cue": "bringback", "text": "Then it was made to bring back what darkness takes away."},
+        {"who": "N", "cue": "steps", "pause": 0.6, "text": "Then the air turned cold, and slow footsteps came down the stairs."},
+        {"who": "MALVEK", "cue": "malvek", "text": "So. You must be Leo Smith. Now, perhaps we can discuss something that belongs to me."}
+      ]
+    },
+    {
+      "id": "ch18", "label": "Chapter Eighteen", "title": "The Battle for the Ruby", "lead": 3.0, "tail": 1.8,
+      "music": [{"at": 0, "mood": "battle"}, {"at": "calm", "mood": "hope"}],
+      "sfx": [{"at": "battle", "type": "boom"}, {"at": "battle", "offset": 0.6, "type": "shield"}, {"at": "cage", "offset": 1.5, "type": "chain"}, {"at": "fallen", "type": "boom"}, {"at": "mine", "type": "whoosh"}, {"at": "protect", "offset": 1.0, "type": "flash"}],
+      "lines": [
+        {"who": "N", "cue": "battle", "text": "Malvek struck, and Alaric's shield met a wave of darkness."},
+        {"who": "ALARIC", "cue": "getout", "text": "Get Oliver out! Do not waste this chance!"},
+        {"who": "N", "cue": "cage", "text": "Through a hidden passage, Leo, Emma and Pip found Oliver, locked in a cage of dark metal."},
+        {"who": "OLIVER", "cue": "knew", "text": "I knew you would come!"},
+        {"who": "N", "cue": "fallen", "text": "But when they returned, Alaric had fallen, and Malvek's magic tore the ruby from Leo's hand."},
+        {"who": "MALVEK", "cue": "mine", "text": "It is already mine."},
+        {"who": "ALARIC", "cue": "guide", "text": "Do not fight him with anger, Leo! Guide it!"},
+        {"who": "N", "cue": "calm", "text": "Leo closed his eyes. He thought about his friends, and about keeping them safe."},
+        {"who": "LEO", "cue": "protect", "pause": 0.4, "text": "I'm protecting my friends."}
+      ]
+    },
+    {
+      "id": "ch19", "label": "Chapter Nineteen", "title": "The Light That Defeated the Darkness", "lead": 2.6, "tail": 2.8,
+      "music": [{"at": 0, "mood": "triumph"}, {"at": "escape", "mood": "dark"}, {"at": "each", "mood": "warm"}],
+      "sfx": [{"at": 0.2, "type": "flash"}, {"at": "ring", "type": "shield"}, {"at": "column", "type": "flash"}, {"at": "column", "offset": 0.4, "type": "boom"}, {"at": "vanish", "type": "whoosh"}],
+      "lines": [
+        {"who": "N", "cue": "explode", "text": "The ruby's light exploded across the chamber, and every ancient symbol shone like a star."},
+        {"who": "N", "cue": "ring", "text": "A ring of light rose from the very stones, and wrapped around them all."},
+        {"who": "MALVEK", "cue": "impossible", "text": "Impossible! That power should have been lost!"},
+        {"who": "EMMA", "cue": "symbols", "text": "Leo, the symbols! Keep the light moving along them!"},
+        {"who": "N", "cue": "column", "text": "One by one, the carvings joined into a single circle, and a column of light swept the darkness away."},
+        {"who": "MALVEK", "cue": "escape", "text": "This is not over. The Ruby has awakened, and its master will come."},
+        {"who": "N", "cue": "vanish", "text": "And Malvek vanished into the dark."},
+        {"who": "OLIVER", "cue": "saved", "pause": 0.8, "text": "You saved us, Leo."},
+        {"who": "LEO", "cue": "each", "text": "We saved each other."}
+      ]
+    },
+    {
+      "id": "ch20", "label": "Chapter Twenty", "title": "The Beginning of a Greater Adventure", "lead": 3.2, "tail": 2.6,
+      "music": [{"at": 0, "mood": "warm"}, {"at": "shadowking", "mood": "dark"}],
+      "sfx": [{"at": "map", "offset": 1.0, "type": "sparkle"}, {"at": "shadowking", "offset": 2.0, "type": "tick"}, {"at": "time", "type": "rumble"}],
+      "lines": [
+        {"who": "N", "cue": "map", "text": "Back at the tower, Alaric opened a great map of Eldoria. Some of its places were hidden beneath scraps of parchment."},
+        {"who": "ALARIC", "cue": "mystery", "text": "The ruby is only one part of a much larger mystery. Other artefacts remain scattered across the magical world."},
+        {"who": "N", "cue": "window", "text": "Leo stood at the window and thought of home, of his mum and dad, and of everything that had changed."},
+        {"who": "N", "cue": "shadowking", "pause": 0.8, "text": "Far away, beneath a sky without stars, a figure watched a carved symbol of a watch begin to glow with golden light."},
+        {"who": "SHADOWKING", "cue": "time", "text": "Then the next piece has begun to stir. Let us see what the boy does, when time itself begins to answer."}
+      ]
+    },
+    {
+      "id": "epilogue", "label": "Epilogue", "title": "The Watch That Remembered", "lead": 3.4, "tail": 3.2,
+      "music": [{"at": 0, "mood": "clock"}, {"at": "sleep", "mood": "ruby"}],
+      "sfx": [{"at": "tick", "type": "tick"}, {"at": "remember", "type": "sparkle"}, {"at": "rememberw", "type": "tick"}],
+      "lines": [
+        {"who": "N", "cue": "tick", "text": "In a lonely tower where the sun rarely shone, a golden watch began to tick."},
+        {"who": "HOODED", "cue": "guardian", "text": "The new guardian. He has no idea what he has awakened."},
+        {"who": "N", "cue": "remember", "text": "Its hands spun backwards, and the watch began to remember."},
+        {"who": "N", "cue": "sleep", "pause": 0.6, "text": "Far away, Leo Smith slept peacefully, and the Magic Ruby glowed softly beside his bed."},
+        {"who": "WATCH", "cue": "rememberw", "pause": 0.6, "text": "Remember..."},
+        {"who": "N", "cue": "final", "pause": 0.8, "text": "What has been lost in time shall not remain forgotten."}
+      ]
+    },
+    {
+      "id": "credits", "label": "", "title": "", "lead": 0, "tail": 0, "min": 16,
+      "music": [{"at": 0, "mood": "finale"}],
+      "sfx": [{"at": 0.3, "type": "sparkle"}],
+      "lines": []
+    }
+  ]
+}

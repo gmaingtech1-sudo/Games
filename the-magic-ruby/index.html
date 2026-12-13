@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Magic Ruby — the film</title>
+<meta name="claude:search" content="An animated 3D film of the fantasy novel The Magic Ruby, drawn live in the browser with WebGL. Press play to watch the whole 17-minute story with narration, character voices, music and subtitles, or jump between chapters from the menu. A cinematic widescreen look with glowing magic, bloom and film grain; like an animated movie or a story player.">
+<link rel="stylesheet" href="css/film.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="frame">
+    <canvas id="view" width="1280" height="544"></canvas>
+    <div id="card"><div class="label"></div><div class="title"></div></div>
+    <div id="maintitle">
+      <div class="series">The Magic Series &middot; Book One</div>
+      <h1>The Magic Ruby</h1>
+    </div>
+    <div id="titlesub">Based on the book by Luke Nixon</div>
+    <div id="credits"><div id="roll"></div></div>
+  </div>
+  <div id="subs"></div>
+  <div id="ui">
+    <button id="play" aria-label="Play the film">&#9654;&nbsp; Play the film</button>
+    <div id="bar">
+      <button id="pp" aria-label="Play or pause">&#10074;&#10074;</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="time">0:00</span>
+      <select id="chapters" aria-label="Chapters"></select>
+      <button id="cc" aria-label="Subtitles on or off">CC</button>
+      <button id="fs" aria-label="Full screen">&#x26F6;</button>
+    </div>
+  </div>
+</div>
+<audio id="audio" src="audio/film.m4a" preload="auto"></audio>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

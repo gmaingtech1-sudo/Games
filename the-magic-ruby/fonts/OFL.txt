@@ -1,0 +1,3 @@
+Cinzel (c) 2012 Natanael Gama, and EB Garamond (c) 2017 The EB Garamond Project Authors,
+are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Both were downloaded from Google Fonts (latin subset).

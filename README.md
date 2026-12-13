@@ -17,3 +17,4 @@ Small games for phones. Each one lives in its own folder.
 | Book | Description |
 | --- | --- |
 | [The Magic Sword](the-magic-sword/) | A fantasy adventure in twelve chapters. Leo Smith is scared of almost everything, but when his grandad vanishes through a little door at the back of the forge, Leo takes the family's magic sword and goes after him. |
+| [The Magic Ruby — the film](the-magic-ruby/) | A 17-minute animated 3D film of *The Magic Ruby* (The Magic Series, Book One) by Luke Nixon. Leo finds a glowing ruby, learns he is the Chosen One, and must face the dark sorcerer Malvek to save his friend Oliver. Narrated and voiced, with music, in a widescreen look. [Watch the video](the-magic-ruby/dist/the-magic-ruby.mp4) or open the player in a browser. |

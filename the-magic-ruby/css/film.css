@@ -1,0 +1,51 @@
+@font-face { font-family: 'Cinzel'; src: url('../fonts/Cinzel.woff2') format('woff2'); font-weight: 400 900; font-display: block; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/EBGaramond.woff2') format('woff2'); font-weight: 400 800; font-display: block; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/EBGaramond-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400 800; font-display: block; }
+
+html, body { margin: 0; height: 100%; background: #000; color: #f3ead8; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font-family: 'EB Garamond', Georgia, serif; }
+
+/* a fixed 1280x720 stage, scaled to fit the window; the picture is 2.35:1 inside black bars */
+#stage { position: relative; width: 1280px; height: 720px; background: #000; transform-origin: center center; flex: none; }
+#frame { position: absolute; left: 0; top: 88px; width: 1280px; height: 544px; overflow: hidden; }
+#view { display: block; width: 1280px; height: 544px; }
+
+#subs {
+  position: absolute; left: 90px; right: 90px; top: 640px; height: 76px; display: flex; align-items: flex-start; justify-content: center;
+  text-align: center; font-size: 25px; line-height: 1.22; color: #f4ecdc; text-shadow: 0 1px 2px #000; letter-spacing: 0.005em;
+}
+#subs.whisper { font-style: italic; color: #f2c9c9; }
+
+#card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none;
+  text-shadow: 0 0 18px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.9); }
+#card .label { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 0.42em; color: #e9b8a0; text-transform: uppercase; margin-bottom: 14px; }
+#card .title { font-family: 'Cinzel', serif; font-size: 50px; font-weight: 600; letter-spacing: 0.06em; color: #fff4e0; }
+
+#maintitle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+#maintitle h1 { margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 96px; letter-spacing: 0.08em; color: #ffe8d6;
+  text-shadow: 0 0 30px rgba(255,40,70,0.75), 0 0 80px rgba(255,30,60,0.45), 0 2px 3px #000; }
+#maintitle .series { font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 0.5em; color: #e0b49c; margin-bottom: 18px; text-transform: uppercase; }
+#titlesub { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; font-style: italic; font-size: 26px; color: #f0e0cc; opacity: 0; pointer-events: none; text-shadow: 0 0 10px #000; }
+
+#credits { position: absolute; inset: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+#roll { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+#roll h2 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 54px; letter-spacing: 0.08em; margin: 0 0 6px; color: #ffe8d6; text-shadow: 0 0 24px rgba(255,40,70,0.6); }
+#roll .r { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.35em; color: #d7a894; text-transform: uppercase; margin-top: 30px; }
+#roll .n { font-size: 26px; color: #f6eedf; margin-top: 4px; }
+#roll .s { font-size: 18px; color: #cdbfa8; margin-top: 4px; font-style: italic; }
+
+#ui { position: absolute; inset: 0; pointer-events: none; }
+#play { pointer-events: auto; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); padding: 16px 34px; font: 600 22px 'Cinzel', serif;
+  letter-spacing: 0.14em; color: #fff3e6; background: rgba(120, 10, 30, 0.72); border: 1px solid rgba(255, 140, 150, 0.6); border-radius: 40px; cursor: pointer;
+  box-shadow: 0 0 40px rgba(255, 40, 60, 0.4); }
+#play:hover { background: rgba(160, 16, 40, 0.85); }
+#bar { pointer-events: auto; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85)); opacity: 0; transition: opacity 0.4s; font: 14px 'EB Garamond', serif; }
+#stage:hover #bar, #bar.show { opacity: 1; }
+#bar button, #bar select { background: rgba(255,255,255,0.08); color: #f3ead8; border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; }
+#bar button.off { opacity: 0.45; }
+#bar select option { background: #111; }
+#seek { flex: 1; accent-color: #d2263c; }
+#time { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+
+body.render #ui { display: none; }

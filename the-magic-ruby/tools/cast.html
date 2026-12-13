@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cast lineup</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }</script>
+<style>body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1280" height="544"></canvas>
+<script type="module">
+// A test page: the whole cast side by side, for checking faces and proportions.
+import * as THREE from 'three';
+import * as A from '../js/actors.js';
+const q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x40444c);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
+const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(2, 4, 5); scene.add(d);
+const cast = [A.leo(), A.oliver(), A.emma(), A.alaric(), A.alaric({ eldoria: true }), A.malvek(), A.oldWizard(), A.youngWoman(), A.hoodedMalvek(), A.shadowKing()];
+const pip = new A.Pip();
+cast.forEach((a, i) => { a.root.position.x = (i - 4.5) * 0.9; scene.add(a.root); a.update(1, { mouth: 0.3, smile: 0.4 }); });
+pip.root.position.set(-5, 0.6, 0.6); scene.add(pip.root); pip.update(1, { mouth: 0.3 });
+const cam = new THREE.PerspectiveCamera(30, 1280 / 544, 0.05, 100);
+const focus = q.get('f');
+if (focus != null) { const a = cast[+focus]; const h = a.headWorld(new THREE.Vector3()); cam.position.set(h.x + 0.15, h.y + 0.05, h.z + 0.9); cam.lookAt(h); }
+else { cam.position.set(0, 1.4, 11); cam.lookAt(0, 1.0, 0); }
+r.render(scene, cam);
+window.done = true;
+</script></body></html>
