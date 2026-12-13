@@ -49,6 +49,7 @@
     reach: [0.12, 0.1, 1.05, 0.25],
     arms: [0.5, 2.1, 0.5, 2.1],
     kneel: [0.3, 0.7, 0.3, 0.7],
+    tied: [0.3, 1.95, 0.3, 1.95],
   };
 
   function limb(g, x, y, a1, a2, l1, l2, side, color, w) {
@@ -739,6 +740,13 @@
       const ry = st.pose === 'cast' || st.pose === 'raise' ? (L.hy + R.hy) / 2 - 3 : R.hy - 3;
       drawRuby(g, rx, ry, 4.2, { t, glow: st.rubyGlow == null ? 0.6 : st.rubyGlow, fear: st.fear });
       st.rubyAt = [rx, ry];
+    }
+    if (st.pose === 'tied') {
+      // Wrists bound with a glowing black cord
+      glow(g, (L.hx + R.hx) / 2, L.hy, 12, '#7a2ad0', 0.6 + 0.2 * Math.sin(t * 5));
+      g.strokeStyle = '#120818'; g.lineWidth = 3.2;
+      g.beginPath(); g.moveTo(L.hx - 3, L.hy); g.lineTo(R.hx + 3, R.hy); g.stroke();
+      g.strokeStyle = '#a070e0'; g.lineWidth = 1; g.stroke();
     }
     if (st.leaf) drawSilverLeaf(g, L.hx, L.hy - 2, 6, t);
     if (st.branch) {

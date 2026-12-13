@@ -450,6 +450,7 @@
   E.setFade = (a, color) => { fadeA = a; if (color) fadeCol = color; };
   E.vibrate = function (ms) {
     if (!E.settings.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* not supported */ }
   };
 

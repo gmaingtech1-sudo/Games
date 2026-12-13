@@ -2,7 +2,7 @@
 
 *The Magic Ruby*, Book One of The Magic Series by Luke Nixon, as a story game for phones.
 
-Leo Smith is a boy from Ashbourne who keeps dreaming about a red light and a castle. Then he and his best friend Oliver find an abandoned manor, a hidden chamber, and a ruby that chooses him. You play through the book chapter by chapter. The dialogue comes straight from the book, and at the key moments you do what Leo does: hold the ruby still, catch what falls, calm your breathing, aim its light, and explore each place by tapping.
+Leo Smith is a boy from Ashbourne who keeps dreaming about a red light and a castle. Then he and his best friend Oliver find an abandoned manor, a hidden chamber, and a ruby that chooses him. You play through the whole book, from the Prologue through all twenty chapters to the Epilogue. The dialogue comes straight from the book, and at the key moments you do what Leo does: hold the ruby still, catch what falls, calm your breathing, aim its light, and explore each place by tapping.
 
 It's plain HTML, CSS and JavaScript. There's no build step and nothing to install. Every scene, character and creature is drawn in code, and the sound effects and music are synthesised, so the only image files are the app icons. After the first visit it also works offline.
 
@@ -18,6 +18,11 @@ Tap to move the story on. While text is typing, a tap shows the whole line; the 
 | A breathing circle | Hold to breathe in until the light reaches the dotted ring, then let go to breathe out. |
 | Something that flickers into view | Tap it before it disappears. |
 | A golden shield | Hold to raise it just before the darkness strikes, and let go between attacks so it recovers. |
+| An arrow | Swipe that way, quickly. |
+| Dusty writing | Rub it with your finger until the words show. |
+| Crawlers with glowing eyes | Hold to creep forward, and let go the moment their eyes start to shimmer. |
+| Voices calling from the trees | Hold to walk and steer with your finger to stay on the path when a voice pulls you. |
+| Words floating up | Tap your friends' words and leave Malvek's alone. |
 
 The ruby answers to how Leo feels. When he's frightened, the **Calm** meter drops, the light shakes, and the gold band gets narrower. Waiting a moment calms it down.
 

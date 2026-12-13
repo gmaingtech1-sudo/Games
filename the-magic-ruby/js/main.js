@@ -224,7 +224,7 @@
   function resetScene() {
     E.fear = 0;
     E.setTint(null);
-    E.setFade(0);
+    E.setFade(0, '#000000');
     E.camFollow = null;
     E.prompt(null);
     E.cast({});
@@ -336,6 +336,9 @@
   applySettings();
   bindSettings();
   wire();
+
+  // Leaving a chapter part-way cancels its unfinished animations on purpose.
+  window.addEventListener('unhandledrejection', (e) => { if (e.reason === E.ABORT) e.preventDefault(); });
 
   // Testing switches: ?win wins every mini-game at once, ?auto plays the
   // whole story by itself, ?ch=5&sc=1 jumps to a chapter and scene.

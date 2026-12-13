@@ -1,7 +1,7 @@
 /* The Magic Ruby — offline support. Serves the cached game instantly and
    refreshes the cache in the background, so updates land on the next launch.
    Fonts come from Google and are left to the browser's own cache. */
-const CACHE = 'magic-ruby-v1';
+const CACHE = 'magic-ruby-v2';
 const SHELL = [
   './',
   'index.html',

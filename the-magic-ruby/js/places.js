@@ -2047,7 +2047,7 @@
           drawSymbol(g, k, fx, fy, 10, '#fff0c0', 1.6);
         }
       });
-      if (o.dark) { g.fillStyle = rgba('#000000', 0.82); g.fillRect(0, 0, W, H); }
+      if (o.dark) { g.fillStyle = rgba('#000000', 0.82 * (o.dark === true ? 1 : o.dark)); g.fillRect(0, 0, W, H); }
     },
   };
 

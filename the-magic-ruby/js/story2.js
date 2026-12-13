@@ -1,4 +1,4 @@
-/* The Magic Ruby — the story, part two: Chapters Eight to Fourteen.
+/* The Magic Ruby — the story, part two: Chapters Eight to Twelve.
    Every line of dialogue comes from the book. Narration is the book's own
    words, shortened where a picture already tells it. */
 (function (MR) {
