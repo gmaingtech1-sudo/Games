@@ -267,11 +267,11 @@ function prologue(ctx) {
         [c('malvek', 1.4), () => frameMove(mal, { side: -0.3, dist: 1.5, fov: 28 }, { dist: 1.25 })],
         [c('name'), () => frame(wiz, { side: 0.3, dist: 1.0, fov: 28 })],
         [c('fight'), { p: [6.4, 1.7, 4.4], p2: [5.8, 1.9, 4.8], t: [0, 1.6, 4.4], fov: 40 }],
-        [c('take'), () => wm({ side: -1.3, dist: 0.5, fov: 32, look: [0, -0.05, 0] })],
+        [c('take'), () => wm({ side: 0.35, dist: 1.3, fov: 30, yaw: wiz.root.rotation.y + 0.9 })],
         [c('take', 2.4), { p: [2.6, 1.9, -0.9], p2: [2.2, 1.8, -0.5], t: [0.2, 1.5, 0.3], fov: 34 }],
-        [c('take', 5.4), () => wm({ side: -1.15, dist: -0.1, up: 0.1, fov: 32, look: [0, -0.05, 0.4] })],
+        [c('take', 5.4), () => frameMove(wiz, { side: 0.2, dist: 0.8, fov: 32 }, { dist: 0.7 })],
         [c('threat'), () => frameMove(mal, { side: 0.25, dist: 1.2, fov: 28 }, { dist: 1.0 })],
-        [c('nottoday'), () => wm({ side: 1.0, dist: 0.75, fov: 28 })],
+        [c('nottoday'), { p: [-0.5, 1.6, 2.05], p2: [-0.55, 1.62, 1.95], t: [-0.9, 2.08, 0.9], fov: 30 }],
         [c('flash'), { p: [0.3, 2.4, 6.6], p2: [0.2, 2.2, 5.8], t: [0.4, 1.5, 0.6], fov: 40 }],
       ]);
       return;
@@ -398,7 +398,7 @@ function ch1(ctx) {
     }
     if ((lt > c('symbol', 3.0) && lt < c('warm', -1.2)) || lt > c('warm', 0.2)) leo.root.rotation.y = PI;
     const turnToOli = smooth(lt, c('heard', -0.4), c('heard', 0.3));
-    if (lt > c('voice2')) leo.root.rotation.y = PI + turnToOli * 0.9;
+    if (lt > c('voice2')) leo.root.rotation.y = PI - turnToOli * 2.4;
     const reaching = lt > c('warm', -0.6) && lt < c('voice2', 0.3);
     const lookUp = lt < c('oliver');
     leo.update(lt, speak(ctx, 'LEO', lt, {
@@ -425,8 +425,8 @@ function ch1(ctx) {
       [c('symbol'), { p: [0.9, 1.7, -70.0], p2: [0.6, 1.6, -71.4], t: [-1.9, 1.2, -77.4], fov: 38 }],
       [c('symbol', 3.0), { p: [-1.7, 1.3, -76.5], p2: [-1.95, 1.22, -77.0], t: [carving.x, carving.y, carving.z], fov: 28 }],
       [c('warm'), { p: [-0.85, 1.35, -76.85], p2: [-1.0, 1.3, -77.0], t: [-2.1, 1.12, -77.6], fov: 32 }],
-      [c('voice2'), () => lf({ side: 0.5, dist: 1.3, fov: 30 })],
-      [c('heard'), () => frame(leo, { side: -0.55, dist: 1.5, fov: 32, look: [0.4, -0.1, 0] })],
+      [c('voice2'), () => lf({ side: -0.4, dist: 1.3, fov: 30, yaw: PI / 2 })],
+      [c('heard'), () => frame(leo, { side: -0.4, dist: 1.5, fov: 32, yaw: PI - 2.4 })],
     ]);
   };
 }
@@ -716,7 +716,7 @@ function ch3(ctx) {
       [touchT - 0.05, { p: [0, 6.2, 7.6], p2: [0, 7.0, 8.4], t: [0, 0.9, 0], fov: 46 }],
       [c('wake'), { p: [1.35, 3.6, 4.2], p2: [1.4, 2.8, 4.4], t: [1.1, 0.2, 3.3], fov: 40 }],
       [c('wake', 4.2), () => { const h = leo.headWorld(V()); return { p: [h.x + 1.1, h.y + 0.55, h.z + 1.2], t: [h.x, h.y - 0.25, h.z], fov: 34 }; }],
-      [c('wake', 7.2), () => { const h = handPos(); return { p: [h[0] + 0.7, h[1] + 0.45, h[2] + 0.8], t: h, fov: 30 }; }],
+      [c('wake', 7.2), () => { const h = handPos(); return { p: [h[0] - 0.3, h[1] + 0.9, h[2] + 0.75], t: h, fov: 32 }; }],
     ]);
   };
 }
@@ -897,6 +897,7 @@ function ch5(ctx) {
   cdoor.rotation.y = -1.9;
   cab.add(cdoor);
   G.lib.add(cab);
+  SET.point(G.lib, 0xffc890, 6, 4, [2.6, 1.9, -4.4]);
   const bookMesh = () => {
     const g = new THREE.Group();
     SET.box(0.24, 0.32, 0.06, SET.std(0x5a2e1a, { r: 0.6 }), 0, 0, 0, g);
@@ -906,7 +907,7 @@ function ch5(ctx) {
     return g;
   };
   const book1 = bookMesh();
-  book1.position.set(3.1, 1.05, -5.45);
+  book1.position.set(3.1, 1.05, -5.29);
   G.lib.add(book1);
   const leo = A.leo(), oli = A.oliver(), alr = A.alaric();
   G.lib.add(leo.root, oli.root, alr.root);
@@ -965,7 +966,7 @@ function ch5(ctx) {
     ctx.shots(lt, [
       [0, { p: [-6.2, 3.6, 4.6], p2: [-5.0, 3.0, 3.4], t: [2, 1.5, -4], fov: 44 }],
       [c('library'), { p: [-1.6, 2.1, -2.8], p2: [-1.0, 1.9, -3.0], t: [3.6, 1.1, -4.6], fov: 42 }],
-      [c('book'), { p: [3.7, 1.55, -4.3], p2: [3.5, 1.45, -4.55], t: [3.1, 1.05, -5.5], fov: 32 }],
+      [c('book'), { p: [2.0, 1.6, -3.9], p2: [2.15, 1.55, -4.1], t: [3.1, 1.05, -5.3], fov: 34 }],
       [c('alaric', -0.6), { p: [2.6, 1.4, -5.3], p2: [2.4, 1.45, -5.2], t: [7.2, 1.6, -1.8], t2: [5.6, 1.6, -3.3], fov: 40 }],
       [c('intro'), { p: [8.6, 1.75, -2.9], p2: [8.2, 1.7, -3.1], t: [3.6, 1.3, -4.4], fov: 42 }],
       [c('tell'), () => frameMove(alr, { side: 0.35, dist: 1.6, fov: 30 }, { dist: 1.3 })],
@@ -1063,7 +1064,8 @@ function ch6(ctx) {
       return;
     }
     setFog(ctx, 0x4a3a40, 20, 140);
-    L.bloom = 0.95; L.threshold = 0.55; L.tint = [1.06, 0.96, 0.92];
+    const talkK = smooth(lt, openT + 2.6, openT + 4) * (1 - smooth(lt, c('step'), c('step', 1.2)));
+    L.bloom = 0.95 - 0.35 * talkK; L.threshold = 0.55 + 0.25 * talkK; L.tint = [1.06, 0.96, 0.92];
     fireflies.set(lt);
     const w = A.walkAlong(leo, lt, c('oak', -1.6), c('oak', 4.2), pL);
     const wo = A.walkAlong(oli, lt, c('oak', -1.2), c('oak', 4.6), pO);
@@ -1075,7 +1077,7 @@ function ch6(ctx) {
     if (lt > c('oak', 3.8)) alr.root.rotation.y = lt > c('carving') && lt < c('carving', 3) ? PI * 0.85 : A.faceYaw(alr.root.position, leo.root.position);
     const hold = lt > c('open', 0.2) && lt < stepIn;
     const pk = smooth(lt, openT, openT + 2.2);
-    leo.update(lt, speak(ctx, 'LEO', lt, { walk: ws.walk, armR: hold ? POSE.holdOutR : undefined, elbowR: hold ? 0.1 : undefined, ruby: 0.7 + (hold ? 0.8 : 0), surprise: pk * 0.5 }));
+    leo.update(lt, speak(ctx, 'LEO', lt, { walk: ws.walk, armR: hold ? POSE.holdOutR : undefined, elbowR: hold ? 0.1 : undefined, ruby: 0.7 + (hold ? 0.8 * (1 - 0.7 * talkK) : 0), surprise: pk * 0.5 }));
     oli.update(lt, speak(ctx, 'OLIVER', lt, { walk: wo.walk, surprise: pk, armL: lt > c('blimey') && lt < c('brave') ? [-1.0, 0, 0.6] : undefined }));
     alr.update(lt, speak(ctx, 'ALARIC', lt, { walk: wa.walk, armL: lt > c('carving') && lt < c('carving', 3.4) ? [-1.5, -0.4, 0.1] : undefined, smile: lt > c('brave') ? 0.4 : 0 }));
     carveGlow.set(smooth(lt, c('carving', 2), c('carving', 4)) * 0.5 + smooth(lt, beamT, beamT + 0.4) * 0.5);
@@ -1084,8 +1086,8 @@ function ch6(ctx) {
     const bk = smooth(lt, beamT, beamT + 0.3) * (1 - smooth(lt, openT + 1.0, openT + 1.8));
     beam.set(rp, V(0, 0.9, -4.9), bk, lt);
     portal.set(lt, pk, smooth(lt, openT + 1.2, openT + 3.2) * 0.85);
-    portalGlow.material.opacity = pk * 0.45;
-    portalL.intensity = pk * 6;
+    portalGlow.material.opacity = pk * 0.45 * (1 - 0.6 * talkK);
+    portalL.intensity = pk * 6 * (1 - 0.4 * talkK);
     swirl.set(lt, { opacity: pk });
     L.flash = smooth(lt, whiteT - 0.8, whiteT) * 1.0 + bk * 0.08;
     L.flashColor = [1, 0.97, 0.95];

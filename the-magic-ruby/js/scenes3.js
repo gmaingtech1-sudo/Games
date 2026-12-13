@@ -1177,7 +1177,7 @@ function epilogue(ctx) {
     sideRuby.set(lt, 0.45 + 0.1 * Math.sin(lt * 1.3));
     leo.update(lt, { fall: 1, eyesClosed: 1, head: [0.3, 0], y: 0.84 });
     ctx.shots(lt, [
-      [c('sleep'), { p: [0.6, 1.6, 1.6], p2: [0.3, 1.4, 1.0], t: [-0.9, 0.8, -1.3], fov: 40, e: ease.sine }],
+      [c('sleep'), { p: [0.25, 2.4, 0.5], p2: [0.0, 2.25, 0.1], t: [-0.85, 0.9, -1.35], fov: 40, e: ease.sine }],
       [c('sleep', 3.6), { p: [-0.2, 1.5, -0.7], p2: [-0.3, 1.4, -0.9], t: [-0.9, 0.85, -1.55], fov: 36 }],
     ]);
   };

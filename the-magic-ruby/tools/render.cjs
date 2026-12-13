@@ -11,6 +11,7 @@
 //   --size MB         size of the finished file (default 90, under GitHub's 100 MB limit)
 //   --work DIR        folder for the partial videos (default dist/.parts)
 //   --gpu             use the machine's GPU instead of the SwiftShader software renderer
+//   --parts-only      render the parts into the work folder, then stop without encoding
 //
 // Every frame of the film is a pure function of its time, so the film is split into
 // equal runs of frames, each rendered by its own browser into a high-quality part;
@@ -105,6 +106,7 @@ async function renderPart(i, f0, f1, port) {
   server.close();
   const list = path.join(work, 'parts.txt');
   fs.writeFileSync(list, files.map((f) => `file '${f}'`).join('\n') + '\n');
+  if (flag('parts-only')) { console.log(`parts written to ${work}`); return; }
   // the soundtrack for the rendered stretch
   const snd = path.join(work, 'sound.m4a');
   const aCodec = audio.endsWith('.wav') ? ['-c:a', 'aac', '-b:a', '112k'] : ['-c:a', 'copy'];

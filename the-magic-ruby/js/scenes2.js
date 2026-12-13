@@ -807,6 +807,7 @@ function ch13(ctx) {
   G.pool.add(leafP);
   // the hidden archive
   const AR = SET.chamber(G.archive, { r: 8, h: 6, pillars: 8, stone: '#7a6a58', mortar: '#3e3428', ringColor: '#ffd27a', platform: false, opening: false, ruined: 0.3, seed: 17 });
+  AR.pillars[6].visible = false; // it would stand in front of the name above the door
   G.archive.add(new THREE.HemisphereLight(0xffd8a0, 0x201810, 0.55));
   SET.point(G.archive, 0xffc880, 10, 16, [0, 4, 2]);
   const table = new THREE.Group();
