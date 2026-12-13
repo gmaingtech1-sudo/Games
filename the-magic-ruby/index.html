@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>The Magic Ruby</title>
+<meta name="claude:search" content="A story game for phones that plays through a children's fantasy novel chapter by chapter. A boy finds a glowing ruby beneath an abandoned manor and follows it into a magical world; you tap through illustrated scenes and dialogue and play short touch challenges such as holding the ruby steady, aiming its light and calming your breathing. Dark storybook look with hand-drawn characters, synthesised music and a journal of wonders. A visual novel and interactive storybook adventure.">
+<meta name="description" content="The Magic Ruby, the story game. Play through Leo Smith's adventure from Ashbourne to Eldoria, and learn to guide the Ruby's light. Based on the book by Luke Nixon.">
+<meta name="theme-color" content="#0b0710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Magic Ruby">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="frame">
+    <canvas id="view" aria-label="The story scene"></canvas>
+
+    <div id="hud" class="hidden">
+      <button id="menuBtn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div id="prompt" class="hidden" role="status"></div>
+    </div>
+    <div id="toast" role="status"></div>
+
+    <div id="choices" class="hidden"></div>
+
+    <div id="dlg" class="hidden" aria-live="polite">
+      <canvas id="face" width="128" height="128" aria-hidden="true"></canvas>
+      <div class="dlg-body">
+        <div id="dlgName"></div>
+        <div id="dlgText"></div>
+      </div>
+      <div id="dlgMore" aria-hidden="true">▾</div>
+    </div>
+
+    <div id="card" class="hidden"></div>
+
+    <div id="retry" class="hidden" role="dialog" aria-label="Try again">
+      <div class="panel">
+        <div class="retry-title">Not quite…</div>
+        <p id="retryText"></p>
+        <button id="retryAgain" type="button" class="btn primary">Try again</button>
+        <button id="retrySkip" type="button" class="btn ghost hidden">Skip this part</button>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <section id="title" class="screen" aria-label="Title">
+      <div class="title-top">
+        <div class="series">The Magic Series · Book One</div>
+        <h1 class="logo"><span class="the">The</span><span class="magic">Magic</span><span class="ruby">Ruby</span></h1>
+        <div class="byline">Based on the book by Luke Nixon</div>
+      </div>
+      <div class="title-menu">
+        <button id="btnContinue" type="button" class="btn primary hidden">Continue</button>
+        <button id="btnBegin" type="button" class="btn primary">Begin the story</button>
+        <div class="row">
+          <button id="btnContents" type="button" class="btn">Chapters</button>
+          <button id="btnJournal" type="button" class="btn">Journal</button>
+        </div>
+        <button id="btnSettings" type="button" class="btn ghost">Settings</button>
+      </div>
+      <div class="tapnote first-tap">Tap anywhere for sound</div>
+    </section>
+
+    <!-- Contents -->
+    <section id="contents" class="screen hidden" aria-label="Chapters">
+      <header class="scr-head">
+        <button type="button" class="back" data-back aria-label="Back">‹</button>
+        <h2>Chapters</h2>
+      </header>
+      <ol id="chapterList" class="list"></ol>
+    </section>
+
+    <!-- Journal -->
+    <section id="journal" class="screen hidden" aria-label="Journal">
+      <header class="scr-head">
+        <button type="button" class="back" data-back aria-label="Back">‹</button>
+        <h2>Leo's Journal</h2>
+      </header>
+      <div id="journalBody" class="journal"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="screen hidden" aria-label="Settings">
+      <header class="scr-head">
+        <button type="button" class="back" data-back aria-label="Back">‹</button>
+        <h2>Settings</h2>
+      </header>
+      <div class="settings">
+        <label class="set"><span>Sound effects</span><input id="setSound" type="checkbox"></label>
+        <label class="set"><span>Music</span><input id="setMusic" type="checkbox"></label>
+        <label class="set"><span>Vibration</span><input id="setVibrate" type="checkbox"></label>
+        <div class="set"><span>Text speed</span>
+          <select id="setSpeed">
+            <option value="slow">Slow</option>
+            <option value="normal">Normal</option>
+            <option value="fast">Fast</option>
+            <option value="instant">Instant</option>
+          </select>
+        </div>
+        <button id="btnReset" type="button" class="btn ghost danger">Start again from the beginning</button>
+        <p class="about">The Magic Ruby is a story game made from <em>The Magic Ruby</em>, Book One of the Magic Series by Luke Nixon. Everything you see and hear is drawn and played by the game itself.</p>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="pause" class="screen hidden" aria-label="Paused">
+      <div class="pause-panel">
+        <h2 id="pauseTitle">Paused</h2>
+        <div id="pauseSub" class="sub"></div>
+        <button id="btnResume" type="button" class="btn primary">Resume</button>
+        <button id="btnRestartScene" type="button" class="btn">Restart this scene</button>
+        <button id="btnPauseJournal" type="button" class="btn">Journal</button>
+        <button id="btnPauseSettings" type="button" class="btn">Settings</button>
+        <button id="btnQuit" type="button" class="btn ghost">Back to the title</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/places.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/games.js"></script>
+<script src="js/story1.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/story3.js"></script>
+<script src="js/main.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !/[?&]nosw/.test(location.search)) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
