@@ -1,0 +1,16 @@
+{
+  "name": "Nicko Pay",
+  "short_name": "Nicko Pay",
+  "description": "A property-trading board game for your phone. Buy places, upgrade them, buy out your rivals and grab the Jackpot.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1030",
+  "theme_color": "#0F1030",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

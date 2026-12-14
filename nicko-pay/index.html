@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Nicko Pay</title>
+<meta name="description" content="A property-trading board game for your phone. Buy places, upgrade them, buy out your rivals and grab the Jackpot.">
+<meta name="theme-color" content="#0F1030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nicko Pay">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section id="screen-title" class="screen active">
+  <div class="floaters" aria-hidden="true">
+    <span>🍋</span><span>🎳</span><span>🍣</span><span>🚄</span><span>💰</span><span>🎮</span><span>🏝️</span><span>🍩</span>
+  </div>
+  <div class="title-wrap">
+    <div class="logo">
+      <div class="logo-coin"><img src="icons/icon.svg" alt=""></div>
+      <h1>Nicko <span>Pay</span></h1>
+      <p>Tap. Pay. Own the city.</p>
+    </div>
+    <div class="title-btns">
+      <button type="button" id="btn-continue" class="opt primary big" hidden>▶️ Continue game</button>
+      <button type="button" id="btn-new" class="opt primary big">✨ New game</button>
+      <button type="button" id="btn-rules" class="opt">📖 How to play</button>
+    </div>
+    <p class="fine">Play against the computer, or pass the phone around with friends.</p>
+  </div>
+</section>
+
+<section id="screen-setup" class="screen">
+  <header class="bar">
+    <button type="button" id="setup-back" class="icon-btn" aria-label="Back">‹</button>
+    <div class="bar-title"><b>New game</b></div>
+    <button type="button" id="setup-rules" class="icon-btn" aria-label="How to play">?</button>
+  </header>
+  <div class="setup">
+    <h3>Players</h3>
+    <p class="hint">Tap a token to change it. Two to four players, any mix of humans and computers.</p>
+    <div id="slots"></div>
+    <h3>Game length</h3>
+    <div class="seg" id="rounds">
+      <button type="button" data-r="10">10 rounds</button>
+      <button type="button" data-r="20">20 rounds</button>
+      <button type="button" data-r="30">30 rounds</button>
+      <button type="button" data-r="0">No limit</button>
+    </div>
+    <p class="hint">Everyone starts with N$1,500. When the rounds run out, the richest player wins.</p>
+    <button type="button" id="btn-start" class="opt primary big">🎲 Start game</button>
+  </div>
+</section>
+
+<section id="screen-game" class="screen">
+  <header class="bar">
+    <button type="button" id="btn-menu" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="bar-title"><b>Nicko Pay</b><span id="round-label">Round 1</span></div>
+    <button type="button" id="btn-sound" class="icon-btn" aria-label="Sound">🔊</button>
+  </header>
+  <main class="table">
+    <div id="board" class="board">
+      <div class="center">
+        <div class="center-main">
+          <div class="wordmark">NICKO<span>PAY</span></div>
+          <div class="dice" id="dice" role="button" aria-label="Roll"><div class="die" id="die1"></div><div class="die" id="die2"></div></div>
+          <div class="pot" id="pot">💰 Jackpot <b>N$0</b></div>
+          <div class="ticker" id="ticker" aria-live="polite"></div>
+        </div>
+        <div class="center-overlay" id="overlay" hidden></div>
+      </div>
+      <div class="tokens" id="tokens"></div>
+    </div>
+    <div class="side">
+      <div id="players" class="players"></div>
+      <div id="panel" class="panel"></div>
+    </div>
+  </main>
+</section>
+
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/host.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
