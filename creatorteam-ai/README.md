@@ -4,6 +4,8 @@ A native Android app for running the Space To Scale TV YouTube channel with an A
 
 **Download:** [`dist/creatorteam-ai.apk`](dist/creatorteam-ai.apk) (about 2.8 MB, Android 8.0 or newer)
 
+**Walkthrough video:** [`docs/creatorteam-ai-tour.mp4`](docs/creatorteam-ai-tour.mp4) (1 minute, made from the app's screens with sample project data)
+
 | | | | |
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.jpg) | ![AI team thread](docs/screenshots/thread.jpg) | ![Video studio](docs/screenshots/production.jpg) | ![Thumbnail editor](docs/screenshots/thumbnail.jpg) |
@@ -83,6 +85,13 @@ cd android
 ./gradlew assembleRelease          # app/build/outputs/apk/release/app-release.apk
 ./gradlew testDebugUnitTest        # unit, Robolectric and screenshot tests
 ./gradlew recordRoborazziDebug     # screenshots in app/build/outputs/roborazzi/
+```
+
+To remake the walkthrough video (needs Python with numpy and Pillow, and ffmpeg):
+
+```sh
+./gradlew recordRoborazziDebug --tests '*VideoFramesTest'
+python3 tools/make_tour_video.py app/build/outputs/video-frames ../docs/creatorteam-ai-tour.mp4
 ```
 
 The backend needs Node.js 22.13 or newer:
