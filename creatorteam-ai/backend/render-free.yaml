@@ -1,0 +1,35 @@
+# Free version of render.yaml: New → Blueprint → pick this repository and set the
+# Blueprint path to creatorteam-ai/backend/render-free.yaml.
+#
+# Free instances have no disk and sleep after 15 minutes without use; the first
+# request after that takes about a minute while it wakes up. Your sign-in on the
+# phone survives this. The YouTube connection and the usage history don't: you'd
+# reconnect YouTube after each restart, so use render.yaml (paid) for YouTube.
+services:
+  - type: web
+    name: creatorteam-ai-backend
+    runtime: docker
+    rootDir: creatorteam-ai/backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      # Type your own access code (at least 12 characters). It must be set here:
+      # a generated one would change every time a free instance restarts.
+      - key: APP_ACCESS_CODE
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

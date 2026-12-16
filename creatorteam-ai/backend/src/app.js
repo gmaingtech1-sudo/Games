@@ -36,7 +36,7 @@ export function buildApp({ config, db, log = console }) {
 
   app.use("/v1/auth", authRouter(db, config));
 
-  const auth = requireSession(db);
+  const auth = requireSession(db, config);
   const apiLimiter = rateLimiter({ windowMs: 60_000, max: 120 });
   app.use("/v1", apiLimiter, auth);
 

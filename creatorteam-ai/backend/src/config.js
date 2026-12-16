@@ -59,7 +59,10 @@ export function loadConfig(overrides = {}) {
       );
 
   const port = Number(overrides.port ?? env("PORT", "8787"));
-  const publicBaseUrl = trimSlash(overrides.publicBaseUrl ?? env("PUBLIC_BASE_URL", `http://localhost:${port}`));
+  // Render sets RENDER_EXTERNAL_URL, so PUBLIC_BASE_URL is only needed on other hosts.
+  const publicBaseUrl = trimSlash(
+    overrides.publicBaseUrl ?? env("PUBLIC_BASE_URL", env("RENDER_EXTERNAL_URL", `http://localhost:${port}`)),
+  );
 
   const cfg = {
     version: "1.0.0",

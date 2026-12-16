@@ -49,7 +49,7 @@ These work offline, with no accounts and nothing to pay:
 | Natural British English voices, voice previews, music, sound effects | ElevenLabs (`ELEVENLABS_API_KEY`) | Optional. A free plan exists with a small character quota; music may need a paid plan. |
 | AI video clips (4 to 8 seconds each) | Google Veo through the Gemini API (`GEMINI_API_KEY`) | Optional. Needs billing enabled on the Google Cloud project, and is charged per second of video. |
 | Channel stats, analytics, per-video performance, growth charts; applying titles, descriptions, tags and thumbnails | YouTube Data API and YouTube Analytics API (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) | **Free** within Google's daily quota. Needs a Google Cloud project and your permission when you connect. |
-| Running the backend | Render, any Docker host, or your own computer | Render's starter instance with a small disk costs roughly $7 a month. Your own computer on home Wi-Fi is free but can't do the YouTube sign-in. |
+| Running the backend | Render, any Docker host, or your own computer | Render's **free** plan is enough for the AI features (it sleeps when idle and forgets the YouTube connection on restart). Render Starter, roughly $7 a month, keeps YouTube connected. Your own computer on home Wi-Fi is free but can't do the YouTube sign-in. |
 
 Things to know:
 
@@ -62,8 +62,8 @@ Things to know:
 
 The full steps are in [`backend/README.md`](backend/README.md), and also in the app under **Settings → Setup guide**. In short:
 
-1. Deploy `backend/` to Render (a `render.yaml` Blueprint is included), to any Docker host, or run `npm install && npm start` on your computer.
-2. Run `npm run access-code` and put the `APP_ACCESS_CODE` and `TOKEN_ENCRYPTION_KEY` it prints into your host's environment settings. Add the API keys for the services you want.
+1. Deploy `backend/` to Render (Blueprints `render-free.yaml` and `render.yaml` are included), to any Docker host, or run `npm install && npm start` on your computer.
+2. Choose an access code (`APP_ACCESS_CODE`, at least 12 characters) and add the API keys for the services you want. On other hosts, `npm run access-code` makes the access code and encryption key for you.
 3. In the app, go to **Settings → Your backend**, enter the backend's address and the access code, tap **Test address**, then **Sign in**. The **Services** card shows what's ready.
 4. For YouTube, create a Google Cloud OAuth client and tap **Connect YouTube** in the app.
 

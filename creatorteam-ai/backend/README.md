@@ -10,10 +10,12 @@ Pick one.
 
 ### Render (online, easiest)
 
-1. Make an account at [render.com](https://render.com).
-2. **New → Blueprint**, connect the GitHub repository, and set the **Blueprint path** to `creatorteam-ai/backend/render.yaml`.
-3. Render builds the Docker image and adds a 1 GB disk at `/data`, where the database lives. The disk needs the paid *Starter* instance type (roughly $7 a month). On the free type you'd lose your sign-ins and YouTube connection on every deploy.
-4. When it asks for environment variables, fill in the ones below. `PUBLIC_BASE_URL` is the address Render gives the service, for example `https://creatorteam-ai-backend.onrender.com`.
+1. Make an account at [render.com](https://render.com). Signing up with GitHub is quickest.
+2. **New → Blueprint**, connect the GitHub repository, choose the branch that has the `creatorteam-ai` folder, and set the **Blueprint path**:
+   - `creatorteam-ai/backend/render-free.yaml` for the **free** plan. It sleeps after 15 minutes without use, so the first request after that takes about a minute. Restarts wipe its files: your phone stays signed in, but the YouTube connection and usage history are lost each time. Fine for the AI features.
+   - `creatorteam-ai/backend/render.yaml` for the **Starter** plan (roughly $7 a month, needs a card). It stays awake and has a 1 GB disk at `/data`, so the YouTube connection is kept.
+3. Render asks for the environment variables. Type your own **APP_ACCESS_CODE** (at least 12 characters; this is what you type into the app) and paste the API keys you have, such as **OPENAI_API_KEY**. Leave the rest empty; you can add them later under **Environment**. Render makes `TOKEN_ENCRYPTION_KEY` itself and tells the backend its own address, so you don't need `PUBLIC_BASE_URL`.
+4. When the deploy finishes, copy the address at the top of the service page (like `https://creatorteam-ai-backend.onrender.com`) into the app.
 
 ### Any Docker host
 
@@ -46,7 +48,7 @@ npm run access-code
 This prints two lines. Put both into your host's environment settings:
 
 - `APP_ACCESS_CODE` is what you type into the app, once per device.
-- `TOKEN_ENCRYPTION_KEY` encrypts the stored YouTube sign-in.
+- `TOKEN_ENCRYPTION_KEY` signs the app's sign-in tokens and encrypts the stored YouTube sign-in.
 
 If you skip this, the backend makes both on first start, saves them in its data folder and prints the access code in its log.
 
@@ -61,7 +63,7 @@ All settings are environment variables; see [`.env.example`](.env.example). Rest
 | `ELEVENLABS_API_KEY` | British voices, music, sound effects | elevenlabs.io → Settings → API keys. Uses your plan's quota; music may need a paid plan. |
 | `GEMINI_API_KEY` | Veo video clips | aistudio.google.com/apikey. Billing must be enabled on the key's Google Cloud project. Charged per second of video. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | YouTube stats and editing | Google Cloud OAuth client (below). Free within the API quota. |
-| `PUBLIC_BASE_URL` | YouTube sign-in | This backend's public `https://` address. |
+| `PUBLIC_BASE_URL` | YouTube sign-in | This backend's public `https://` address. Not needed on Render. |
 | `DATA_DIR` | Database and secrets | A folder on a persistent disk (`/data` in Docker). |
 
 `OPENAI_MODEL`, `OPENAI_IMAGE_MODEL`, `OPENAI_TTS_MODEL`, `ANTHROPIC_MODEL`, `ELEVENLABS_TTS_MODEL` and `VEO_MODEL` choose the models; the defaults are in `.env.example`. The app can also list the models your keys can use and switch between them in **Settings → Models**.
@@ -84,7 +86,8 @@ Connecting asks only for read-only access (`youtube.readonly`, `yt-analytics.rea
 ## Security
 
 - Provider keys exist only in the backend's environment. The app never receives them.
-- The access code is exchanged for a random session token. The backend stores only a hash of it, and the app keeps the token encrypted with the Android Keystore. Sessions can be listed and revoked from the app.
+- The access code is exchanged for a session token signed with a key derived from `TOKEN_ENCRYPTION_KEY` and the access code. The backend stores only a hash of the token, and the app keeps it encrypted with the Android Keystore. Sessions can be listed and signed out from the app.
+- Because tokens are signed, a phone stays signed in even if the host loses its files (a free instance restarting). The flip side: on a host without a disk, a device you signed out can get back in after a restart. **Changing `APP_ACCESS_CODE` signs every device out for good**, so do that if a phone is lost.
 - Sign-in attempts are limited to 10 per 15 minutes per address. The API is limited to 120 requests a minute.
 - The YouTube refresh token is encrypted (AES-256-GCM) with `TOKEN_ENCRYPTION_KEY`. The OAuth flow uses PKCE and a one-time state.
 - Usage is logged by type, model, token count and success, never by content.

@@ -1,7 +1,8 @@
 # Deploy on Render (https://render.com): New → Blueprint → pick this repository and set
-# the Blueprint path to creatorteam-ai/backend/render.yaml.
-# A persistent disk keeps your sign-ins and YouTube connection across deploys
-# (disks need a paid instance type; on the free type you'd reconnect after each deploy).
+# the Blueprint path to creatorteam-ai/backend/render.yaml. For the free plan, use
+# render-free.yaml instead. Render supplies the public address itself.
+# The disk keeps the YouTube connection and usage history across restarts and
+# deploys (disks need a paid instance type).
 services:
   - type: web
     name: creatorteam-ai-backend
@@ -16,8 +17,6 @@ services:
     envVars:
       - key: DATA_DIR
         value: /data
-      - key: PUBLIC_BASE_URL
-        sync: false
       - key: APP_ACCESS_CODE
         sync: false
       - key: TOKEN_ENCRYPTION_KEY

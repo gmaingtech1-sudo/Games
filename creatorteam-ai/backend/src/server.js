@@ -21,6 +21,9 @@ app.listen(config.port, () => {
     console.log("A new app access code was generated. Enter it in the app (Settings → Backend):");
     console.log(`    ${config.accessCode.value}`);
     console.log(`It is saved in ${config.accessCode.file}. Set APP_ACCESS_CODE to choose your own.`);
+    if (process.env.RENDER) {
+      console.log("Warning: on Render, set APP_ACCESS_CODE under Environment. Without a disk this code changes every time the server restarts.");
+    }
   } else if (config.accessCode.source === "file") {
     console.log(`App access code: stored in ${config.accessCode.file}`);
   }

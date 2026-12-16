@@ -41,6 +41,31 @@ export function decrypt(secret, payload) {
   return Buffer.concat([decipher.update(Buffer.from(data, "base64url")), decipher.final()]).toString("utf8");
 }
 
+/**
+ * Session tokens are "ct1.<session id>.<signature>". The signature uses a key
+ * derived from the encryption key and the access code, so a token still works
+ * if the host loses its database (for example a free instance that restarts),
+ * and changing the access code signs every device out.
+ */
+export function sessionKey(encryptionKey, accessCode) {
+  const code = String(accessCode).trim().toUpperCase().replace(/\s+/g, "");
+  return crypto.createHmac("sha256", String(encryptionKey)).update(`session-signing\0${code}`).digest();
+}
+
+export function signSessionToken(key, sessionId) {
+  const sig = crypto.createHmac("sha256", key).update(`ct1.${sessionId}`).digest("base64url");
+  return `ct1.${sessionId}.${sig}`;
+}
+
+/** Returns the session id if the token was signed with this key, otherwise null. */
+export function verifySessionToken(key, token) {
+  const parts = String(token).split(".");
+  if (parts.length !== 3 || parts[0] !== "ct1" || !/^[A-Za-z0-9-]{8,64}$/.test(parts[1])) return null;
+  const expected = Buffer.from(signSessionToken(key, parts[1]));
+  const given = Buffer.from(String(token));
+  return expected.length === given.length && crypto.timingSafeEqual(expected, given) ? parts[1] : null;
+}
+
 export function pkcePair() {
   const verifier = randomToken(48);
   const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");

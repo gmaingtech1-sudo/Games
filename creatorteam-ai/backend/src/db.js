@@ -42,6 +42,8 @@ const MIGRATIONS = [
      error_code TEXT
    );
    CREATE INDEX usage_ts ON usage_log(ts);`,
+  // Signed-out sessions are kept (marked revoked) so their signed tokens stay refused.
+  `ALTER TABLE sessions ADD COLUMN revoked_at INTEGER;`,
 ];
 
 export function openDatabase(dataDir, fileName = "creatorteam.db") {

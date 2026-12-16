@@ -136,9 +136,9 @@ internal fun BackendSignIn(onSignedIn: () -> Unit = {}) {
     var code by rememberSaveable { mutableStateOf("") }
     var tested by remember { mutableStateOf<String?>(null) }
     Field(url, { url = it.trim(); tested = null }, "Backend address", placeholder = "https://your-backend.onrender.com", url = true,
-        supporting = "https:// for an online server. http:// only works for a computer on your home Wi-Fi (e.g. http://192.168.1.20:8787).")
+        supporting = "For example https://creatorteam-ai-backend.onrender.com. Plain http:// only works for a computer on your home Wi-Fi, such as http://192.168.1.20:8787.")
     tested?.let { Pill("Found: $it", SpaceColors.Success) }
-    Field(code, { code = it }, "Access code", secret = true, supporting = "From your backend: APP_ACCESS_CODE, or printed in its log the first time it starts.")
+    Field(code, { code = it }, "Access code", secret = true, supporting = "The APP_ACCESS_CODE you set on your backend (or the one printed in its log the first time it started).")
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BusyButton("Test address", running.containsKey("backend-test"), {
             app.work.launch("backend-test", "Checking address", onSuccess = { v: String -> tested = v }) { app.connection.testUrl(url) }
@@ -423,11 +423,11 @@ The app on your phone talks only to **your own backend** (a small server you run
 ## 1. Run the backend
 Pick one:
 
-- **Render (easiest, online, roughly $7 a month):** create an account at render.com → New → Blueprint → connect the GitHub repository that contains `creatorteam-ai/backend`, and set the Blueprint path to `creatorteam-ai/backend/render.yaml`. Render builds the Docker image and adds a 1 GB disk. Set `PUBLIC_BASE_URL` to the address Render gives you (for example `https://creatorteam-ai-backend.onrender.com`).
+- **Render (easiest, online):** create an account at render.com (sign up with GitHub) → New → Blueprint → connect the GitHub repository that contains `creatorteam-ai/backend`. Set the Blueprint path to `creatorteam-ai/backend/render-free.yaml` for the **free** plan, or `creatorteam-ai/backend/render.yaml` for the **Starter** plan (roughly $7 a month, needs a card). Render builds it and gives you an address like `https://creatorteam-ai-backend.onrender.com`. The free plan sleeps after 15 minutes without use, so the first request after that takes about a minute, and it forgets the YouTube connection when it restarts. The AI features work fine on it.
 - **Any Docker host:** `docker build -t creatorteam creatorteam-ai/backend` then run it with a volume on `/data` and the environment variables below.
 - **Your own computer on home Wi-Fi (free, for testing):** install Node.js 22 or newer, then in `creatorteam-ai/backend` run `npm install` and `npm start`. Use your computer's local address in the app, e.g. `http://192.168.1.20:8787`. YouTube sign-in needs an https address, so use an online host for that.
 
-Create your secrets with `npm run access-code`. It prints an **APP_ACCESS_CODE** (what you type into the app) and a **TOKEN_ENCRYPTION_KEY**. Put both into your host's environment settings. If you skip this, the backend makes them on first start and prints the access code in its log.
+**Access code:** this is the password the app signs in with. On Render, type your own (at least 12 characters) when the Blueprint asks for **APP_ACCESS_CODE**; Render makes the **TOKEN_ENCRYPTION_KEY** for you. On other hosts, `npm run access-code` prints both for you to put into the host's environment settings. If you skip it, the backend makes them on first start and prints the access code in its log.
 
 ## 2. Add the AI keys you want
 Set these as environment variables on the backend, then restart it. Each is optional; the app labels anything that's missing as *Awaiting setup*.
@@ -441,7 +441,7 @@ Set these as environment variables on the backend, then restart it. Each is opti
 1. Go to console.cloud.google.com and create a project (e.g. "CreatorTeam AI").
 2. APIs & Services → Library: enable **YouTube Data API v3** and **YouTube Analytics API**.
 3. OAuth consent screen (Google Auth Platform): choose **External**, fill in the app name and your email, and add your own Google account as a **test user**.
-4. Credentials → Create credentials → **OAuth client ID** → type **Web application**. Under *Authorised redirect URIs* add `https://YOUR-BACKEND/oauth/google/callback` (your `PUBLIC_BASE_URL` followed by `/oauth/google/callback`).
+4. Credentials → Create credentials → **OAuth client ID** → type **Web application**. Under *Authorised redirect URIs* add `https://YOUR-BACKEND/oauth/google/callback` (your backend's address followed by `/oauth/google/callback`).
 5. Copy the client ID and secret into `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the backend and restart it.
 6. In the app: Channel → Connect YouTube. Google shows a consent page; because the app is yours and unverified, click *Advanced → Go to CreatorTeam AI*.
 
@@ -577,11 +577,11 @@ fun OnboardingScreen() {
                     Text("Connect your backend", style = MaterialTheme.typography.headlineMedium)
                     Text("Already running the backend? Sign in now. Otherwise skip this. The app works offline, and you can connect any time from Settings.", style = MaterialTheme.typography.bodyLarge, color = SpaceColors.TextMuted)
                     SpaceCard { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { BackendSignIn(onSignedIn = { finish() }) } }
+                    TextButton(onClick = { nav.to(SetupGuideRoute) }) { Text("How do I set it up?") }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = { page-- }) { Text("Back") }
-                        TextButton(onClick = { nav.to(SetupGuideRoute) }) { Text("How do I set it up?") }
                         Spacer(Modifier.weight(1f))
-                        BusyButton("Continue without", false, { finish() }, style = BtnStyle.TONAL)
+                        BusyButton("Skip for now", false, { finish() }, style = BtnStyle.TONAL)
                     }
                 }
             }

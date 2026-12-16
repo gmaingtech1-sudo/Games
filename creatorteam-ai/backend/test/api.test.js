@@ -337,6 +337,56 @@ test("sessions can be listed and revoked", async () => {
   assert.equal(res.status, 401);
 });
 
+async function listen(app) {
+  const srv = await new Promise((resolve) => { const s = app.listen(0, "127.0.0.1", () => resolve(s)); });
+  return { srv, url: `http://127.0.0.1:${srv.address().port}` };
+}
+
+test("sign-ins survive a server that lost its database, but not a new access code", async () => {
+  const first = await listen(makeApp({}).app);
+  const login = await (await fetch(`${first.url}/v1/auth/login`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accessCode: ACCESS, deviceName: "Galaxy" }),
+  })).json();
+  first.srv.close();
+  assert.match(login.token, /^ct1\./);
+
+  // Same secrets, empty database: like a free host that restarted.
+  const restarted = await listen(makeApp({}).app);
+  const auth = { authorization: `Bearer ${login.token}` };
+  assert.equal((await fetch(`${restarted.url}/v1/status`, { headers: auth })).status, 200);
+  const sessions = await (await fetch(`${restarted.url}/v1/auth/sessions`, { headers: auth })).json();
+  assert.equal(sessions.sessions.length, 1);
+  assert.equal(sessions.sessions[0].current, true);
+  // Signing out still works, and the token stays refused afterwards.
+  assert.equal((await fetch(`${restarted.url}/v1/auth/logout`, { method: "POST", headers: auth })).status, 200);
+  assert.equal((await fetch(`${restarted.url}/v1/status`, { headers: auth })).status, 401);
+  restarted.srv.close();
+
+  // A changed access code signs every device out.
+  const newCode = await listen(makeApp({ accessCode: "ANOTHER-CODE-9876" }).app);
+  assert.equal((await fetch(`${newCode.url}/v1/status`, { headers: auth })).status, 401);
+  newCode.srv.close();
+
+  // A token with a forged signature is refused.
+  const other = await listen(makeApp({}).app);
+  const forged = login.token.slice(0, -4) + (login.token.endsWith("AAAA") ? "BBBB" : "AAAA");
+  assert.equal((await fetch(`${other.url}/v1/status`, { headers: { authorization: `Bearer ${forged}` } })).status, 401);
+  other.srv.close();
+});
+
+test("Render's address is used when PUBLIC_BASE_URL is not set", () => {
+  const saved = { ...process.env };
+  try {
+    delete process.env.PUBLIC_BASE_URL;
+    process.env.RENDER_EXTERNAL_URL = "https://my-backend.onrender.com/";
+    const cfg = loadConfig({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), "ctai-")), accessCode: ACCESS, encryptionKey: "k" });
+    assert.equal(cfg.publicBaseUrl, "https://my-backend.onrender.com");
+    assert.equal(cfg.google.redirectUri, "https://my-backend.onrender.com/oauth/google/callback");
+  } finally {
+    process.env = saved;
+  }
+});
+
 test("services without keys say they need configuring", async () => {
   const bare = makeApp({});
   const srv = await new Promise((resolve) => { const s = bare.app.listen(0, "127.0.0.1", () => resolve(s)); });

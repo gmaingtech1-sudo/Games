@@ -9,6 +9,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -106,6 +108,22 @@ class ScreenshotTest {
     }
 
     @Test fun onboarding() = shoot("01_onboarding", "Welcome") { OnboardingScreen() }
+
+    /** The backend page of the welcome tour with the larger text size many phones use. */
+    @Test fun onboardingBackendLargeText() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1.3f)
+        rule.setContent {
+            val nav = Nav(rememberNavController())
+            CreatorTeamTheme {
+                CompositionLocalProvider(LocalApp provides app, LocalNav provides nav) {
+                    SpaceBackground(Modifier.fillMaxSize(), animate = false) { OnboardingScreen() }
+                }
+            }
+        }
+        repeat(3) { rule.onNodeWithText("Next").performClick(); rule.waitForIdle() }
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("Skip for now").fetchSemanticsNodes().isNotEmpty() }
+        rule.onRoot().captureRoboImage("build/outputs/roborazzi/01b_onboarding_backend_large_text.png")
+    }
     @Test fun home() = shoot("02_home", "How Big Is The Universe?") { HomeScreen() }
     @Test fun thread() = shoot("03_thread", "Opening hook ideas") { ThreadScreen(threadId) }
     @Test fun project() = shoot("04_project", "Review script accuracy") { ProjectScreen(projectId) }
