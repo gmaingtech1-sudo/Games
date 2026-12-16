@@ -17,6 +17,17 @@ Pick one.
 3. Render asks for the environment variables. Type your own **APP_ACCESS_CODE** (at least 12 characters; this is what you type into the app) and paste the API keys you have, such as **OPENAI_API_KEY**. Leave the rest empty; you can add them later under **Environment**. Render makes `TOKEN_ENCRYPTION_KEY` itself and tells the backend its own address, so you don't need `PUBLIC_BASE_URL`.
 4. When the deploy finishes, copy the address at the top of the service page (like `https://creatorteam-ai-backend.onrender.com`) into the app.
 
+#### Without a Blueprint (repository not connected to Render)
+
+If the repository isn't in Render's list (for example it belongs to a different GitHub account), and it's public, create the service by hand:
+
+1. **New → Web Service → Public Git Repository**, paste the repository's URL, and continue.
+2. **Language:** Docker. **Branch:** the one with the `creatorteam-ai` folder. **Root Directory:** `creatorteam-ai/backend`. **Instance Type:** Free (or Starter, adding a 1 GB disk mounted at `/data` under **Advanced**).
+3. **Environment variables:** `APP_ACCESS_CODE` (your own, at least 12 characters), `TOKEN_ENCRYPTION_KEY` (a long random string, 32 characters or more, that you never change afterwards) and your API keys, such as `OPENAI_API_KEY`.
+4. **Deploy Web Service**, wait until it says **Live**, and copy its address into the app.
+
+A service made this way doesn't update by itself when the code changes: use **Manual Deploy → Deploy latest commit**.
+
 ### Any Docker host
 
 ```sh
