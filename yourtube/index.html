@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space To Scale</title>
+<meta name="claude:search" content="A video channel site for Space To Scale, short videos that show planets, stars and black holes at their real sizes. Watch the channel trailer and five vertical space shorts, like them, and browse ideas for future episodes. Dark, starry design like a video-sharing channel page, with a player page for each video.">
+<link rel="artifact-thumbnail" href="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060914;--panel:#0E1430;--panel2:#151D42;--line:rgba(255,255,255,.1);--ink:#F2F4FA;--dim:#A8B0CC;--gold:#FFC861;--sky:#7FD6FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+header{position:sticky;top:0;z-index:5;background:rgba(6,9,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+#q{flex:1;max-width:420px;margin-left:auto;height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+#q::placeholder{color:#7D86A6}
+.sub{flex:none;height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--gold);color:#121733;font-weight:800;cursor:pointer}
+.sub[aria-pressed=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+.hero{position:relative;min-height:clamp(220px,34vw,400px);background:#04060E url(img/hero.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(6,9,20,.25) 45%,rgba(6,9,20,0) 70%)}
+.chan{position:relative;z-index:1;display:flex;gap:20px;align-items:center;padding-block:22px;width:100%}
+.chan svg{width:clamp(72px,10vw,112px);height:auto;flex:none;border-radius:50%;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.chan h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.025em}
+.chan p{margin:6px 0 0;color:var(--dim);font-size:16px}
+.chan .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;color:var(--dim)}
+.chan .sub{margin-left:auto}
+
+nav.tabs{border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 16px;text-decoration:none;color:var(--dim);font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--gold)}
+
+section{padding-block:clamp(24px,4vw,48px)}
+h2{margin:0 0 18px;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.feat video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
+.feat h3{margin:0;font-size:26px;line-height:1.15}
+.feat p{color:var(--dim);margin:10px 0 0}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--panel2);color:var(--gold);font-size:13px;font-weight:700;margin-bottom:12px}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.card{display:block;text-decoration:none}
+.card .th{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--panel)}
+.card .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .th img{transform:scale(1.03)}
+.card .dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.75);font-size:13px;font-weight:700}
+.card h3{margin:10px 2px 0;font-size:16px;line-height:1.3;font-weight:700}
+.card p{margin:4px 2px 0;font-size:14px;color:var(--dim)}
+.empty{color:var(--dim)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.about p{color:var(--dim);max-width:62ch}
+.about p b{color:var(--ink)}
+ol.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.next li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--panel)}
+ol.next li span{flex:none;color:var(--gold);font-weight:800}
+
+/* watch view */
+#watch{display:none}
+body.watching #channel{display:none}
+body.watching #watch{display:block}
+.player{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.screen{position:relative;border-radius:16px;overflow:hidden;background:#000;justify-self:center}
+.screen video{height:min(78vh,760px);aspect-ratio:9/16;width:auto;max-width:100%;object-fit:contain;background:#000}
+.screen.wide video{height:auto;width:min(100%,900px);aspect-ratio:16/9}
+.player h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.act{height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+.act[aria-pressed=true]{background:var(--gold);color:#121733;border-color:var(--gold)}
+.desc{padding:16px 18px;border-radius:14px;background:var(--panel)}
+.desc p{margin:0 0 10px;color:var(--dim)}
+.desc ul{margin:0;padding-left:20px}
+.desc li{margin:4px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--dim);text-decoration:none;font-weight:600;min-height:44px}
+.upnext{display:grid;gap:12px}
+.upnext a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;padding:6px;border-radius:12px}
+.upnext a:hover{background:var(--panel)}
+.upnext img{width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+.upnext b{display:block;font-size:15px;line-height:1.3}
+.upnext small{color:var(--dim)}
+.endcard{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;background:rgba(4,6,14,.82)}
+.endcard.show{display:grid}
+.endcard b{display:block;font-size:20px;margin:6px 0 14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:99px;background:var(--panel2);box-shadow:0 8px 30px rgba(0,0,0,.5);font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font-size:14px}
+
+@media (max-width:820px){
+  .feat,.about,.player{grid-template-columns:minmax(0,1fr)}
+  .chan{flex-wrap:wrap}
+  .chan .sub{margin-left:0}
+  .brand span{display:none}
+  .hero{min-height:0;padding-top:30vw;background:linear-gradient(rgba(4,6,14,0) 60%,#04060E) center top/100% 56.25vw no-repeat,#04060E url(img/hero.jpg) center top/100% auto no-repeat}
+}
+@media (max-width:480px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Space To Scale home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>Space To Scale</span>
+    </a>
+    <input id="q" type="search" placeholder="Search videos" aria-label="Search videos">
+    <button class="sub" id="sub-top" type="button" aria-pressed="false">Subscribe</button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="31" fill="#0B1230"/>
+    <circle cx="32" cy="32" r="29.5" fill="none" stroke="#FFC861" stroke-width="2"/>
+    <circle cx="32" cy="30" r="11" fill="#FFC861"/>
+    <path d="M21.5 27.5c2-4.5 6.2-7.5 10.5-7.5" fill="none" stroke="#FFE3A6" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="32" cy="30" rx="22" ry="6.5" fill="none" stroke="#7FD6FF" stroke-width="2.4" transform="rotate(-18 32 30)"/>
+    <path d="M10 49h44M14 46.5v5M23 47.5v3M32 46.5v5M41 47.5v3M50 46.5v5" stroke="#FFC861" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main id="channel">
+  <div class="hero">
+    <div class="wrap chan">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+      <div>
+        <h1>Space To Scale</h1>
+        <p>The universe at its real size. Planets, stars and black holes, side by side.</p>
+        <div class="meta"><span id="count">6 videos</span><span>New videos every week</span></div>
+      </div>
+      <button class="sub" id="sub-main" type="button" aria-pressed="false">Subscribe</button>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Channel sections">
+    <div class="wrap">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#shorts" data-tab="shorts">Shorts</a>
+      <a href="#about" data-tab="about">About</a>
+    </div>
+  </nav>
+
+  <section id="home" class="wrap">
+    <div class="feat">
+      <video id="trailer" controls playsinline preload="metadata" poster="thumbs/trailer.jpg" src="videos/trailer.mp4"></video>
+      <div>
+        <span class="pill">Channel trailer</span>
+        <h3>The universe, to scale</h3>
+        <p>Most space pictures can’t show how big things really are. Every video here puts worlds side by side at their true sizes, with the real numbers on screen, so you can see the difference for yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shorts" class="wrap">
+    <h2>Shorts</h2>
+    <div class="shelf" id="shelf"></div>
+    <p class="empty" id="none" hidden>No videos match that search.</p>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="about">
+      <div>
+        <h2>About the channel</h2>
+        <p><b>Space To Scale</b> makes short, vertical videos about space where the sizes are real. Earth next to the Sun. A storm on Jupiter next to Earth. Every planet lined up between Earth and the Moon.</p>
+        <p>Each one is about 40 seconds, built for Shorts, with one surprising fact every few seconds. The pictures are illustrations, but the sizes and numbers come from NASA’s planetary fact sheets and are checked before a video goes up.</p>
+      </div>
+      <div>
+        <h2>Coming up next</h2>
+        <ol class="next" id="next"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="watch" class="wrap">
+  <section>
+    <a class="back" href="#home">← All videos</a>
+    <div class="player">
+      <div class="screen" id="screen">
+        <video id="vid" controls playsinline preload="metadata"></video>
+        <div class="endcard" id="end">
+          <div><small>Up next</small><b id="end-title"></b>
+            <button class="sub" id="end-go" type="button">Play</button>
+            <button class="act" id="end-stay" type="button">Watch again</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 id="w-title"></h1>
+        <div class="acts">
+          <button class="act" id="like" type="button" aria-pressed="false">Like</button>
+          <button class="act" id="share" type="button">Copy link</button>
+          <button class="sub" id="sub-watch" type="button" aria-pressed="false">Subscribe</button>
+        </div>
+        <div class="desc" id="w-desc"></div>
+        <h2 style="margin-top:28px">Up next</h2>
+        <div class="upnext" id="upnext"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Space To Scale · Illustrations made in code, sizes from NASA’s planetary fact sheets · Music made for the channel</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const VIDEOS = [
+  { id: 'blackhole', title: 'What a black hole really looks like', dur: '0:41',
+    blurb: 'The giant at the centre of our galaxy, and why you can see behind it.',
+    facts: ['Sagittarius A* sits at the centre of the Milky Way, about 26,000 light-years away.', 'It has about 4 million times the mass of the Sun.', 'Its event horizon would fit inside Mercury’s orbit around the Sun.', 'Its gravity bends light, so the far side of the glowing gas shows above and below it.'] },
+  { id: 'lineup', title: 'Every planet fits between Earth and the Moon', dur: '0:41',
+    blurb: 'Line up the seven other planets in the gap. They fit.',
+    facts: ['At its farthest, the Moon is about 405,000 km from Earth.', 'Stack Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune in the gap, and they fit with room to spare.', 'Sizes and the Earth–Moon distance are both shown to scale.'] },
+  { id: 'sun', title: 'How big is the Sun, really?', dur: '0:42',
+    blurb: 'Earth and the Sun, side by side at their real sizes.',
+    facts: ['Earth is about 12,700 km wide. The Sun is 109 times wider.', 'About 1.3 million Earths could fit inside the Sun.', 'The Sun holds 99.8% of all the mass in our Solar System.', 'It is an ordinary star. The Milky Way has hundreds of billions more.'] },
+  { id: 'jupiter', title: 'Jupiter’s storm is bigger than Earth', dur: '0:42',
+    blurb: 'The Great Red Spot, next to our whole planet.',
+    facts: ['About 1,300 Earths could fit inside Jupiter.', 'The Great Red Spot is wider than Earth, and has been watched for at least 190 years.', 'A day on Jupiter lasts under 10 hours.', 'Jupiter has no solid surface to land on.'] },
+  { id: 'saturn', title: 'Saturn would float in a bathtub', dur: '0:42',
+    blurb: 'Rings, a six-sided storm, and a planet lighter than water.',
+    facts: ['Saturn’s main rings are about 270,000 km across, but mostly only about 10 metres thick.', 'They are made of ice, from dust to boulders the size of a house.', 'A six-sided jet stream circles the north pole. Each side is wider than Earth.', 'Saturn is less dense than water, and has more than 270 known moons.'] },
+];
+const TRAILER = { id: 'trailer', title: 'The universe, to scale', dur: '0:36', blurb: 'The channel trailer.', facts: ['Planets at their real sizes, side by side.', 'Stars, storms and black holes, with the real numbers on screen.'] };
+const ALL = [...VIDEOS, TRAILER];
+const NEXT = ['How far away is the Moon, really?', 'Every moon of Jupiter, to scale', 'The biggest star we know, next to the Sun', 'Olympus Mons: the volcano two and a half times taller than Everest', 'How fast is Earth moving right now?', 'What if Saturn’s rings were around Earth?', 'Pluto is narrower than the USA is wide', 'Neutron stars: a city-sized star'];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('stc-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('stc-' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+};
+let toastT = 0;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => { t.style.opacity = 0; }, 1800); }
+
+/* channel page */
+function card(v) {
+  return `<a class="card" href="#watch-${v.id}"><div class="th"><img src="thumbs/${v.id}.jpg" alt="" loading="lazy"><span class="dur">${v.dur}</span></div><h3>${esc(v.title)}</h3><p>${esc(v.blurb)}</p></a>`;
+}
+function renderShelf() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = VIDEOS.filter((v) => !q || (v.title + ' ' + v.blurb + ' ' + v.facts.join(' ')).toLowerCase().includes(q));
+  $('#shelf').innerHTML = list.map(card).join('');
+  $('#none').hidden = list.length > 0;
+}
+$('#next').innerHTML = NEXT.map((n, i) => `<li><span>${i + 1}</span>${esc(n)}</li>`).join('');
+$('#q').addEventListener('input', () => {
+  if (document.body.classList.contains('watching')) location.hash = 'shorts';
+  renderShelf();
+});
+
+/* subscribe (remembered in this browser) */
+const subBtns = ['#sub-top', '#sub-main', '#sub-watch'].map((s) => $(s));
+function showSub() {
+  const on = store.get('sub', false);
+  for (const b of subBtns) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Subscribed' : 'Subscribe'; }
+}
+for (const b of subBtns) b.addEventListener('click', () => { const on = !store.get('sub', false); store.set('sub', on); showSub(); toast(on ? 'Subscribed. New videos every week.' : 'Unsubscribed'); });
+
+/* watch page */
+let current = null;
+function watch(id) {
+  const v = ALL.find((x) => x.id === id);
+  if (!v) return false;
+  current = v;
+  document.body.classList.add('watching');
+  const vid = $('#vid');
+  vid.poster = `thumbs/${v.id}.jpg`;
+  vid.src = `videos/${v.id}.mp4`;
+  $('#screen').classList.toggle('wide', v.id === 'trailer');
+  $('#end').classList.remove('show');
+  $('#w-title').textContent = v.title;
+  $('#w-desc').innerHTML = `<p>${esc(v.blurb)}</p><ul>${v.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
+  const liked = store.get('likes', {})[v.id];
+  $('#like').setAttribute('aria-pressed', !!liked);
+  $('#like').textContent = liked ? 'Liked' : 'Like';
+  const rest = ALL.filter((x) => x.id !== v.id);
+  $('#upnext').innerHTML = rest.map((x) => `<a href="#watch-${x.id}"><img src="thumbs/${x.id}.jpg" alt=""><span><b>${esc(x.title)}</b><small>${x.dur}</small></span></a>`).join('');
+  $('#end-title').textContent = rest[0].title;
+  $('#end-go').onclick = () => { location.hash = 'watch-' + rest[0].id; };
+  window.scrollTo(0, 0);
+  vid.play().catch(() => { /* the viewer presses play */ });
+  return true;
+}
+$('#vid').addEventListener('ended', () => $('#end').classList.add('show'));
+$('#end-stay').addEventListener('click', () => { $('#end').classList.remove('show'); const v = $('#vid'); v.currentTime = 0; v.play().catch(() => {}); });
+$('#like').addEventListener('click', () => {
+  const likes = store.get('likes', {});
+  likes[current.id] = !likes[current.id];
+  store.set('likes', likes);
+  $('#like').setAttribute('aria-pressed', likes[current.id]);
+  $('#like').textContent = likes[current.id] ? 'Liked' : 'Like';
+});
+$('#share').addEventListener('click', () => {
+  const url = location.href.split('#')[0] + '#watch-' + current.id;
+  navigator.clipboard.writeText(url).then(() => toast('Link copied'), () => toast(url));
+});
+
+/* routing on the hash */
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('watch-') && watch(h.slice(6))) return;
+  if (document.body.classList.contains('watching')) { $('#vid').pause(); document.body.classList.remove('watching'); }
+  const tab = ['home', 'shorts', 'about'].includes(h) ? h : 'home';
+  for (const a of document.querySelectorAll('nav.tabs a')) a.classList.toggle('on', a.dataset.tab === tab);
+  if (h && tab === h) document.getElementById(h).scrollIntoView();
+}
+window.addEventListener('hashchange', route);
+$('#count').textContent = `${ALL.length} videos`;
+renderShelf();
+showSub();
+route();
+}
+</script>
+</body>
+</html>
