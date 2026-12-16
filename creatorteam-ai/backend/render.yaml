@@ -1,0 +1,36 @@
+# Deploy on Render (https://render.com): New → Blueprint → pick this repository and set
+# the Blueprint path to creatorteam-ai/backend/render.yaml.
+# A persistent disk keeps your sign-ins and YouTube connection across deploys
+# (disks need a paid instance type; on the free type you'd reconnect after each deploy).
+services:
+  - type: web
+    name: creatorteam-ai-backend
+    runtime: docker
+    rootDir: creatorteam-ai/backend
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

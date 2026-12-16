@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- The sign-in token is encrypted with a key that never leaves this phone, so don't back it up. -->
+    <exclude domain="sharedpref" path="secure_session.xml" />
+    <exclude domain="file" path="media/" />
+</full-backup-content>

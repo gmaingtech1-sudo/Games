@@ -12,6 +12,12 @@ Small games for phones. Each one lives in its own folder.
 | [Cosmos 360](cosmos-360/) | A to-scale universe to explore in 360°. Look around by dragging or moving your phone, fly to real planets and moons where they are today, scan them for your logbook, and jump to Alpha Centauri, TRAPPIST-1 and the black hole at the centre of the Milky Way. |
 | [Starforge](starforge/) | A space shooter where you build your own starfighter. Pick its hull, wings, engine, weapon and special, paint it, then blast through waves of enemy ships and bosses to earn credits for better parts. |
 
+## Apps
+
+| App | Description |
+| --- | --- |
+| [CreatorTeam AI](creatorteam-ai/) | An Android app for running the Space To Scale TV YouTube channel with an AI team: ChatGPT drafts, Claude reviews, you approve. Projects and tasks, a video studio for scripts and storyboards, a 1280×720 thumbnail editor, narration and music tools, YouTube stats and a performance analyser, with a backend that keeps API keys off the phone. [Download the APK](creatorteam-ai/dist/creatorteam-ai.apk). |
+
 ## Books
 
 | Book | Description |
