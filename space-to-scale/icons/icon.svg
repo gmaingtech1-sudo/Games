@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sun" cx="35%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFF8DC"/>
+      <stop offset="0.6" stop-color="#FFC93C"/>
+      <stop offset="1" stop-color="#FF8A1F"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0.55" stop-color="#FF9A1F" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FF9A1F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="front"><rect x="0" y="256" width="512" height="256"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0B1238"/>
+  <g fill="#FFFFFF">
+    <circle cx="96" cy="96" r="4"/><circle cx="420" cy="430" r="3"/><circle cx="452" cy="250" r="3.5"/>
+    <circle cx="64" cy="300" r="3"/><circle cx="140" cy="448" r="2.5"/><circle cx="330" cy="460" r="3"/>
+    <circle cx="300" cy="56" r="2.5"/><circle cx="170" cy="140" r="2"/>
+  </g>
+  <circle cx="256" cy="256" r="196" fill="url(#halo)"/>
+  <g transform="rotate(-20 256 256)">
+    <ellipse cx="256" cy="256" rx="216" ry="62" fill="none" stroke="#FF5C8A" stroke-width="22"/>
+  </g>
+  <circle cx="256" cy="256" r="132" fill="url(#sun)"/>
+  <g transform="rotate(-20 256 256)">
+    <ellipse cx="256" cy="256" rx="216" ry="62" fill="none" stroke="#FF5C8A" stroke-width="22" clip-path="url(#front)"/>
+  </g>
+  <circle cx="418" cy="112" r="26" fill="#8FD3FF"/>
+  <circle cx="410" cy="104" r="8" fill="#FFFFFF" opacity="0.6"/>
+</svg>
