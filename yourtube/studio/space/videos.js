@@ -530,3 +530,114 @@ VIDEOS.earthrings = {
     W.label('arctic', { text: 'Arctic Circle', pos: arcticP, dy: -160, opacity: shot === 7 ? window01(W, 42.0, 42.8, 45.2, 45.6, t) : 0, cls: 'gold' });
   },
 };
+
+/* ===================== 7. Olympus Mons ===================== */
+// The tallest volcano we know, at its real shape. The ground views are AI
+// pictures and clips made with Higgsfield (footage/olympus/; run
+// `python3 frames.py` once to unpack the clips), the narration is an
+// ElevenLabs voice made through Higgsfield (footage/olympus/voice/), and the
+// side view and the map are drawn in code to scale (olympus.js). Facts and
+// sources are in olympus.js. The channel intro and outro are added by
+// produce.py (see brand/).
+
+// [start (s), narration file, its length (s), caption (null: said over the title)]
+const OLYMPUS_VOICE = [
+  [0.50, 'line00.mp3', 4.05, null],
+  [5.05, 'line01.mp3', 3.71, 'It’s called *Olympus Mons*, and it’s on *Mars*.'],
+  [9.20, 'line02.mp3', 4.13, 'Its edge alone is a cliff up to *8 km* high.'],
+  [13.95, 'line03.mp3', 5.80, '*Everest* is 8.8 km tall. Airliners fly at about *11 km*.'],
+  [20.15, 'line04.mp3', 3.87, 'Olympus Mons stands about *22 km* high.'],
+  [24.45, 'line05.mp3', 6.92, 'But it’s *600 km* wide. Drawn to scale, it’s a vast, *gentle dome*.'],
+  [31.95, 'line06.mp3', 3.40, 'It covers about as much ground as *all of Italy*.'],
+  [35.95, 'line07.mp3', 5.25, 'The crater on top is about *80 km* long and *3 km* deep.'],
+  [41.75, 'line08.mp3', 5.07, 'Up there, the air is only about *an eighth* as thick as on the rest of Mars.'],
+  [47.25, 'line09.mp3', 6.03, 'The slopes are so gentle that on top, you *wouldn’t even know* you were on a mountain.'],
+  [53.85, 'line10.mp3', 5.72, 'Some of its lava is only about *2 million years* old. It may not be finished.'],
+];
+
+VIDEOS.olympus = {
+  title: 'The volcano <em>2½ times</em> taller than Everest',
+  subtitle: 'Olympus Mons, on Mars, at its real size',
+  thumb: '2½ times<br><em>taller than Everest</em>', thumbT: 3.2,
+  tag: 'Illustration · ground views made with AI',
+  duration: 61.0,
+  titleOut: 4.4,
+  outro: -1,          // no studio end card: the channel outro follows (brand/)
+  branded: true,
+  music: 'summit',
+  voice: OLYMPUS_VOICE.map(([t, file, len]) => [t, `footage/olympus/voice/${file}`, len]),
+  captions: OLYMPUS_VOICE.filter((v) => v[3]).map(([t, , len, text]) => [t - 0.1, t + len + 0.3, text]),
+  textures: [],
+  sky: { milky: 0.35 },
+  cuts: [0, 4.85, 9.0, 13.65, 31.65, 35.65, 41.5, 53.6, 61.0],
+  // Shots: an AI clip (frames under out/frames), an AI still with a slow move, or a drawing.
+  shots: [
+    { clip: 'cliff', frames: 180 },
+    { clip: 'orbit', frames: 150 },
+    { still: 'scarp', scale: [1.0, 1.08], y: [1, -1] },
+    { draw: 'profile' },
+    { draw: 'map' },
+    { clip: 'caldera', frames: 180 },
+    { clip: 'summit', frames: 361, scale: [1.0, 1.1] },
+    { still: 'lava', scale: [1.09, 1.0], y: [-2, 1] },
+  ],
+  async setup(W) {
+    W.bloom.strength = 0.25;
+    W.bloom.threshold = 0.9;
+    W.sky.rotation.set(0.5, 1.3, 0.2);
+    W.cam([0, 0, 0], [0, 0, -1], 50);
+    const [{ feature }, topo] = await Promise.all([
+      import('topojson-client'),
+      fetch('../node_modules/world-atlas/countries-50m.json').then((r) => r.json()),
+    ]);
+    const { makeMap } = await import('./olympus.js');
+    this.map = makeMap(topo, feature);
+    this.draw = await import('./olympus.js');
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none';
+    cv.width = Math.round(innerWidth * devicePixelRatio);
+    cv.height = Math.round(innerHeight * devicePixelRatio);
+    document.body.insertBefore(cv, document.getElementById('labels'));
+    this.cv = cv;
+    this.ctx = cv.getContext('2d');
+    const fade = document.createElement('div');
+    fade.style.cssText = 'position:fixed;inset:0;background:#000;pointer-events:none;opacity:0';
+    document.body.insertBefore(fade, document.getElementById('labels'));
+    this.fade = fade;
+    await document.fonts.load('700 12px Inter');
+  },
+  async update(t, W) {
+    const cuts = this.cuts;
+    const shot = Math.max(0, cuts.findIndex((c, i) => t >= c && t < cuts[i + 1]));
+    const s0 = cuts[shot], lt = t - s0, len = cuts[shot + 1] - s0;
+    let f = 0;
+    for (const c of cuts.slice(1, -1)) f = Math.max(f, 1 - Math.min(1, Math.abs(t - c) / 0.3));
+    this.fade.style.opacity = f;
+
+    const k = W.easeSine(Math.min(1, lt / len));
+    const sh = this.shots[shot];
+    if (sh.clip) {
+      const n = Math.min(sh.frames, Math.floor(lt * 30) + 1);
+      const scale = sh.scale ? lerp(...sh.scale, k) : 1;
+      await W.footage.show(`../out/frames/olympus/${sh.clip}/${String(n).padStart(4, '0')}.jpg`, { scale });
+    } else if (sh.still) {
+      await W.footage.show(`footage/olympus/${sh.still}.jpg`, { scale: lerp(...sh.scale, k), y: lerp(...sh.y, k) });
+    } else {
+      await W.footage.show(null);
+    }
+    W.cam([0, 0, 0], [Math.sin(t * 0.01), 0.05, -1], 50);
+
+    const ctx = this.ctx, dpr = this.cv.width / innerWidth;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (W.thumb) return;
+    const w = innerWidth, h = innerHeight;
+    if (sh.draw === 'profile') {
+      // Times follow the narration: Everest, airliners, then Olympus Mons, its width, its real shape.
+      this.draw.drawProfile(ctx, w, h, t, { everest: 14.1, plane: 17.5, zoom: 19.7, rise: 20.2, width: 24.6, flat: 27.35 }, 1);
+    } else if (sh.draw === 'map') {
+      this.draw.drawMap(ctx, w, h, t, { start: 31.65, disc: 32.7 }, this.map, 1);
+    }
+  },
+};

@@ -37,6 +37,7 @@ Post one every two or three days to start, then settle on a weekly day. Lead wit
 4. Saturn would float in a bathtub
 5. How big is the Sun, really?
 6. What if Earth had Saturn's rings?
+7. The volcano 2½ times taller than Everest
 
 For every upload:
 
@@ -126,6 +127,22 @@ Post it after the first five, as the start of the weekly schedule.
 
 This one has realistic AI-generated pictures of skies that don't exist, so answer **Yes** to YouTube's "altered or synthetic content" question.
 
+### 7. `videos/olympus.mp4`
+
+Post it a week after video 6. It's the first with the channel intro and outro, and the first with a narrator.
+
+**Title:** The volcano 2½ times taller than Everest 🌋🔴
+
+**Description:**
+
+> Olympus Mons, on Mars, is the biggest volcano in the Solar System. It rises about 22 km above Mars's average surface level: two and a half times the height of Everest, and twice as high as airliners fly. But it's about 600 km wide, so drawn to scale it's a vast, gentle dome that covers about as much ground as Italy. Its edge is a cliff up to 8 km high, and the crater on top is about 80 km long and 3 km deep. Up there, the air is only about an eighth as thick as on the rest of Mars. Some of its lava is only about 2 million years old, so it may not be finished.
+>
+> Heights from NASA's Mars Global Surveyor laser altimeter, the crater and lava ages from ESA's Mars Express. The diagrams are to scale. The views from the ground and the narrator's voice are AI-generated.
+>
+> #space #mars #olympusmons #volcano #astronomy #shorts
+
+This one has realistic AI-generated views of Mars, so answer **Yes** to YouTube's "altered or synthetic content" question.
+
 ### Channel trailer: `videos/trailer.mp4`
 
 **Title:** Space To Scale: the universe at its real size
@@ -141,7 +158,6 @@ Ideas in the same style, roughly in order of how well they should do:
 1. How far away is the Moon, really?
 2. Every moon of Jupiter, to scale
 3. The biggest star we know, next to the Sun
-4. Olympus Mons: the volcano two and a half times taller than Everest
-5. How fast is Earth moving right now?
-6. Pluto is narrower than the USA is wide
-7. Neutron stars: a star the size of a city
+4. How fast is Earth moving right now?
+5. Pluto is narrower than the USA is wide
+6. Neutron stars: a star the size of a city

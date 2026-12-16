@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IBlack;src:local('Inter Black'),local('Inter-Black'),url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
+@font-face{font-family:IBold;src:local('Inter Bold'),local('Inter-Bold'),url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+@font-face{font-family:IReg;src:local('Inter Regular'),local('Inter-Regular'),url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf)}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="720" height="1280"></canvas>
+<script>
+const W = 720, H = 1280;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+// Brand colours, sampled from the channel's end card.
+const COL = {
+  bg: '#03060d', gold: '#f6c971', navy: '#0c112e', blue: '#8fcdf4',
+  title: '#ffffff', tag: '#bfc0c4', pill: '#f7c971', pillText: '#161a26'
+};
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = u => 1 - Math.pow(1 - u, 3);
+const easeIn = u => u * u * u;
+const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const easeBack = u => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- star field (3D, so it can warp) ----------
+function makeStars(seed, n) {
+  const r = rng(seed), s = [];
+  for (let i = 0; i < n; i++) {
+    const tint = r();
+    s.push({
+      x: (r() * 2 - 1) * W * 1.1, y: (r() * 2 - 1) * H * 1.1, z: 0.12 + r() * 1.4,
+      size: 0.5 + Math.pow(r(), 3) * 1.9, ph: r() * 6.283, tw: 1 + r() * 3,
+      c: tint < .7 ? [235, 240, 255] : tint < .88 ? [170, 200, 255] : [255, 225, 180]
+    });
+  }
+  return s;
+}
+// dist = how far the camera has flown; speed = current speed (for streak length)
+function drawStars(stars, t, dist, speed, alpha, cx = W / 2, cy = H / 2) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  const F = 0.42;
+  for (const s of stars) {
+    let z = s.z - dist;
+    z = ((z - 0.12) % 1.4 + 1.4) % 1.4 + 0.12;
+    const k = F / z, px = cx + s.x * k, py = cy + s.y * k;
+    if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
+    const near = clamp(1.6 - z, 0.15, 1);
+    const tw = 0.7 + 0.3 * Math.sin(t * s.tw + s.ph);
+    const a = alpha * near * tw;
+    const sz = s.size * (0.6 + 0.9 * clamp(0.9 - z * 0.5, 0, 1));
+    const [r, g, b] = s.c;
+    if (speed > 0.02) {
+      const z2 = Math.min(z + speed, 1.6), k2 = F / z2;
+      const qx = cx + s.x * k2, qy = cy + s.y * k2;
+      ctx.strokeStyle = `rgba(${r},${g},${b},${a})`;
+      ctx.lineWidth = sz * 1.2;
+      ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(px, py); ctx.stroke();
+    } else {
+      ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+      ctx.beginPath(); ctx.arc(px, py, sz, 0, 6.283); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function background(glowA, glowY) {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  if (glowA > 0) {
+    const g = ctx.createRadialGradient(W / 2, glowY, 0, W / 2, glowY, 520);
+    g.addColorStop(0, `rgba(48,78,150,${0.30 * glowA})`);
+    g.addColorStop(0.45, `rgba(28,44,96,${0.14 * glowA})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// ---------- the Space To Scale badge ----------
+// p: {ring, disc, planet, sring, ruler, ticks} each 0..1
+function badge(cx, cy, R, p) {
+  const rw = 0.062 * R, inner = R - rw;
+  ctx.save();
+  ctx.translate(cx, cy);
+  // soft halo
+  if (p.disc > 0) {
+    const g = ctx.createRadialGradient(0, 0, R * 0.8, 0, 0, R * 1.9);
+    g.addColorStop(0, `rgba(246,201,113,${0.16 * p.disc})`);
+    g.addColorStop(1, 'rgba(246,201,113,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R * 1.9, 0, 6.283); ctx.fill();
+  }
+  // navy disc
+  if (p.disc > 0) {
+    ctx.globalAlpha = p.disc;
+    ctx.fillStyle = COL.navy;
+    ctx.beginPath(); ctx.arc(0, 0, inner + 0.5, 0, 6.283); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  // everything inside is clipped to the disc
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0, 0, inner, 0, 6.283); ctx.clip();
+  // planet
+  if (p.planet > 0) {
+    const s = easeBack(p.planet);
+    ctx.fillStyle = COL.gold;
+    ctx.beginPath(); ctx.arc(0, -0.015 * R, 0.345 * R * s, 0, 6.283); ctx.fill();
+  }
+  // saturn ring (drawn as a sweeping stroke)
+  if (p.sring > 0) {
+    ctx.save();
+    ctx.translate(0, -0.047 * R);
+    ctx.rotate(-17.5 * Math.PI / 180);
+    ctx.strokeStyle = COL.blue; ctx.lineWidth = 0.068 * R; ctx.lineCap = 'round';
+    const a0 = Math.PI * 0.95;
+    ctx.beginPath(); ctx.ellipse(0, 0, 0.705 * R, 0.185 * R, 0, a0, a0 + 6.2832 * p.sring); ctx.stroke();
+    ctx.restore();
+  }
+  // ruler
+  const ry = 0.53 * R, half = Math.sqrt(inner * inner - ry * ry);
+  if (p.ruler > 0) {
+    ctx.strokeStyle = COL.gold; ctx.lineWidth = 0.042 * R; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(-half - 2, ry); ctx.lineTo(-half - 2 + (2 * half + 4) * easeOut(p.ruler), ry); ctx.stroke();
+  }
+  const tx = [-0.65, -0.325, 0, 0.32, 0.64];
+  ctx.lineCap = 'round'; ctx.lineWidth = 0.046 * R; ctx.strokeStyle = COL.gold;
+  tx.forEach((x, i) => {
+    const u = clamp(p.ticks * 5 - i);
+    if (u <= 0) return;
+    const h = 0.105 * R * easeBack(u);
+    ctx.beginPath(); ctx.moveTo(x * R, ry - h); ctx.lineTo(x * R, ry + h); ctx.stroke();
+  });
+  ctx.restore();
+  // gold ring
+  if (p.ring > 0) {
+    ctx.strokeStyle = COL.gold; ctx.lineWidth = rw; ctx.lineCap = p.ring < 1 ? 'round' : 'butt';
+    ctx.beginPath(); ctx.arc(0, 0, R - rw / 2, -Math.PI / 2, -Math.PI / 2 + 6.2832 * p.ring); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------- text ----------
+const fitCache = {};
+function fitSize(font, text, width, spacing) {
+  const key = font + text + width;
+  if (fitCache[key]) return fitCache[key];
+  ctx.save(); ctx.font = `100px ${font}`; ctx.letterSpacing = `${spacing * 100}px`;
+  const w = ctx.measureText(text).width - spacing * 100; ctx.restore();
+  return fitCache[key] = 100 * width / w;
+}
+function text(str, font, width, x, y, color, alpha, spacing = 0, dy = 0) {
+  if (alpha <= 0) return;
+  const size = fitSize(font, str, width, spacing);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = `${size}px ${font}`; ctx.letterSpacing = `${spacing * size}px`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 18;
+  // letterSpacing adds trailing space after the last glyph: nudge back to centre
+  ctx.fillText(str, x + spacing * size / 2, y + dy);
+  ctx.restore();
+}
+// title words rise in one after another
+function title(x, y, width, t0, t, mul = 1) {
+  const str = 'Space To Scale', font = 'IBlack', sp = -0.025;
+  const size = fitSize(font, str, width, sp);
+  ctx.save();
+  ctx.font = `${size}px ${font}`; ctx.letterSpacing = `${sp * size}px`;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const full = ctx.measureText(str).width - sp * size;
+  let cx = x - full / 2;
+  const words = ['Space', ' To', ' Scale'];
+  words.forEach((w, i) => {
+    const ww = ctx.measureText(w).width;
+    const u = easeOut(prog(t, t0 + i * 0.1, t0 + i * 0.1 + 0.45));
+    if (u > 0) {
+      ctx.globalAlpha = u * mul;
+      ctx.fillStyle = COL.title;
+      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 18;
+      ctx.fillText(w, cx, y + (1 - u) * 26);
+    }
+    cx += ww;
+  });
+  ctx.restore();
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function pill(cx, cy, w, h, appear, shine, pulse) {
+  if (appear <= 0) return;
+  const s = (0.7 + 0.3 * easeBack(appear)) * (1 + 0.025 * pulse);
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(s, s);
+  ctx.globalAlpha = clamp(appear * 2);
+  // glow
+  ctx.shadowColor = 'rgba(247,201,113,0.35)'; ctx.shadowBlur = 30 + 20 * pulse;
+  ctx.fillStyle = COL.pill; roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
+  ctx.shadowBlur = 0;
+  // shine sweep
+  if (shine > 0 && shine < 1) {
+    ctx.save(); roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.clip();
+    const sx = -w / 2 - 120 + (w + 240) * easeInOut(shine);
+    const g = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.transform(1, 0, -0.35, 1, 0, 0); ctx.fillRect(sx - 60, -h, 120, h * 2);
+    ctx.restore();
+  }
+  const str = 'Follow for a new world every week';
+  const size = fitSize('IBold', str, w * 0.865, -0.01);
+  ctx.font = `${size}px IBold`; ctx.letterSpacing = `${-0.01 * size}px`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COL.pillText;
+  ctx.fillText(str, -0.005 * size, 2);
+  ctx.restore();
+}
+
+// faint ringed planet behind the outro text, like the ghosted footage on the channel's card
+function ghostPlanet(cx, cy, r, a, t) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  g.addColorStop(0, '#8f8577'); g.addColorStop(1, '#2a2622');
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.12);
+  // back half of ring
+  ctx.strokeStyle = '#7d7466'; ctx.lineWidth = r * 0.16;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 2.05, r * 0.42, 0, Math.PI, 2 * Math.PI); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.fill();
+  // bands
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.clip();
+  for (let i = -4; i <= 4; i++) {
+    ctx.fillStyle = i % 2 ? 'rgba(0,0,0,0.12)' : 'rgba(255,240,220,0.06)';
+    ctx.fillRect(cx - r, cy + i * r * 0.2 - r * 0.06, 2 * r, r * 0.12);
+  }
+  ctx.restore();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.12);
+  ctx.strokeStyle = '#9a9080'; ctx.lineWidth = r * 0.16;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 2.05, r * 0.42, 0, 0, Math.PI); ctx.stroke();
+  ctx.strokeStyle = 'rgba(3,6,13,0.8)'; ctx.lineWidth = r * 0.02;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 1.95, r * 0.40, 0, 0, Math.PI); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+
+// =================== INTRO (3.0 s) ===================
+const introStars = makeStars(7, 900);
+function intro(t) {
+  // camera: fast warp that brakes, cruise, then punches forward again for the exit
+  const brake = (u) => 1 - Math.pow(1 - u, 4);
+  let dist = 2.6 * brake(prog(t, 0, 1.1)) + 0.03 * t;
+  const out = prog(t, 2.25, 3.0);
+  dist += 1.6 * easeIn(out);
+  const speed = 0.55 * Math.pow(1 - prog(t, 0, 1.1), 3) + 0.9 * easeIn(out);
+
+  const cx = W / 2, cy = 540, R = 108;
+  background(easeOut(prog(t, 0.2, 1.2)), cy);
+  drawStars(introStars, t, dist, speed, 1, cx, cy);
+
+  // zoom-through on exit, aimed at the dark space inside the badge
+  const z = 1 + 16 * easeIn(out);
+  const fx = cx - 0.42 * R, fy = cy - 0.5 * R;
+  ctx.save();
+  ctx.translate(fx, fy); ctx.scale(z, z); ctx.translate(-fx, -fy);
+
+  // badge grows from a point: a literal change of scale
+  const g = prog(t, 0.2, 0.95);
+  const bs = 0.04 + 0.96 * easeBack(g);
+  if (g > 0) {
+    // flash point that becomes the badge
+    const fl = Math.sin(Math.PI * prog(t, 0.0, 0.6));
+    if (fl > 0) {
+      const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, 110);
+      gr.addColorStop(0, `rgba(255,248,230,${fl})`); gr.addColorStop(0.12, `rgba(255,230,170,${0.8 * fl})`); gr.addColorStop(1, 'rgba(255,220,150,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = gr; ctx.fillRect(cx - 110, cy - 110, 220, 220);
+      ctx.strokeStyle = `rgba(255,240,210,${0.7 * fl})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx - 150 * fl, cy); ctx.lineTo(cx + 150 * fl, cy); ctx.moveTo(cx, cy - 90 * fl); ctx.lineTo(cx, cy + 90 * fl); ctx.stroke(); ctx.restore();
+    }
+    badge(cx, cy, R * bs, {
+      ring: easeOut(prog(t, 0.25, 0.9)), disc: easeOut(prog(t, 0.3, 0.5)),
+      planet: prog(t, 0.55, 0.95), sring: easeInOut(prog(t, 0.7, 1.15)),
+      ruler: prog(t, 0.9, 1.2), ticks: prog(t, 1.0, 1.45)
+    });
+  }
+  ctx.restore();
+
+  // text leaves faster than the badge on exit
+  const ta = 1 - prog(t, 2.25, 2.55);
+  if (ta > 0) title(cx, 718, 470, 1.05, t, ta);
+  text('The universe at its real size.', 'IReg', 400, cx, 790, COL.tag, easeOut(prog(t, 1.45, 1.9)) * ta, 0, 12 * (1 - easeOut(prog(t, 1.45, 1.9))));
+}
+
+// =================== OUTRO (6.5 s) ===================
+const outroStars = makeStars(21, 650);
+function outro(t, T = 6.5) {
+  const cx = W / 2;
+  background(1, 560);
+  drawStars(outroStars, t, 0.035 * t, 0, 0.9, cx, 600);
+  ghostPlanet(cx, 760, 150, 0.10 * easeOut(prog(t, 0, 1.5)), t);
+
+  // gentle push-in for the whole card
+  const push = 1 + 0.025 * easeInOut(prog(t, 0, T));
+  ctx.save(); ctx.translate(cx, 660); ctx.scale(push, push); ctx.translate(-cx, -660);
+
+  const g = prog(t, 0.15, 0.8);
+  if (g > 0) {
+    badge(cx, 504, 83 * (0.2 + 0.8 * easeBack(g)), {
+      ring: easeOut(prog(t, 0.15, 0.75)), disc: prog(t, 0.15, 0.4),
+      planet: prog(t, 0.45, 0.85), sring: easeInOut(prog(t, 0.55, 1.0)),
+      ruler: prog(t, 0.7, 0.95), ticks: prog(t, 0.8, 1.15)
+    });
+  }
+  title(cx, 655, 428, 0.7, t);
+  const ta = easeOut(prog(t, 1.0, 1.45));
+  text('The universe at its real size.', 'IReg', 378, cx, 720, COL.tag, ta, 0, 10 * (1 - ta));
+
+  const pa = prog(t, 1.35, 1.85);
+  const shine = Math.max(prog(t, 2.3, 3.0) * (t < 3.0 ? 1 : 0), prog(t, 4.2, 4.9) * (t < 4.9 ? 1 : 0));
+  const pulse = Math.max(0, Math.sin(Math.PI * prog(t, 2.9, 3.4))) + Math.max(0, Math.sin(Math.PI * prog(t, 4.8, 5.3)));
+  pill(cx, 821, 557, 72, pa, shine, pulse);
+  ctx.restore();
+
+  // fade to black at the very end
+  const fo = prog(t, T - 0.6, T);
+  if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+}
+
+window.render = function (which, t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (which === 'intro') intro(t); else outro(t);
+};
+window.ready = Promise.all(['IBlack', 'IBold', 'IReg'].map(f => document.fonts.load(`40px ${f}`))).then(() => document.fonts.ready);
+</script></body></html>

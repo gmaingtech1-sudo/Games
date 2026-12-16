@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const BASE = process.env.BASE_URL || 'http://localhost:8123';
 const ROOT = path.join(__dirname, '..');
-const IDS = ['sun', 'jupiter', 'saturn', 'lineup', 'blackhole', 'trailer', 'earthrings'];
+const IDS = ['sun', 'jupiter', 'saturn', 'lineup', 'blackhole', 'trailer', 'earthrings', 'olympus'];
 
 async function studioPage(browser, id, w, h, dpr) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
