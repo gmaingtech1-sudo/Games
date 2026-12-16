@@ -400,3 +400,133 @@ VIDEOS.trailer = {
     W.label('eSr', { text: '', pos: eS.position.clone(), opacity: pinS, cls: 'ring' });
   },
 };
+
+/* ===================== 6. Earth with Saturn's rings ===================== */
+// Saturn's rings shrunk in proportion to Earth: Saturn's equatorial radius is
+// 60,268 km and its main rings run from 74,658 km (C ring) to 136,775 km (A ring)
+// from its centre. On Earth (6,378 km) that is about 1,500 km to 8,100 km above
+// the ground. The ground views are AI-generated stills and one AI clip
+// (footage/earthrings/); run `python3 frames.py` once to unpack the clip.
+
+VIDEOS.earthrings = {
+  title: 'What if Earth had <em>Saturn’s rings</em>?',
+  subtitle: 'Shrunk down to Earth’s size',
+  thumb: 'Earth with<br><em>Saturn’s rings</em>', thumbT: 28.6,
+  tag: 'Illustration · sky views made with AI',
+  duration: 49.2,
+  titleOut: 4.2,
+  music: 'arch',
+  textures: ['earth', 'saturn'],
+  sky: { milky: 0.4 },
+  captions: [
+    [5.2, 10.8, 'Saturn’s rings are about *270,000 km* across. That’s *21 Earths* side by side.'],
+    [11.2, 16.2, 'Shrink them to fit Earth, and they’d start about *1,500 km* up…'],
+    [16.4, 21.4, '…and reach about *8,100 km* out. The Space Station flies at *400 km*.'],
+    [21.8, 26.2, 'On the equator, you’d see them *edge-on*: a thin line straight overhead.'],
+    [26.6, 31.0, 'Further north, they’d be a *giant band* across the southern sky.'],
+    [31.4, 35.8, 'From Britain, just a *low arch* above the horizon.'],
+    [36.2, 40.6, 'At night they’d shine, except where *Earth’s shadow* falls on them.'],
+    [41.0, 45.4, 'And past the *Arctic Circle*, you couldn’t see them at all.'],
+  ],
+  cuts: [0, 5.0, 11.0, 21.6, 26.4, 31.2, 36.0, 40.8, 49.2],
+  setup(W) {
+    const T = W.THREE;
+    this.sat = W.planet('saturn', { tilt: 0 });
+    // 21 Earths in a row under Saturn, sharing one globe's geometry and material.
+    this.e0 = W.planet('earth', { tilt: 0 });
+    this.e0.visible = false;
+    this.row = new T.Group();
+    for (let i = 0; i < 21; i++) {
+      const m = new T.Mesh(this.e0.userData.mesh.geometry, this.e0.userData.mesh.material);
+      m.position.set((i - 10) * 12.742, -80, 0);
+      m.rotation.y = -1.2 + i * 0.4;
+      this.row.add(m);
+    }
+    W.scene.add(this.row);
+    // Earth with the shrunk rings, the Space Station's orbit and the Arctic Circle.
+    this.earth = W.planet('earth', { tilt: 0, saturnRings: true });
+    const R = this.earth.userData.R;
+    const circle = (r, y, color, opacity) => {
+      const pts = [];
+      for (let i = 0; i <= 256; i++) { const a = i / 256 * Math.PI * 2; pts.push(new T.Vector3(r * Math.cos(a), y, r * Math.sin(a))); }
+      return new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color, transparent: true, opacity }));
+    };
+    this.iss = circle(R + 0.42, 0, 0x7fd6ff, 0);
+    this.iss.rotation.x = 51.6 * DEG;
+    this.arctic = circle(R * Math.cos(66.56 * DEG) * 1.003, R * Math.sin(66.56 * DEG) * 1.003, 0xffc861, 0);
+    this.earth.userData.tilt.add(this.iss, this.arctic);
+    W.sunPos = W.V([0.5, 0.26, 0.83]).normalize().multiplyScalar(1e7);
+    W.bloom.strength = 0.3;
+    W.bloom.threshold = 0.9;
+    W.sky.rotation.set(0.3, 2.2, 0.4);
+    const fade = document.createElement('div');
+    fade.style.cssText = 'position:fixed;inset:0;background:#000;pointer-events:none;opacity:0';
+    document.body.insertBefore(fade, document.getElementById('labels'));
+    this.fade = fade;
+  },
+  async update(t, W) {
+    const cuts = this.cuts;
+    const shot = Math.max(0, cuts.findIndex((c, i) => t >= c && t < cuts[i + 1]));
+    const s0 = cuts[shot], lt = t - s0, len = cuts[shot + 1] - s0;
+    let f = 0;
+    for (const c of cuts.slice(1, -1)) f = Math.max(f, 1 - Math.min(1, Math.abs(t - c) / 0.35));
+    this.fade.style.opacity = f;
+
+    // Ground views: the AI clip, then the AI stills, each with a slow camera move.
+    const k = W.easeSine(Math.min(1, lt / len));
+    const stills = { 3: ['equator', 1.0, 1.08, 0, 0, 2, -2], 4: ['band', 1.1, 1.02, 3, -3, 0, 0], 5: ['britain', 1.0, 1.07, 0, 0, 0, 2], 6: ['night', 1.08, 1.0, -2, 2, 1, -1] };
+    if (shot === 0) {
+      const n = Math.min(151, Math.floor(t * 30) + 1);
+      await W.footage.show(`../out/frames/earthrings/desert/${String(n).padStart(4, '0')}.jpg`);
+    } else if (stills[shot]) {
+      const [name, a, b, x0, x1, y0, y1] = stills[shot];
+      await W.footage.show(`footage/earthrings/${name}.jpg`, { scale: lerp(a, b, k), x: lerp(x0, x1, k), y: lerp(y0, y1, k) });
+    } else {
+      await W.footage.show(null);
+    }
+
+    const sat = this.sat, earth = this.earth;
+    sat.visible = this.row.visible = shot === 1;
+    earth.visible = shot === 2 || shot === 7;
+    sat.userData.spin.rotation.y = t * 0.03;
+    face(earth, -30 + t * 2.5);
+    earth.userData.clouds.rotation.y = t * 0.004;
+    const R = earth.userData.R, inner = 74.5 * R / 60.268, outer = 140.6 * R / 60.268;
+    let az = 0;
+    if (shot === 1) {
+      az = lerp(-4, 4, k);
+      orbitCam(W, [0, -18, 0], logTrack(W, [[5, 930], [11, 800]], t), az, lerp(11, 14, k), 40);
+    } else if (shot === 2) {
+      az = 18 + lt * 2.2;
+      const d = logTrack(W, [[11, 84], [14.6, 56], [16.6, 56], [18.6, 86], [21.6, 90]], t);
+      orbitCam(W, [0, W.track([[11, 0], [14.6, -4.5], [16.6, -4.5], [18.6, 0]], t), 0], d, az, W.track([[11, 24], [14.6, 16], [18.6, 22]], t), 40);
+    } else if (shot === 7) {
+      az = 40 + lt * 2;
+      orbitCam(W, [0, 2, 0], logTrack(W, [[40.8, 58], [49.2, 70]], t), az, lerp(46, 52, k), 40);
+    }
+    // Earth's axis is tilted 23.4°, so the Sun is never more than 23.4° above or below the rings.
+    if (shot === 2 || shot === 7) {
+      const sa = (az + (shot === 2 ? 34 : 22)) * DEG, se = (shot === 2 ? 20 : 23) * DEG;
+      W.sunPos = W.V([Math.cos(se) * Math.sin(sa), Math.sin(se), Math.cos(se) * Math.cos(sa)]).multiplyScalar(1e7);
+    } else {
+      W.sunPos = W.V([0.5, 0.26, 0.83]).normalize().multiplyScalar(1e7);
+    }
+    this.iss.material.opacity = shot === 2 ? window01(W, 18.6, 19.4, 21.0, 21.6, t) * 0.95 : 0;
+    this.arctic.material.opacity = shot === 7 ? fadeIn(W, 41.4, 42.2, t) * 0.95 : 0;
+
+    // Name tags, placed on the side of the rings facing the camera.
+    const onRing = (r, deg, y = 0) => { const a = (az + deg) * DEG; return earth.userData.tilt.localToWorld(W.V([r * Math.sin(a), y, r * Math.cos(a)])); };
+    earth.updateMatrixWorld(true);
+    W.label('row', { text: '21 Earths', pos: W.V([0, -80, 0]), dy: 120, opacity: shot === 1 ? window01(W, 6.2, 7.0, 10.4, 10.9, t) : 0, cls: 'gold' });
+    const innerO = shot === 2 ? window01(W, 13.8, 14.6, 16.2, 16.7, t) : 0;
+    const outerO = shot === 2 ? window01(W, 17.8, 18.6, 21.0, 21.5, t) : 0;
+    W.label('inner', { text: '1,500 km up', pos: onRing(inner, -72), dx: -50, dy: -150, opacity: innerO, cls: 'gold' });
+    W.label('innerM', { text: '', pos: onRing(inner, -72), opacity: innerO, cls: 'ring' });
+    W.label('outer', { text: '8,100 km', pos: onRing(outer * 0.973, -60), dx: -20, dy: 60, opacity: outerO, cls: 'gold' });
+    W.label('outerM', { text: '', pos: onRing(outer * 0.973, -60), opacity: outerO, cls: 'ring' });
+    const issP = this.iss.localToWorld(W.V([(R + 0.42) * Math.sin((az + 30) * DEG), 0, (R + 0.42) * Math.cos((az + 30) * DEG)]));
+    W.label('iss', { text: 'Space Station', pos: issP, dx: 8, opacity: shot === 2 ? window01(W, 19.2, 20.0, 21.0, 21.5, t) : 0 });
+    const arcticP = earth.userData.tilt.localToWorld(W.V([R * Math.cos(66.56 * DEG) * Math.sin(az * DEG), R * Math.sin(66.56 * DEG), R * Math.cos(66.56 * DEG) * Math.cos(az * DEG)]));
+    W.label('arctic', { text: 'Arctic Circle', pos: arcticP, dy: -160, opacity: shot === 7 ? window01(W, 42.0, 42.8, 45.2, 45.6, t) : 0, cls: 'gold' });
+  },
+};

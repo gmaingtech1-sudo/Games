@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font
       <div>
         <h1>Space To Scale</h1>
         <p>The universe at its real size. Planets, stars and black holes, side by side.</p>
-        <div class="meta"><span id="count">6 videos</span><span>New videos every week</span></div>
+        <div class="meta"><span id="count">7 videos</span><span>New videos every week</span></div>
       </div>
       <button class="sub" id="sub-main" type="button" aria-pressed="false">Subscribe</button>
     </div>
@@ -218,6 +218,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font
 <script>
 {
 const VIDEOS = [
+  { id: 'earthrings', title: 'What if Earth had Saturn’s rings?', dur: '0:49',
+    blurb: 'Saturn’s rings shrunk to fit Earth, and how they would look from the ground.',
+    facts: ['Saturn’s main rings are about 270,000 km across: about 21 Earths side by side.', 'Shrunk to fit Earth, they would run from about 1,500 km to 8,100 km above the ground. The Space Station orbits at about 400 km.', 'From the equator you would see them edge-on, as a thin line overhead. From Britain, a low arch in the southern sky.', 'Past the Arctic Circle they would stay below the horizon.', 'The views from the ground are AI-generated illustrations.'] },
   { id: 'blackhole', title: 'What a black hole really looks like', dur: '0:41',
     blurb: 'The giant at the centre of our galaxy, and why you can see behind it.',
     facts: ['Sagittarius A* sits at the centre of the Milky Way, about 26,000 light-years away.', 'It has about 4 million times the mass of the Sun.', 'Its event horizon would fit inside Mercury’s orbit around the Sun.', 'Its gravity bends light, so the far side of the glowing gas shows above and below it.'] },
@@ -236,7 +239,7 @@ const VIDEOS = [
 ];
 const TRAILER = { id: 'trailer', title: 'The universe, to scale', dur: '0:36', blurb: 'The channel trailer.', facts: ['Planets at their real sizes, side by side.', 'Stars, storms and black holes, with the real numbers on screen.'] };
 const ALL = [...VIDEOS, TRAILER];
-const NEXT = ['How far away is the Moon, really?', 'Every moon of Jupiter, to scale', 'The biggest star we know, next to the Sun', 'Olympus Mons: the volcano two and a half times taller than Everest', 'How fast is Earth moving right now?', 'What if Saturn’s rings were around Earth?', 'Pluto is narrower than the USA is wide', 'Neutron stars: a city-sized star'];
+const NEXT = ['How far away is the Moon, really?', 'Every moon of Jupiter, to scale', 'The biggest star we know, next to the Sun', 'Olympus Mons: the volcano two and a half times taller than Everest', 'How fast is Earth moving right now?', 'Pluto is narrower than the USA is wide', 'Neutron stars: a city-sized star'];
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

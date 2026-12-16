@@ -284,9 +284,11 @@ function makePlanet(name, opts = {}) {
     root.add(halo);
     root.userData.halo = halo;
   }
-  if (name === 'saturn' && opts.rings !== false) {
-    const { inner, outer } = TX.SATURN_RINGS;
-    const ring = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 256, 4), ringMaterial(cache.rings, inner, outer, R * 0.95));
+  // Saturn's rings; or, with opts.saturnRings, Saturn's rings shrunk in proportion to this planet.
+  if ((name === 'saturn' && opts.rings !== false) || opts.saturnRings) {
+    const k = name === 'saturn' ? 1 : R / BODY.saturn.r;
+    const inner = TX.SATURN_RINGS.inner * k, outer = TX.SATURN_RINGS.outer * k;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 256, 4), ringMaterial(cache.rings, inner, outer, R * (name === 'saturn' ? 0.95 : 0.998)));
     ring.rotation.x = -Math.PI / 2;
     ring.renderOrder = 3;
     tilt.add(ring);
@@ -469,6 +471,7 @@ async function boot() {
   document.body.classList.toggle('landscape', aspect > 1);
   await texturesFor(video.textures || []);
   W.sky = makeSky(video.sky || {});
+  W.footage = makeFootage();
   if (video.setup) await video.setup(W);
   studio.ready = true;
   if (params.has('play')) {
@@ -478,16 +481,43 @@ async function boot() {
   } else if (params.has('t')) studio.render(Number(params.get('t')));
 }
 
+/* ---------- footage: a picture or a clip of frames behind the captions ---------- */
+
+function makeFootage() {
+  const box = document.createElement('div');
+  box.id = 'footage';
+  box.style.cssText = 'position:fixed;inset:0;overflow:hidden;display:none;background:#000';
+  const img = new Image();
+  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%';
+  // A soft dark fade at the top keeps the captions readable over a bright sky.
+  const scrim = document.createElement('div');
+  scrim.style.cssText = 'position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,4,12,0.62),rgba(2,4,12,0.28) 30%,rgba(2,4,12,0) 46%)';
+  box.append(img, scrim);
+  $('#stage').after(box);
+  return {
+    // src: an image URL, or null to show the 3D scene. scale and x, y (percent) move the picture.
+    async show(src, { scale = 1, x = 0, y = 0 } = {}) {
+      box.style.display = src ? '' : 'none';
+      if (!src) return;
+      if (img.getAttribute('src') !== src) {
+        img.src = src;
+        await img.decode().catch(() => {});
+      }
+      img.style.transform = `translate(${x}%, ${y}%) scale(${scale})`;
+    },
+  };
+}
+
 const studio = {
   ready: false,
   duration: video.duration,
   thumbT: video.thumbT ?? 3,
   // [dx, dy] in CSS pixels slides the picture sideways without changing the perspective (used for channel art).
   shift: null,
-  render(t) {
+  async render(t) {
     if (studio.shift) camera.setViewOffset(innerWidth, innerHeight, -studio.shift[0], -studio.shift[1], innerWidth, innerHeight);
     else if (camera.view && camera.view.enabled) camera.clearViewOffset();
-    video.update(t, W);
+    await video.update(t, W);
     bgPass.enabled = W.mode !== 'bh';
     bhPass.enabled = W.mode === 'bh';
     if (W.mode === 'bh') bh.update(t);

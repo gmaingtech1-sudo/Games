@@ -36,6 +36,7 @@ Post one every two or three days to start, then settle on a weekly day. Lead wit
 3. Jupiter's storm is bigger than Earth
 4. Saturn would float in a bathtub
 5. How big is the Sun, really?
+6. What if Earth had Saturn's rings?
 
 For every upload:
 
@@ -109,6 +110,22 @@ Copy these as they are.
 >
 > #space #sun #earth #stars #astronomy #shorts
 
+### 6. `videos/earthrings.mp4`
+
+Post it after the first five, as the start of the weekly schedule.
+
+**Title:** What if Earth had Saturn's rings? 🪐🌍
+
+**Description:**
+
+> Shrink Saturn's rings to fit Earth, and they'd start about 1,500 km above the ground and reach about 8,100 km out, far above the Space Station at 400 km. On the equator you'd see them edge-on, as a thin line straight overhead. Further north they'd be a giant band across the southern sky, and from Britain just a low arch above the horizon. At night they'd shine in sunlight, except where Earth's shadow falls on them. Past the Arctic Circle, you couldn't see them at all.
+>
+> Ring sizes are scaled from Saturn's, using NASA's figures. The views from the ground are AI-generated illustrations.
+>
+> #space #saturn #earth #planets #astronomy #shorts
+
+This one has realistic AI-generated pictures of skies that don't exist, so answer **Yes** to YouTube's "altered or synthetic content" question.
+
 ### Channel trailer: `videos/trailer.mp4`
 
 **Title:** Space To Scale: the universe at its real size
@@ -126,6 +143,5 @@ Ideas in the same style, roughly in order of how well they should do:
 3. The biggest star we know, next to the Sun
 4. Olympus Mons: the volcano two and a half times taller than Everest
 5. How fast is Earth moving right now?
-6. What if Saturn's rings were around Earth?
-7. Pluto is narrower than the USA is wide
-8. Neutron stars: a star the size of a city
+6. Pluto is narrower than the USA is wide
+7. Neutron stars: a star the size of a city

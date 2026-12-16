@@ -17,7 +17,7 @@ MUSIC = os.path.join(HERE, 'out', 'music')
 VIDEOS = os.path.join(HERE, '..', 'videos')
 
 # Which soundtrack mood goes with which video.
-MOODS = {'sun': 'drift', 'jupiter': 'storm', 'saturn': 'rings', 'lineup': 'voyage', 'blackhole': 'horizon', 'trailer': 'home'}
+MOODS = {'sun': 'drift', 'jupiter': 'storm', 'saturn': 'rings', 'lineup': 'voyage', 'blackhole': 'horizon', 'trailer': 'home', 'earthrings': 'arch'}
 
 
 def duration(path):

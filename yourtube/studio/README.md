@@ -13,6 +13,7 @@ Renders the Space To Scale videos. A browser page draws each frame with [three.j
 | `record.js`, `vtime.js`, `scenes/space.js` | The recorder. It steps time one frame at a time, so the video is smooth however long a frame takes to draw |
 | `music.py` | Original ambient music, synthesised from scratch (no samples) |
 | `produce.py` | Adds music to the recorded clips and writes the final videos to `../videos/` |
+| `space/footage/`, `frames.py` | Pictures and clips made elsewhere (the Earth-with-rings ground views were made with Higgsfield's AI). `python3 frames.py` unpacks each clip into frames under `out/frames/` before recording |
 | `art.js` | Thumbnails (`../thumbs/`), the avatar, the YouTube banner and the website header picture (`../img/`) |
 
 ## Making the videos
@@ -25,7 +26,9 @@ npm install
 # Serve the whole repository on port 8123, from the repository root:
 (cd ../.. && python3 -m http.server 8123 &)
 
-# Record one video (ids: sun, jupiter, saturn, lineup, blackhole, trailer)
+# Unpack the AI clips into frames (needed for earthrings)
+python3 frames.py
+# Record one video (ids: sun, jupiter, saturn, lineup, blackhole, trailer, earthrings)
 VIDEO=saturn node record.js scenes/space.js out/raw/saturn.mp4
 # Add music and encode it into ../videos/saturn.mp4
 python3 produce.py saturn

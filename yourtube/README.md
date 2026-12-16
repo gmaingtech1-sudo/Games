@@ -15,6 +15,7 @@ To put the channel on YouTube, follow [`UPLOAD.md`](UPLOAD.md): it has the chann
 | [Jupiter's storm is bigger than Earth](videos/jupiter.mp4) | 0:42 | Earth beside Jupiter, then beside the Great Red Spot |
 | [Saturn would float in a bathtub](videos/saturn.mp4) | 0:42 | The rings from above, edge-on and up close, and the six-sided storm at the north pole |
 | [How big is the Sun, really?](videos/sun.mp4) | 0:42 | Earth, then the camera pulls back to show it next to the Sun |
+| [What if Earth had Saturn's rings?](videos/earthrings.mp4) | 0:49 | Saturn's rings shrunk to Earth's size, then AI-made views of them from the ground (made with Higgsfield) |
 | [Channel trailer](videos/trailer.mp4) | 0:36 | Landscape, for the channel page |
 
 They're 720 × 1280 (the trailer 1280 × 720), 30 fps, H.264 with AAC audio. Every frame is rendered in code: no stock footage, and the music is original.
