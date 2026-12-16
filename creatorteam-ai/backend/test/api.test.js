@@ -374,6 +374,19 @@ test("sign-ins survive a server that lost its database, but not a new access cod
   other.srv.close();
 });
 
+test("a lone dash in a setting counts as not set", () => {
+  const saved = { ...process.env };
+  try {
+    process.env.ANTHROPIC_API_KEY = " - ";
+    process.env.OPENAI_API_KEY = "sk-real";
+    const cfg = loadConfig({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), "ctai-")), accessCode: ACCESS, encryptionKey: "k" });
+    assert.equal(cfg.anthropic.apiKey, undefined);
+    assert.equal(cfg.openai.apiKey, "sk-real");
+  } finally {
+    process.env = saved;
+  }
+});
+
 test("Render's address is used when PUBLIC_BASE_URL is not set", () => {
   const saved = { ...process.env };
   try {

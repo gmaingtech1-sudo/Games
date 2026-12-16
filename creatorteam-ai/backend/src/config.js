@@ -4,9 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
+// Empty values, and a lone "-" (for dashboards that won't accept an empty box), count as not set.
 function env(name, fallback = undefined) {
-  const v = process.env[name];
-  return v === undefined || v.trim() === "" ? fallback : v.trim();
+  const v = process.env[name]?.trim();
+  return v === undefined || v === "" || v === "-" ? fallback : v;
 }
 
 function trimSlash(url) {
