@@ -641,3 +641,170 @@ VIDEOS.olympus = {
     }
   },
 };
+
+/* ===================== 8. Pluto isn't as wide as the USA ===================== */
+// Made entirely in the studio: 3D planets, maps and an orbit diagram (pluto.js),
+// with free narration from voice.py (Kokoro, an open-source voice model).
+// Sizes: NASA (Pluto 2,377 km, Charon 1,212 km, the Moon 3,474 km, Earth 12,742 km).
+// Charon and Pluto are 19,596 km apart and circle a point about 2,100 km from
+// Pluto's centre, so above its surface. Sunlight takes about 5.5 hours to reach
+// Pluto (NASA); a lap of the Sun takes 248 years; found 1930, first lap done 2178.
+
+// [start (s), narration file, its length (s), caption (null: said over the title)]
+const PLUTO_VOICE = [
+  [0.50, 'line00.mp3', 2.86, null],
+  [3.95, 'line01.mp3', 4.25, 'It’s only *2,377 km* across.'],
+  [8.75, 'line02.mp3', 1.64, 'That’s smaller than *our own Moon*.'],
+  [10.95, 'line03.mp3', 2.52, 'Here they both are next to *Earth*, all to scale.'],
+  [14.75, 'line04.mp3', 4.07, 'Drop Pluto onto a map of the USA, and it doesn’t reach *coast to coast*.'],
+  [19.40, 'line05.mp3', 6.08, 'The lower 48 states are about *4,500 km* wide. Almost *twice as wide*.'],
+  [26.65, 'line06.mp3', 3.52, 'But flatten out its whole surface, and it’s a little *bigger than Russia*.'],
+  [31.85, 'line07.mp3', 2.73, 'Its biggest moon, *Charon*, is about *half its size*.'],
+  [35.15, 'line08.mp3', 4.03, 'The two circle a point *in the space between them*, always facing each other.'],
+  [40.45, 'line09.mp3', 2.86, 'Sunlight takes about *5½ hours* to get there.'],
+  [43.90, 'line10.mp3', 3.31, 'One trip around the Sun takes *248 years*.'],
+  [47.80, 'line11.mp3', 5.57, 'It was found in *1930*, and it won’t finish its first lap until *2178*.'],
+  [54.65, 'line12.mp3', 4.80, 'In 2006 it was renamed a *dwarf planet*. Should it be a planet again?'],
+];
+
+const PLUTO_CHARON = { d: 19.596, bary: 2.126 };   // thousands of km
+
+VIDEOS.pluto = {
+  title: 'Pluto isn’t even <em>as wide as the USA</em>',
+  subtitle: 'The dwarf planet at its real size',
+  thumb: 'Pluto vs<br><em>the USA</em>', thumbT: 22.5,
+  duration: 60.8,
+  titleOut: 3.6,
+  outro: -1,          // no studio end card: the channel outro follows (brand/)
+  branded: true,
+  music: 'frost',
+  voice: PLUTO_VOICE.map(([t, file, len]) => [t, `footage/pluto/voice/${file}`, len]),
+  captions: PLUTO_VOICE.filter((v) => v[3]).map(([t, , len, text]) => [t - 0.1, t + len + 0.3, text]),
+  textures: ['pluto', 'charon', 'moon', 'earth'],
+  sky: { milky: 0.35 },
+  cuts: [0, 14.2, 26.1, 31.3, 39.9, 54.1, 60.8],
+  shots: ['sizes', 'usa', 'russia', 'charon', 'orbit', 'close'],
+  async setup(W) {
+    this.P = W.planet('pluto');
+    this.C = W.planet('charon');
+    this.M = W.planet('moon');
+    this.E = W.planet('earth');
+    W.sunPos = [-2.4e5, 1.4e5, 3.4e5];
+    W.bloom.strength = 0.25;
+    W.bloom.threshold = 0.9;
+    W.sky.rotation.set(0.4, 2.1, 0.3);
+    // Charon's orbit and Pluto's, round the point between them.
+    const ring = (r, color, opacity) => {
+      const pts = [];
+      for (let i = 0; i <= 256; i++) pts.push(new W.THREE.Vector3(r * Math.sin(i / 256 * 2 * Math.PI), 0, r * Math.cos(i / 256 * 2 * Math.PI)));
+      const line = new W.THREE.Line(new W.THREE.BufferGeometry().setFromPoints(pts), new W.THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
+      W.scene.add(line);
+      return line;
+    };
+    this.orbitC = ring(PLUTO_CHARON.d - PLUTO_CHARON.bary, 0xffffff, 0.3);
+    this.orbitP = ring(PLUTO_CHARON.bary, 0xffc861, 0.8);
+
+    const [{ feature }, topo] = await Promise.all([
+      import('topojson-client'),
+      fetch('../node_modules/world-atlas/countries-50m.json').then((r) => r.json()),
+    ]);
+    this.draw = await import('./pluto.js');
+    this.maps = this.draw.makeMaps(topo, feature);
+    this.globe = this.draw.globeImage(W.tex.pluto.image);
+    this.flat = this.draw.flatImage(W.tex.pluto.image);
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none';
+    cv.width = Math.round(innerWidth * devicePixelRatio);
+    cv.height = Math.round(innerHeight * devicePixelRatio);
+    document.body.insertBefore(cv, document.getElementById('labels'));
+    this.cv = cv;
+    this.ctx = cv.getContext('2d');
+    const fade = document.createElement('div');
+    fade.style.cssText = 'position:fixed;inset:0;background:#000;pointer-events:none;opacity:0';
+    document.body.insertBefore(fade, document.getElementById('labels'));
+    this.fade = fade;
+    await document.fonts.load('700 12px Inter');
+  },
+  update(t, W) {
+    const { P, C, M, E } = this;
+    const cuts = this.cuts;
+    const shot = Math.max(0, cuts.findIndex((c, i) => t >= c && t < cuts[i + 1]));
+    const name = this.shots[shot];
+    let f = 0;
+    for (const c of cuts.slice(1, -1)) f = Math.max(f, 1 - Math.min(1, Math.abs(t - c) / 0.3));
+    this.fade.style.opacity = f;
+
+    for (const o of [P, C, M, E]) { o.visible = false; o.position.set(0, 0, 0); }
+    this.orbitC.visible = this.orbitP.visible = false;
+    const hide = ['pluto', 'charon', 'moon', 'earth', 'bary'];
+    for (const k of hide) W.label(k, { opacity: 0, pos: W.V([0, 0, 0]) });
+
+    W.sunPos = [-2.4e5, 1.4e5, 3.4e5];
+    if (name === 'sizes') {
+      // Pluto close up, then the Moon beside it, then Earth: all in a row, to scale.
+      P.visible = M.visible = E.visible = true;
+      M.position.set(-4.6, 0, 0);
+      E.position.set(-15.1, 0, 0);
+      face(P, 172 + t * 0.9);
+      face(M, 10);
+      face(E, -100 + t * 0.6);
+      E.userData.clouds.rotation.y = t * 0.004;
+      const tgt = W.track([[0, [0, 0.95, 0]], [8.2, [0, 0.95, 0]], [9.6, [-2.6, 2.6, 0]], [10.8, [-2.6, 2.6, 0]], [13.0, [-7.6, 7.4, 0]]], t);
+      const dist = logTrack(W, [[0, 9.6], [8.2, 8.2], [9.6, 23], [10.8, 23.5], [13.0, 64], [14.2, 65]], t);
+      orbitCam(W, tgt, dist, W.track([[0, -12], [14, 6]], t, (x) => x), 9, 40);
+      // Pluto's label sits under it close up, and above it in the wide shot, clear of the Moon's.
+      const wide = t > 9;
+      W.label('pluto', { text: wide ? 'Pluto' : 'Pluto · 2,377 km', pos: P.position.clone().add(W.V([0, wide ? 1.35 : -1.35, 0])), dy: wide ? -140 : 40, cls: 'gold', opacity: Math.min(window01(W, 4.3, 5.0, 13.8, 14.1, t), 1 - window01(W, 8.6, 8.8, 9.4, 9.7, t)) });
+      W.label('moon', { text: 'Moon · 3,474 km', pos: M.position.clone().add(W.V([0, -1.9, 0])), dy: 40, opacity: window01(W, 9.4, 10.0, 13.8, 14.1, t) });
+      W.label('earth', { text: 'Earth · 12,742 km', pos: E.position.clone().add(W.V([0, -6.6, 0])), dy: 40, opacity: window01(W, 12.0, 12.6, 13.8, 14.1, t) });
+    } else if (name === 'charon') {
+      // Both always show each other the same face: Pluto's heart looks away from Charon.
+      P.visible = C.visible = true;
+      this.orbitC.visible = this.orbitP.visible = true;
+      const th = 2.3 + (t - 31.3) * 0.12;
+      const dir = W.V([Math.sin(th), 0, Math.cos(th)]);
+      P.position.copy(dir.clone().multiplyScalar(-PLUTO_CHARON.bary));
+      C.position.copy(dir.clone().multiplyScalar(PLUTO_CHARON.d - PLUTO_CHARON.bary));
+      P.userData.spin.rotation.y = -90 * DEG + th;
+      C.userData.spin.rotation.y = 90 * DEG + th;
+      const up = W.ease(W.smooth(34.9, 37.4, t));
+      const ln = W.smooth(35.3, 36.3, t);
+      this.orbitC.material.opacity = 0.3 * ln;
+      this.orbitP.material.opacity = 0.85 * ln;
+      // From the side, with the pair across the frame; then from above and behind Pluto,
+      // so Charon swings across the top of the picture round the point they circle.
+      const th0 = 2.3 + (35.0 - 31.3) * 0.12;
+      const back = W.V([-Math.sin(th0), 0, -Math.cos(th0)]);
+      const side = P.position.clone().lerp(C.position, 0.5).add(W.V([0, 0.6, 0]));
+      const above = back.clone().multiplyScalar(-6);   // towards Charon, so its orbit stays below the captions
+      const az = lerp(th * 180 / Math.PI + 90, th0 * 180 / Math.PI + 180, up);
+      // The side view is turned 50 degrees, so the pair lies across the frame diagonally.
+      orbitCam(W, side.lerp(above, up).toArray(), lerp(53 - (t - 31.3) * 0.5, 66, up), az, lerp(8, 45, up), 40, lerp(50, 0, up));
+      // Light from behind the camera's left shoulder, wherever it has moved to.
+      const cp = W.camera.position.clone().normalize();
+      const left = W.V([0, 1, 0]).cross(cp).normalize();
+      W.sunPos = cp.multiplyScalar(3e5).addScaledVector(left, 1.8e5).add(W.V([0, 1.4e5, 0]));
+      W.label('pluto', { text: 'Pluto · 2,377 km', pos: P.position.clone().add(W.V([0, up < 0.5 ? 1.5 : -1.5, 0])), dy: up < 0.5 ? -140 : 40, opacity: window01(W, 31.9, 32.5, 39.4, 39.7, t) * (1 - window01(W, 35.6, 35.9, 36.3, 36.6, t)) });
+      W.label('charon', { text: 'Charon · 1,212 km', pos: C.position.clone().add(W.V([0, -0.9, 0])), dx: up < 0.5 ? -12 : -50, dy: 40, cls: 'gold', opacity: window01(W, 32.4, 33.0, 39.4, 39.7, t) });
+      W.label('bary', { text: '', cls: 'ring', pos: W.V([0, 0, 0]), dx: -50, dy: -50, opacity: window01(W, 35.6, 36.2, 39.4, 39.7, t) });
+    } else if (name === 'close') {
+      P.visible = true;
+      face(P, 168 + (t - 54.1) * 2.2);
+      const dist = logTrack(W, [[54.1, 8.8], [60.8, 7.2]], t);
+      orbitCam(W, [0, 0.95, 0], dist, -6 + (t - 54.1) * 0.8, 9, 40);
+    } else {
+      // Maps and the orbit diagram are drawn flat, over the stars.
+      W.cam([0, 0, 0], [Math.sin(t * 0.01), 0.05, -1], 50);
+    }
+
+    const ctx = this.ctx, dpr = this.cv.width / innerWidth;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = innerWidth, h = innerHeight;
+    // Times follow the narration.
+    if (name === 'usa') this.draw.drawUSA(ctx, w, h, t, { start: 14.2, drop: 15.3, width: 19.6, twice: 23.6 }, this.maps, this.globe, 1, { thumb: !!W.thumb });
+    else if (name === 'russia') this.draw.drawRussia(ctx, w, h, t, { start: 26.1, globe: 26.4, flat: 27.2 }, this.maps, this.globe, this.flat, 1);
+    else if (name === 'orbit') this.draw.drawOrbit(ctx, w, h, t, { start: 39.9, light: 40.6, lap: 44.1, since: 48.0 }, 1);
+  },
+};

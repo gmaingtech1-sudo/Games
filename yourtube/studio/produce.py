@@ -27,12 +27,13 @@ BRAND = os.path.join(HERE, 'brand', 'out')
 # Intro and outro lengths (seconds) and the crossfades into and out of them.
 INTRO, OUTRO = 3.0, 6.5
 INTRO_FADE, OUTRO_FADE = 0.35, 0.5
-# Narration levels: the voice lines and the music both come in at about
-# -14 LUFS, so the music goes down 6 dB, and 7 dB more while someone speaks.
-VOICE_GAIN_DB, MUSIC_GAIN_DB, DUCK_DB = 0.5, -6.0, -7.0
+# Narration levels: the narration is set to VOICE_LUFS whatever made it
+# (ElevenLabs or voice.py), and the music, which comes in at about -14 LUFS,
+# goes down 6 dB, and 7 dB more while someone speaks.
+VOICE_LUFS, MUSIC_GAIN_DB, DUCK_DB = -14.3, -6.0, -7.0
 
 # Which soundtrack mood goes with which video.
-MOODS = {'sun': 'drift', 'jupiter': 'storm', 'saturn': 'rings', 'lineup': 'voyage', 'blackhole': 'horizon', 'trailer': 'home', 'earthrings': 'arch', 'olympus': 'summit'}
+MOODS = {'sun': 'drift', 'jupiter': 'storm', 'saturn': 'rings', 'lineup': 'voyage', 'blackhole': 'horizon', 'trailer': 'home', 'earthrings': 'arch', 'olympus': 'summit', 'pluto': 'frost'}
 
 
 def duration(path):
@@ -69,6 +70,14 @@ def narration(voice, n):
     return track
 
 
+def loudness(audio):
+    """Integrated loudness (LUFS) of stereo float samples, measured by ffmpeg."""
+    err = subprocess.run(['ffmpeg', '-nostats', '-f', 'f32le', '-ar', str(music.SR), '-ac', '2', '-i', '-',
+                          '-af', 'ebur128', '-f', 'null', '-'],
+                         input=audio.astype('<f4').tobytes(), capture_output=True, check=True).stderr.decode()
+    return float([line for line in err.splitlines() if line.strip().startswith('I:')][-1].split()[1])
+
+
 def ducking(voice, depth_db, pre=0.15, hold=0.35, ramp=0.3):
     """A gain curve for the music: depth_db down from just before each line
     starts until just after it ends, with smooth ramps between."""
@@ -91,7 +100,8 @@ def bed(vid, mood, secs, voice):
     audio = music.make(mood, secs + 0.5)[:n] * 10 ** (MUSIC_GAIN_DB / 20)
     if voice:
         speech = narration(voice, n)
-        audio = audio * ducking(speech, DUCK_DB)[:, None] + speech[:, None] * 10 ** (VOICE_GAIN_DB / 20)
+        speech *= 10 ** ((VOICE_LUFS - loudness(np.stack([speech, speech], axis=1))) / 20)
+        audio = audio * ducking(speech, DUCK_DB)[:, None] + speech[:, None]
     fade = int(1.75 * music.SR)
     audio[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     return audio

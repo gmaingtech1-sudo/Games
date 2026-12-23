@@ -218,6 +218,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font
 <script>
 {
 const VIDEOS = [
+  { id: 'pluto', title: 'Pluto isn’t even as wide as the USA', dur: '1:09',
+    blurb: 'Pluto beside the Moon, on a map of the USA, and flattened out over Russia.',
+    facts: ['Pluto is 2,377 km across: smaller than our Moon, which is 3,474 km.', 'The lower 48 states are about 4,500 km from coast to coast, almost twice as wide.', 'Flattened out, Pluto’s whole surface would cover about 17.7 million km², a little more than Russia’s 17.1 million.', 'Its biggest moon, Charon, is about half as wide. The two circle a point in the space between them.', 'A lap of the Sun takes 248 years. Pluto was found in 1930 and will finish its first lap since then in 2178.', 'The narrator’s voice is AI-generated.'] },
   { id: 'olympus', title: 'The volcano 2½ times taller than Everest', dur: '1:10',
     blurb: 'Olympus Mons on Mars, beside Everest and over Italy, at its real size.',
     facts: ['Olympus Mons rises about 22 km above Mars’s average surface level: two and a half times the height of Everest.', 'It is about 600 km wide, so drawn to scale it is a vast, gentle dome. It covers about as much ground as Italy.', 'Its edge is a cliff up to 8 km high, and the crater on top is about 80 km long and 3 km deep.', 'Some of its lava is only about 2 million years old, so it may not be finished.', 'The views from the ground and the narrator’s voice are AI-generated.'] },
@@ -242,7 +245,7 @@ const VIDEOS = [
 ];
 const TRAILER = { id: 'trailer', title: 'The universe, to scale', dur: '0:36', blurb: 'The channel trailer.', facts: ['Planets at their real sizes, side by side.', 'Stars, storms and black holes, with the real numbers on screen.'] };
 const ALL = [...VIDEOS, TRAILER];
-const NEXT = ['How far away is the Moon, really?', 'Every moon of Jupiter, to scale', 'The biggest star we know, next to the Sun', 'How fast is Earth moving right now?', 'Pluto is narrower than the USA is wide', 'Neutron stars: a city-sized star'];
+const NEXT = ['How far away is the Moon, really?', 'Every moon of Jupiter, to scale', 'The biggest star we know, next to the Sun', 'How fast is Earth moving right now?', 'Neutron stars: a city-sized star'];
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

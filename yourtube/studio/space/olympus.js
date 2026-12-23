@@ -37,7 +37,7 @@ function everestHeight(x) {
   return Math.max(0, Math.min(8.849, h));
 }
 
-function pill(ctx, text, x, y, { gold = false, alpha = 1, anchor = 'center', size = 12.5 } = {}) {
+export function pill(ctx, text, x, y, { gold = false, alpha = 1, anchor = 'center', size = 12.5 } = {}) {
   if (alpha <= 0.002) return;
   ctx.save();
   ctx.globalAlpha = alpha;

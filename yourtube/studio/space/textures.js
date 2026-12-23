@@ -204,7 +204,7 @@ export function earth(topo, feature, w = 2048) {
 /* ---------- Moon, Mercury ---------- */
 
 export function rocky(opts = {}) {
-  const { w = 1024, base = '#8E8B86', dark = '#4D4B49', light = '#BDB9B2', maria = 0.5, craters = 260, s = 5 } = opts;
+  const { w = 1024, base = '#8E8B86', dark = '#4D4B49', light = '#BDB9B2', maria = 0.5, craters = 260, s = 5, cap = null, capLat = 66 } = opts;
   seed(s);
   const cB = hex(base), cD = hex(dark), cL = hex(light);
   const cr = [];
@@ -221,6 +221,8 @@ export function rocky(opts = {}) {
     const mare = smooth(0.52, 0.6, fbm(x * 1.6 + 3, y * 1.6, z * 1.6, 4) + (x > 0.2 ? 0.06 : -0.06)) * maria;
     let c = mixc(cB, cD, mare * 0.85);
     c = mixc(c, cL, clamp((n - 0.5) * 1.2 + 0.2) * 0.5);
+    // an optional dark polar cap, like Charon's red north pole
+    if (cap) c = mixc(c, hex(cap), smooth(capLat - 5, capLat + 5, lat + (n - 0.5) * 16) * 0.85);
     let shade = 0.82 + 0.3 * fine;
     for (const k of cr) {
       const d = Math.hypot(x - k[0], y - k[1], z - k[2]) / k[3];
@@ -258,6 +260,44 @@ export function venus(w = 1024) {
     let c = mixc(a, b, smooth(0.35, 0.7, n));
     c = mixc(c, c2, smooth(0.6, 0.8, fbm(x * 6, y * 10, z * 6, 3)) * 0.5);
     return c;
+  });
+}
+
+/* ---------- Pluto ---------- */
+
+// Pale nitrogen and methane ice, a broken dark red-brown belt along the
+// equator, and the bright heart (Tombaugh Regio) centred on longitude 180,
+// the side that always faces away from Charon. Its smooth western lobe is
+// Sputnik Planitia, a plain of frozen nitrogen about 1,000 km across.
+export function pluto(w = 2048) {
+  seed(61);
+  const pale = hex('#C6AA88'), tan = hex('#A27A57'), polar = hex('#BCAF98');
+  const dark = hex('#4A2619'), red = hex('#83452A'), ice = hex('#F6F2EA'), plain = hex('#EFEEEA');
+  const tilt = 0.3, ct = Math.cos(tilt), st = Math.sin(tilt);
+  return paint(w, w / 2, (lon, lat, x, y, z) => {
+    const n = fbm(x * 4, y * 4, z * 4, 6);
+    const f = fbm(x * 26, y * 26, z * 26, 3);
+    // The heart: a heart curve in degrees from its middle, turned a little, with ragged edges.
+    const dl = ((lon - 180 + 540) % 360) - 180;
+    const u0 = dl / 37, v0 = (lat - 14) / 31;
+    const u = u0 * ct - v0 * st, v = u0 * st + v0 * ct;
+    const H = Math.pow(u * u + v * v - 1, 3) - u * u * v * v * v;
+    const heart = smooth(0.1, -0.12, H + (fbm(x * 7 + 7, y * 7, z * 7, 4) - 0.5) * 0.5);
+    const west = smooth(0.15, -0.25, u0) * heart;          // Sputnik Planitia
+    // The dark belt: patchy, strongest west of the heart (Cthulhu Macula).
+    const band = smooth(27, 9, Math.abs(lat + 6 + (n - 0.5) * 26));
+    const patch = smooth(0.4, 0.52, fbm(x * 2.6 + 3, y * 2.6, z * 2.6, 5) + 0.12 * smooth(150, 40, Math.abs(dl + 95)));
+    const belt = band * patch * (1 - smooth(0.3, -0.6, H));
+    let c = mixc(pale, tan, smooth(0.42, 0.68, n) * 0.75);
+    c = mixc(c, polar, smooth(45, 70, lat) * 0.6);
+    c = mixc(c, mixc(dark, red, smooth(0.35, 0.7, f)), belt * 0.92);
+    c = mixc(c, ice, heart * 0.95);
+    // Sputnik's ice is broken into slowly churning cells, outlined by faint troughs.
+    const cells = smooth(0.035, 0.0, Math.abs(fbm(x * 22 + 1, y * 22, z * 22, 2) - 0.5));
+    c = mixc(c, plain, west * 0.5);
+    let k = 0.86 + 0.26 * f;
+    k = k + (0.98 - cells * 0.1 - k) * west;
+    return [c[0] * k, c[1] * k, c[2] * k];
   });
 }
 

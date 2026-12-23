@@ -3,7 +3,7 @@ nothing to clear for copyright). Each mood is a slow chord progression on a
 soft pad, a deep drone, a gentle arpeggio and a long reverb tail.
 
 Usage: python3 music.py <mood> <seconds> <out.wav>
-Moods: drift, rings, storm, home, voyage, horizon
+Moods: drift, rings, storm, home, voyage, horizon, arch, summit, frost
 """
 import sys
 import wave
@@ -24,6 +24,8 @@ MOODS = {
     'arch':    (4,  [[0, 7, 12, 16], [-5, 7, 11, 14], [-3, 7, 12, 16], [-7, 5, 9, 12]], 68, [0, 2, 1, 3, 2, 3]),
     # D minor (Dm, B-flat, F, C): the key of the intro and outro chimes.
     'summit':  (5,  [[0, 7, 12, 15], [-4, 3, 8, 12], [3, 10, 15, 19], [-2, 5, 10, 14]], 64, [0, 2, 1, 3, 2, 1]),
+    # D minor too, slower and colder (Dm add9, B-flat maj7, Gm7, A sus4).
+    'frost':   (5,  [[0, 7, 14, 15], [-4, 3, 9, 14], [-7, 0, 3, 8], [-5, 2, 7, 12]], 58, [0, 2, 3, 1, 3, 2]),
 }
 
 

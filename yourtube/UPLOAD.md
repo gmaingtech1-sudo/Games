@@ -38,6 +38,7 @@ Post one every two or three days to start, then settle on a weekly day. Lead wit
 5. How big is the Sun, really?
 6. What if Earth had Saturn's rings?
 7. The volcano 2½ times taller than Everest
+8. Pluto isn't even as wide as the USA
 
 For every upload:
 
@@ -143,6 +144,22 @@ Post it a week after video 6. It's the first with the channel intro and outro, a
 
 This one has realistic AI-generated views of Mars, so answer **Yes** to YouTube's "altered or synthetic content" question.
 
+### 8. `videos/pluto.mp4`
+
+Post it a week after video 7. Made entirely in the studio, with free narration: it cost no AI credits.
+
+**Title:** Pluto isn't even as wide as the USA 🇺🇸🌑
+
+**Description:**
+
+> Pluto is only 2,377 km across: smaller than our own Moon, and not even as wide as the lower 48 states, which are about 4,500 km from coast to coast. But flatten out its whole surface and it covers about 17.7 million km², a little more than Russia. Its biggest moon, Charon, is about half as wide, and the two circle a point in the space between them, always showing each other the same face. Sunlight takes about 5½ hours to get there, and one lap of the Sun takes 248 years: Pluto was found in 1930, and it won't finish its first lap since then until 2178. In 2006 it was renamed a dwarf planet. Should it be a planet again? Tell us in the comments.
+>
+> Sizes from NASA. Everything is drawn to scale, and the maps use an equal-area projection so the areas compare fairly. The narrator's voice is AI-generated.
+>
+> #space #pluto #planets #astronomy #shorts
+
+Nothing in this one looks like real footage, and the narrator isn't a copy of a real person's voice, so YouTube's rules don't ask you to tick "altered or synthetic content". Ticking it anyway does no harm.
+
 ### Channel trailer: `videos/trailer.mp4`
 
 **Title:** Space To Scale: the universe at its real size
@@ -159,5 +176,4 @@ Ideas in the same style, roughly in order of how well they should do:
 2. Every moon of Jupiter, to scale
 3. The biggest star we know, next to the Sun
 4. How fast is Earth moving right now?
-5. Pluto is narrower than the USA is wide
-6. Neutron stars: a star the size of a city
+5. Neutron stars: a star the size of a city

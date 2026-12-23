@@ -17,9 +17,10 @@ To put the channel on YouTube, follow [`UPLOAD.md`](UPLOAD.md): it has the chann
 | [How big is the Sun, really?](videos/sun.mp4) | 0:42 | Earth, then the camera pulls back to show it next to the Sun |
 | [What if Earth had Saturn's rings?](videos/earthrings.mp4) | 0:49 | Saturn's rings shrunk to Earth's size, then AI-made views of them from the ground (made with Higgsfield) |
 | [The volcano 2½ times taller than Everest](videos/olympus.mp4) | 1:10 | Olympus Mons on Mars beside Everest, flattened to its real shape and laid over Italy, with AI-made views from the ground and an AI narrator (made with Higgsfield). Starts with the channel intro and ends with the outro |
+| [Pluto isn't even as wide as the USA](videos/pluto.mp4) | 1:09 | Pluto beside the Moon and Earth, dropped onto a map of the USA, its whole surface flattened out over Russia, Charon, and its 248-year orbit. Made entirely in the studio, with free narration (no AI credits) |
 | [Channel trailer](videos/trailer.mp4) | 0:36 | Landscape, for the channel page |
 
-They're 720 × 1280 (the trailer 1280 × 720), 30 fps, H.264 with AAC audio. Every frame is rendered in code, apart from the AI-made ground views in the last two. There's no stock footage, and the music is original.
+They're 720 × 1280 (the trailer 1280 × 720), 30 fps, H.264 with AAC audio. Every frame is rendered in code, apart from the AI-made ground views in the Saturn's rings and Olympus Mons videos. There's no stock footage, and the music is original. The Olympus Mons and Pluto videos are narrated by AI voices: Olympus Mons by ElevenLabs (through Higgsfield), Pluto for free by [`studio/voice.py`](studio/voice.py).
 
 ## Files
 

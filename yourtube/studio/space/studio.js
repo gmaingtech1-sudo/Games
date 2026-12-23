@@ -235,6 +235,8 @@ async function texturesFor(names) {
     else if (n === 'uranus') cache.uranus = tex(TX.iceGiant('uranus'));
     else if (n === 'neptune') cache.neptune = tex(TX.iceGiant('neptune'));
     else if (n === 'sun') cache.sun = tex(TX.sun());
+    else if (n === 'pluto') cache.pluto = tex(TX.pluto());
+    else if (n === 'charon') cache.charon = tex(TX.rocky({ s: 13, base: '#A29D97', dark: '#7A7570', light: '#C8C3BC', maria: 0.3, craters: 180, cap: '#5E3A2C', capLat: 68 }));
     await new Promise((r) => setTimeout(r, 0));
   }
 }
@@ -252,6 +254,8 @@ const BODY = {
   saturn: { r: 60.268, flat: 0.90196, tilt: 26.73, atmo: ['#EADCB4', 0.2, 0.8] },
   uranus: { r: 25.559, flat: 0.97707, tilt: 97.8, atmo: ['#BFF2F5', 0.35, 0.4] },
   neptune: { r: 24.764, flat: 0.98292, tilt: 28.3, atmo: ['#6F9BFF', 0.4, 0.4] },
+  pluto: { r: 1.1883, tilt: 0, atmo: ['#A9C4FF', 0.12, 0.02] },   // a thin blue haze
+  charon: { r: 0.606, tilt: 0, atmo: null },
 };
 
 function makePlanet(name, opts = {}) {
@@ -460,7 +464,7 @@ function cam(pos, target, fov) {
 
 const W = {
   THREE, scene, camera, bh, bloom, renderer, shared, label, track, ease, easeSine, smooth, cam, V,
-  planet: makePlanet, sun: makeSun, sky: null, sync: syncPlanet, mode: 'space',
+  planet: makePlanet, sun: makeSun, sky: null, sync: syncPlanet, mode: 'space', tex: cache,
   set sunPos(v) { shared.sunPos.value.copy(Array.isArray(v) ? V(v) : v); },
 };
 
